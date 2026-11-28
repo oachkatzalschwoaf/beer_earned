@@ -11,8 +11,8 @@ Einfügen, in neun Sprachen.
   gehört nicht ins Repo.
 - **App-ID.** Sie steht in `manifest.xml` (`f1c3eaf0-…`) und ist ab dem ersten Upload
   dauerhaft die Identität im Store. Nicht mehr ändern.
-- **FIT-Felder** (`beers`, `total_beers`, `lap_beers`, IDs 0–2): nach dem Release nie
-  umnummerieren und keinen anderen Typ geben, sonst passen alte Aktivitäten nicht mehr.
+- **FIT-Felder** (`beers`, `total_beers`, `lap_beers`, `drink`, IDs 0–3): nach dem Release
+  nie umnummerieren und keinen anderen Typ geben, sonst passen alte Aktivitäten nicht mehr.
 - **Review-Richtlinien.** Garmin lehnt Apps ab, die übermäßigen Alkoholkonsum fördern.
   Die Texte sind deshalb als Spaß formuliert und enthalten „Bitte verantwortungsvoll
   genießen". Diese Zeile drin lassen.
@@ -41,7 +41,7 @@ beides nicht.
    anhaken.
 5. Mit demselben Garmin-Konto über die Connect-IQ-App auf die Uhr installieren. Eine
    Aktivität aufzeichnen und speichern, dann in Garmin Connect prüfen: das Diagramm „Beers
-   Earned", die Summe in der Zusammenfassung und die Biere pro Runde.
+   Earned", Summe und Getränk in der Zusammenfassung und die Biere pro Runde.
 6. Danach die `id` in `manifest.xml` wieder auf `f1c3eaf0-6044-4f43-9e94-b4e38eb170b0`
    zurücksetzen.
 
@@ -98,14 +98,14 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Optional vibration and tone for each beer
 > • Calories per drink preset for each one and adjustable on a number pad
 > • Count with one decimal, in whole drinks or rounded
-> • Saved with your activity: Garmin Connect shows a beers chart, the total in the summary,
->   and beers per lap
+> • Saved with your activity: Garmin Connect shows a beers chart, the total and your drink
+>   in the summary, and beers per lap
 > • Settings in the Connect IQ app or right on the watch
 >
 > A free continuation of the idea behind the discontinued "Beers Earned Plus".
 > Just for fun: calorie values are estimates. Please drink responsibly.
 
-**What's new (1.2.0):** Beer and glass are now one "Drink" setting, and cola, Spezi and herbal soda are new. Each drink brings its calories; type your own on the new number pad. The count shows one decimal by default and every activity starts at zero.
+**What's new (1.3.0):** The activity summary in Garmin Connect now also shows your drink.
 
 ### Deutsch
 
@@ -124,14 +124,14 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Auf Wunsch Vibration und Ton bei jedem Bier
 > • Kalorien je Getränk voreingestellt und über ein Tastenfeld änderbar
 > • Zählweise mit einer Nachkommastelle, in ganzen Getränken oder gerundet
-> • Wird mit der Aktivität gespeichert: Garmin Connect zeigt ein Bier-Diagramm, die Summe
->   in der Zusammenfassung und die Biere pro Runde
+> • Wird mit der Aktivität gespeichert: Garmin Connect zeigt ein Bier-Diagramm, Summe und
+>   Getränk in der Zusammenfassung und die Biere pro Runde
 > • Einstellungen in der Connect-IQ-App oder direkt auf der Uhr
 >
 > Kostenlose Fortsetzung der Idee hinter dem eingestellten „Beers Earned Plus".
 > Nur zum Spaß: Kalorienwerte sind Schätzungen. Bitte verantwortungsvoll genießen.
 
-**Neuigkeiten (1.2.0):** Bier und Glas sind jetzt eine Einstellung „Getränk“, neu sind Cola, Spezi und Kräuterlimo. Jedes Getränk bringt seine Kalorien mit; eigene Werte gibst du über das neue Tastenfeld ein. Gezählt wird standardmäßig mit einer Nachkommastelle, und jede Aktivität startet bei null.
+**Neuigkeiten (1.3.0):** Die Zusammenfassung der Aktivität in Garmin Connect zeigt jetzt auch dein Getränk.
 
 ### Français
 
@@ -151,14 +151,14 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Vibration et son en option pour chaque bière
 > • Calories préréglées pour chaque boisson, modifiables sur un pavé numérique
 > • Compte avec une décimale, en boissons entières ou arrondi
-> • Enregistré avec ton activité : Garmin Connect affiche un graphique des bières, le total
->   dans le résumé et les bières par circuit
+> • Enregistré avec ton activité : Garmin Connect affiche un graphique des bières, le
+>   total et ta boisson dans le résumé et les bières par circuit
 > • Réglages dans l'application Connect IQ ou directement sur la montre
 >
 > Suite gratuite de l'idée du « Beers Earned Plus », qui n'est plus disponible.
 > Juste pour le plaisir : les calories sont des estimations. À consommer avec modération.
 
-**Nouveautés (1.2.0) :** Bière et verre forment un seul réglage « Boisson », avec en plus cola, Spezi et soda aux herbes. Chaque boisson apporte ses calories ; saisis les tiennes sur le nouveau pavé numérique. Une décimale par défaut, et chaque activité commence à zéro.
+**Nouveautés (1.3.0) :** Le résumé de l'activité dans Garmin Connect affiche désormais aussi ta boisson.
 
 ### Español
 
@@ -178,14 +178,14 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Vibración y tono opcionales con cada cerveza
 > • Calorías preajustadas para cada bebida y modificables con un teclado numérico
 > • Cuenta con un decimal, en bebidas enteras o redondeadas
-> • Se guarda con tu actividad: Garmin Connect muestra un gráfico de cervezas, el total en
->   el resumen y las cervezas por vuelta
+> • Se guarda con tu actividad: Garmin Connect muestra un gráfico de cervezas, el total y
+>   tu bebida en el resumen y las cervezas por vuelta
 > • Ajustes en la app Connect IQ o directamente en el reloj
 >
 > Continuación gratuita de la idea del ya retirado «Beers Earned Plus».
 > Solo por diversión: las calorías son estimaciones. Bebe con moderación.
 
-**Novedades (1.2.0):** Cerveza y vaso son ahora un solo ajuste «Bebida», con cola, Spezi y refresco de hierbas como novedades. Cada bebida trae sus calorías; escribe las tuyas en el nuevo teclado numérico. Por defecto un decimal, y cada actividad empieza en cero.
+**Novedades (1.3.0):** El resumen de la actividad en Garmin Connect ahora muestra también tu bebida.
 
 ### Italiano
 
@@ -204,14 +204,14 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Vibrazione e tono opzionali per ogni birra
 > • Calorie preimpostate per ogni bevanda e modificabili con un tastierino
 > • Conta con un decimale, in bevande intere o arrotondate
-> • Salvato con l'attività: Garmin Connect mostra un grafico delle birre, il totale nel
->   riepilogo e le birre per giro
+> • Salvato con l'attività: Garmin Connect mostra un grafico delle birre, il totale e la
+>   tua bevanda nel riepilogo e le birre per giro
 > • Impostazioni nell'app Connect IQ o direttamente sull'orologio
 >
 > Continuazione gratuita dell'idea alla base di «Beers Earned Plus», non più disponibile.
 > Solo per divertimento: le calorie sono stime. Bevi responsabilmente.
 
-**Novità (1.2.0):** Birra e bicchiere sono ora un'unica impostazione «Bevanda», con in più cola, Spezi e bibita alle erbe. Ogni bevanda ha le sue calorie; inserisci le tue con il nuovo tastierino. Un decimale come predefinito, e ogni attività parte da zero.
+**Novità (1.3.0):** Il riepilogo dell'attività in Garmin Connect ora mostra anche la tua bevanda.
 
 ### Nederlands
 
@@ -230,14 +230,14 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Optioneel trillen en een toon bij elk bier
 > • Calorieën per drankje vooraf ingesteld en aan te passen met een cijferblok
 > • Tel met één decimaal, in hele drankjes of afgerond
-> • Opgeslagen bij je activiteit: Garmin Connect toont een biergrafiek, het totaal in de
->   samenvatting en de bieren per ronde
+> • Opgeslagen bij je activiteit: Garmin Connect toont een biergrafiek, het totaal en je
+>   drankje in de samenvatting en de bieren per ronde
 > • Instellingen in de Connect IQ-app of direct op het horloge
 >
 > Gratis voortzetting van het idee achter het niet meer beschikbare "Beers Earned Plus".
 > Alleen voor de lol: calorieën zijn schattingen. Geniet, maar drink met mate.
 
-**Nieuw (1.2.0):** Bier en glas zijn nu één instelling "Drank", nieuw zijn cola, Spezi en kruidenfris. Elk drankje heeft zijn eigen calorieën; voer eigen waarden in met het nieuwe cijferblok. Standaard één decimaal, en elke activiteit begint bij nul.
+**Nieuw (1.3.0):** De samenvatting van je activiteit in Garmin Connect toont nu ook je drankje.
 
 ### Čeština
 
@@ -257,14 +257,14 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Volitelně vibrace a tón za každé pivo
 > • Kalorie přednastavené pro každý nápoj a upravitelné na číselné klávesnici
 > • Počítání s jedním desetinným místem, v celých nápojích nebo zaokrouhleně
-> • Ukládá se s aktivitou: Garmin Connect zobrazí graf piv, součet v přehledu a piva za
->   okruh
+> • Ukládá se s aktivitou: Garmin Connect zobrazí graf piv, součet a váš nápoj v přehledu
+>   a piva za okruh
 > • Nastavení v aplikaci Connect IQ nebo přímo v hodinkách
 >
 > Bezplatné pokračování nápadu, na kterém stála již nedostupná aplikace „Beers Earned Plus“.
 > Jen pro zábavu: hodnoty kalorií jsou odhady. Pijte zodpovědně.
 
-**Novinky (1.2.0):** Pivo a sklenice jsou nyní jedno nastavení „Nápoj“, nově je tu cola, Spezi a bylinná limonáda. Každý nápoj má své kalorie; vlastní hodnotu zadáte na nové číselné klávesnici. Výchozí je jedno desetinné místo a každá aktivita začíná od nuly.
+**Novinky (1.3.0):** Přehled aktivity v Garmin Connect nyní zobrazuje také váš nápoj.
 
 ### Polski
 
@@ -284,14 +284,14 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Opcjonalnie wibracja i dźwięk przy każdym piwie
 > • Kalorie ustawione dla każdego napoju, do zmiany na klawiaturze numerycznej
 > • Liczenie z jednym miejscem po przecinku, w całych napojach lub z zaokrągleniem
-> • Zapisywane z aktywnością: Garmin Connect pokazuje wykres piw, sumę w podsumowaniu
->   i piwa na okrążenie
+> • Zapisywane z aktywnością: Garmin Connect pokazuje wykres piw, sumę i twój napój w
+>   podsumowaniu oraz piwa na okrążenie
 > • Ustawienia w aplikacji Connect IQ lub bezpośrednio na zegarku
 >
 > Darmowa kontynuacja pomysłu wycofanej aplikacji „Beers Earned Plus”.
 > Tylko dla zabawy: wartości kalorii są szacunkowe. Pij odpowiedzialnie.
 
-**Nowości (1.2.0):** Piwo i szklanka to teraz jedno ustawienie „Napój”, nowe są cola, Spezi i napój ziołowy. Każdy napój ma swoje kalorie; własne wpiszesz na nowej klawiaturze numerycznej. Domyślnie jedno miejsce po przecinku, a każda aktywność zaczyna od zera.
+**Nowości (1.3.0):** Podsumowanie aktywności w Garmin Connect pokazuje teraz także twój napój.
 
 ### Português
 
@@ -311,14 +311,14 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Vibração e som opcionais a cada cerveja
 > • Calorias predefinidas para cada bebida e ajustáveis em um teclado numérico
 > • Conte com uma casa decimal, em bebidas inteiras ou arredondadas
-> • Salvo com a atividade: o Garmin Connect mostra um gráfico de cervejas, o total no
->   resumo e as cervejas por volta
+> • Salvo com a atividade: o Garmin Connect mostra um gráfico de cervejas, o total e sua
+>   bebida no resumo e as cervejas por volta
 > • Configurações no app Connect IQ ou direto no relógio
 >
 > Continuação gratuita da ideia por trás do descontinuado "Beers Earned Plus".
 > Só por diversão: as calorias são estimativas. Beba com moderação.
 
-**Novidades (1.2.0):** Cerveja e copo agora são um só ajuste "Bebida", com cola, Spezi e refrigerante de ervas como novidades. Cada bebida traz suas calorias; digite as suas no novo teclado numérico. O padrão é uma casa decimal, e cada atividade começa do zero.
+**Novidades (1.3.0):** O resumo da atividade no Garmin Connect agora também mostra sua bebida.
 
 ## Store-Material
 

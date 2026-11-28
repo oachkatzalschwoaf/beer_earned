@@ -6,7 +6,7 @@ Turn your workout into beers! Beers Earned converts the calories you burn into b
 • Optional vibration and tone for each beer
 • Calories per drink preset for each one and adjustable on a number pad
 • Count with one decimal, in whole drinks or rounded
-• Saved with your activity: Garmin Connect shows a beers chart, the total in the summary, and beers per lap
+• Saved with your activity: Garmin Connect shows a beers chart, the total and your drink in the summary, and beers per lap
 • Settings in the Connect IQ app or right on the watch
 
 A free continuation of the idea behind the discontinued "Beers Earned Plus".

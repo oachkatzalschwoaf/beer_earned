@@ -37,4 +37,5 @@
     <string id="FitTotalLabel">Bières gagnées</string>
     <string id="FitLapLabel">Bières</string>
     <string id="FitUnits">bières</string>
+    <string id="FitDrinkUnit">&#160;</string>
 </strings>

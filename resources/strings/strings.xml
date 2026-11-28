@@ -38,4 +38,5 @@
     <string id="FitTotalLabel">Beers Earned</string>
     <string id="FitLapLabel">Beers</string>
     <string id="FitUnits">beers</string>
+    <string id="FitDrinkUnit">&#160;</string>
 </strings>

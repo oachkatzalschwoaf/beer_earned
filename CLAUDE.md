@@ -71,7 +71,7 @@ and in `README.md`.
 - `BeersEarnedApp.mc`: entry point. `getSettingsView()` returns the on-device menu, and
   `onSettingsChanged()` forwards to `view.reloadSettings()`.
 - `BeersEarnedView.mc` (`DataField`): `compute()` runs once a second and does
-  `raw = calories / caloriesPerBeer`. It writes three FIT fields and detects
+  `raw = calories / caloriesPerBeer`. It writes four FIT fields and detects
   whole-beer crossings in `_checkMilestone()`. The first sample only sets the baseline, and a
   settings change re-baselines. Those crossings call `_celebrate()`: a `DataFieldAlert` pop-up,
   vibration and tone.
@@ -109,9 +109,15 @@ and in `README.md`.
   measure. `drawField` then draws at shallow depth. Keep new drawing code flat, and test
   any change in the simulator, because the compiler won't catch this.
 - **Colours** are palette-exact (components 00/55/AA/FF) so 64-colour MIP screens don't dither.
-- **FIT fields** `beers` (record), `total_beers` (session) and `lap_beers` (lap), ids 0 to 2, are
-  labelled by `resources/fitcontributions/fitcontributions.xml`. Never renumber or retype them after
-  release. Garmin Connect only shows them for store installs.
+- **FIT fields** `beers` (record), `total_beers` (session), `lap_beers` (lap) and `drink`
+  (session, text, since 1.3.0), ids 0 to 3, are labelled by
+  `resources/fitcontributions/fitcontributions.xml`. Never renumber or retype them after
+  release. Garmin Connect only shows them for store installs. Its labels are fixed per field id
+  and language, so they can't follow the drink; that's what `drink` is for. It holds the
+  drink's settings label without the calories, in at most `DRINK_NAME_BYTES` (24) bytes of
+  UTF-8, so keep every translated drink name shorter.
+- **Checking FIT output:** in the simulator's *Activity Data* window press *Start*, *Stop*,
+  *Save*. The file appears in `%TEMP%\com.garmin.connectiq\GARMIN\Activities\`.
 - **App id** in `manifest.xml` is the permanent store identity. `STORE.md` has a separate beta id.
 
 ### Settings

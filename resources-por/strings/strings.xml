@@ -37,4 +37,5 @@
     <string id="FitTotalLabel">Cervejas ganhas</string>
     <string id="FitLapLabel">Cervejas</string>
     <string id="FitUnits">cervejas</string>
+    <string id="FitDrinkUnit">&#160;</string>
 </strings>

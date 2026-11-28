@@ -38,6 +38,27 @@ function testFillFraction(logger as Logger) as Boolean {
 }
 
 (:test)
+function testDrinkName(logger as Logger) as Boolean {
+    var ok = TestKit.expect(logger, BeerMath.drinkName("Spezi (132 kcal)"), "Spezi", "calories cut");
+    ok = TestKit.expect(logger, BeerMath.drinkName("Wheat beer (150 kcal)"), "Wheat beer", "two words") && ok;
+    return TestKit.expect(logger, BeerMath.drinkName("Cola"), "Cola", "plain") && ok;
+}
+
+(:test)
+function testRecordedDrinkFollowsTheSetting(logger as Logger) as Boolean {
+    TestKit.defaults();
+    var view = new RecordingView();
+    var first = view.drinkName();
+    TestKit.set(BeerSettings.KEY_DRINK, BeerSettings.DRINK_SPEZI);
+    view.reloadSettings();
+    var second = view.drinkName();
+    TestKit.defaults();
+    // The simulator runs the tests in English.
+    var ok = TestKit.expect(logger, first, "Mug", "default");
+    return TestKit.expect(logger, second, "Spezi", "after the change") && ok;
+}
+
+(:test)
 function testInvalidSettingsFallBack(logger as Logger) as Boolean {
     TestKit.defaults();
     TestKit.set(BeerSettings.KEY_DRINK, 99);
@@ -178,6 +199,10 @@ class RecordingView extends BeersEarnedView {
 
     protected function _celebrate(count as Number) as Void {
         celebrated.add(count);
+    }
+
+    function drinkName() as String {
+        return _drinkName;
     }
 }
 

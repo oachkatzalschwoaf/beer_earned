@@ -1,7 +1,8 @@
 import Toybox.Lang;
 import Toybox.Math;
 
-//! Pure conversions from the raw (unrounded) beer count to what the field shows.
+//! Pure conversions: the raw (unrounded) beer count to what the field shows, and
+//! a drink's label to its name.
 module BeerMath {
 
     //! The count as displayed, and stored as the session total, for a rounding mode.
@@ -26,5 +27,11 @@ module BeerMath {
     function fillFraction(raw as Float) as Float {
         var f = raw - Math.floor(raw).toFloat();
         return f < 0.0f ? 0.0f : (f > 1.0f ? 1.0f : f);
+    }
+
+    //! A drink's name from its settings label, which ends in its calories: " (150 kcal)".
+    function drinkName(label as String) as String {
+        var end = label.find(" (");
+        return end == null ? label : label.substring(0, end) as String;
     }
 }

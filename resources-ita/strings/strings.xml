@@ -37,4 +37,5 @@
     <string id="FitTotalLabel">Birre guadagnate</string>
     <string id="FitLapLabel">Birre</string>
     <string id="FitUnits">birre</string>
+    <string id="FitDrinkUnit">&#160;</string>
 </strings>

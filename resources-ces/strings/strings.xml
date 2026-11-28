@@ -37,4 +37,5 @@
     <string id="FitTotalLabel">Vydělaná piva</string>
     <string id="FitLapLabel">Piva</string>
     <string id="FitUnits">piva</string>
+    <string id="FitDrinkUnit">&#160;</string>
 </strings>

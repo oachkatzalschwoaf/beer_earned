@@ -6,7 +6,7 @@ Transforme ton entraînement en bières ! Beers Earned convertit les calories br
 • Vibration et son en option pour chaque bière
 • Calories préréglées pour chaque boisson, modifiables sur un pavé numérique
 • Compte avec une décimale, en boissons entières ou arrondi
-• Enregistré avec ton activité : Garmin Connect affiche un graphique des bières, le total dans le résumé et les bières par circuit
+• Enregistré avec ton activité : Garmin Connect affiche un graphique des bières, le total et ta boisson dans le résumé et les bières par circuit
 • Réglages dans l'application Connect IQ ou directement sur la montre
 
 Suite gratuite de l'idée du « Beers Earned Plus », qui n'est plus disponible.

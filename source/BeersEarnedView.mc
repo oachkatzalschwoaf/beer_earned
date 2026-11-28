@@ -18,6 +18,11 @@ class BeersEarnedView extends WatchUi.DataField {
     private const FIELD_BEERS = 0; // RECORD: running count (smooth) -> chart
     private const FIELD_TOTAL = 1; // SESSION: final count as displayed -> activity summary
     private const FIELD_LAP = 2;   // LAP: beers earned within the lap -> laps table
+    private const FIELD_DRINK = 3; // SESSION: the drink's name -> activity summary
+
+    // Bytes reserved for the drink's name in the FIT file, including the terminator;
+    // longer than the longest translated name.
+    private const DRINK_NAME_BYTES = 24;
 
     private var _cfg as BeerSettings.Config;
 
@@ -30,11 +35,15 @@ class BeersEarnedView extends WatchUi.DataField {
     private var _beersField as FitContributor.Field?;
     private var _totalField as FitContributor.Field?;
     private var _lapField as FitContributor.Field?;
+    private var _drinkField as FitContributor.Field?;
+
+    protected var _drinkName as String = ""; // of the chosen drink, in the watch's language
 
     function initialize() {
         DataField.initialize();
         BeerSettings.sync();
         _cfg = new BeerSettings.Config();
+        _loadDrinkName();
         _createFitFields();
     }
 
@@ -46,6 +55,8 @@ class BeersEarnedView extends WatchUi.DataField {
             { :mesgType => FitContributor.MESG_TYPE_SESSION, :units => "beers" });
         _lapField = createField("lap_beers", FIELD_LAP, FitContributor.DATA_TYPE_FLOAT,
             { :mesgType => FitContributor.MESG_TYPE_LAP, :units => "beers" });
+        _drinkField = createField("drink", FIELD_DRINK, FitContributor.DATA_TYPE_STRING,
+            { :mesgType => FitContributor.MESG_TYPE_SESSION, :count => DRINK_NAME_BYTES });
     }
 
     // Called once per second. For a DataField the return value is ignored; the FIT
@@ -68,6 +79,9 @@ class BeersEarnedView extends WatchUi.DataField {
         }
         if (_lapField != null) {
             _lapField.setData((_calories - _lapStartCalories) / _cfg.caloriesPerBeer);
+        }
+        if (_drinkField != null) {
+            _drinkField.setData(_drinkName);
         }
         return null;
     }
@@ -126,11 +140,18 @@ class BeersEarnedView extends WatchUi.DataField {
         var oldCalories = _cfg.caloriesPerBeer;
         BeerSettings.sync();
         _cfg.load();
+        _loadDrinkName();
         if (oldCalories != _cfg.caloriesPerBeer) {
             _lastWhole = -1; // re-baseline so the jump in the count doesn't fire alerts
         }
         _rawBeers = _calories / _cfg.caloriesPerBeer;
         WatchUi.requestUpdate();
+    }
+
+    // The settings label of the drink, without its calories.
+    private function _loadDrinkName() as Void {
+        var labels = choiceLabels(BeerSettings.KEY_DRINK) as Array<ResourceId>;
+        _drinkName = BeerMath.drinkName(WatchUi.loadResource(labels[_cfg.drink]) as String);
     }
 
     // Offset of the slot from the screen's start edge along one axis: a slot touching

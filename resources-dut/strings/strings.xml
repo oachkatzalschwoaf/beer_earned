@@ -37,4 +37,5 @@
     <string id="FitTotalLabel">Verdiende bieren</string>
     <string id="FitLapLabel">Bieren</string>
     <string id="FitUnits">bieren</string>
+    <string id="FitDrinkUnit">&#160;</string>
 </strings>

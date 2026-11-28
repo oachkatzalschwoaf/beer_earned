@@ -1,5 +1,5 @@
 <resources xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
-    <!-- How Garmin Connect shows the FIT fields created in BeersEarnedView.initialize().
+    <!-- How Garmin Connect shows the FIT fields created in BeersEarnedView._createFitFields().
          Field ids must match the FIELD_* constants there. -->
     <fitContributions>
         <fitField id="0" displayInChart="true" sortOrder="0" precision="1"
@@ -9,5 +9,7 @@
             dataLabel="@Strings.FitTotalLabel" unitLabel="@Strings.FitUnits" />
         <fitField id="2" displayInActivityLaps="true" sortOrder="2" precision="1"
             dataLabel="@Strings.FitLapLabel" unitLabel="@Strings.FitUnits" />
+        <fitField id="3" displayInActivitySummary="true" sortOrder="3"
+            dataLabel="@Strings.SettingsDrink" unitLabel="@Strings.FitDrinkUnit" />
     </fitContributions>
 </resources>

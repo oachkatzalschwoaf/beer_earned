@@ -37,4 +37,5 @@
     <string id="FitTotalLabel">Zarobione piwa</string>
     <string id="FitLapLabel">Piwa</string>
     <string id="FitUnits">piwa</string>
+    <string id="FitDrinkUnit">&#160;</string>
 </strings>

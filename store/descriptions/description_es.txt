@@ -6,7 +6,7 @@
 • Vibración y tono opcionales con cada cerveza
 • Calorías preajustadas para cada bebida y modificables con un teclado numérico
 • Cuenta con un decimal, en bebidas enteras o redondeadas
-• Se guarda con tu actividad: Garmin Connect muestra un gráfico de cervezas, el total en el resumen y las cervezas por vuelta
+• Se guarda con tu actividad: Garmin Connect muestra un gráfico de cervezas, el total y tu bebida en el resumen y las cervezas por vuelta
 • Ajustes en la app Connect IQ o directamente en el reloj
 
 Continuación gratuita de la idea del ya retirado «Beers Earned Plus».

@@ -23,8 +23,8 @@ It's an independent re-implementation: no original code or artwork is used.
 - **Background**: automatic (follows the activity's dark or light setting), black or white.
 - **An alert for each drink**: pop-up (on by default), vibration and tone (off by default).
 - **Counting**: one decimal (default), whole drinks, rounded, or rounded up.
-- **Garmin Connect**: a "Beers Earned" chart, the total in the activity summary, and beers
-  per lap in the laps table.
+- **Garmin Connect**: a "Beers Earned" chart, the total and your drink in the activity
+  summary, and beers per lap in the laps table.
 - **Settings** in the Connect IQ / Garmin Connect app or right on the watch.
 - English, German, French, Spanish, Italian, Dutch, Czech, Polish and Portuguese.
 
@@ -53,7 +53,8 @@ Choosing another drink sets *kcal per drink* to that drink's default (per 0.33 l
 | Spezi | labelled bottle | 132 |
 | Herbal soda | bottle | 109 |
 
-The field still calls its count "beers" in Garmin Connect, whatever the drink.
+The field still calls its count "beers" in Garmin Connect, whatever the drink; the summary
+names the drink next to it.
 
 On the watch, the same settings live in the activity's settings, under this data field. The
 exact menu path depends on the model. *Drink* opens a list and *kcal per drink* a number pad:
@@ -65,13 +66,14 @@ to your former beer and glass.
 
 ## Garmin Connect
 
-The field writes three values into the activity's FIT file:
+The field writes four values into the activity's FIT file:
 
 | FIT field | Shown in Garmin Connect as |
 |---|---|
 | `beers` (every second, unrounded) | Chart "Beers Earned" |
 | `total_beers` (session, as displayed) | Activity summary |
 | `lap_beers` (per lap) | Laps table |
+| `drink` (session, the drink's name in the watch's language) | Activity summary, "Drink" |
 
 Garmin Connect only labels and charts these for apps installed from the Connect IQ store.
 With a sideloaded build the values are still in the FIT file, but Garmin Connect doesn't

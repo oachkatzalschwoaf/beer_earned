@@ -6,7 +6,7 @@ Mach aus deinem Training Bier! Beers Earned rechnet die verbrannten Kalorien in 
 • Auf Wunsch Vibration und Ton bei jedem Bier
 • Kalorien je Getränk voreingestellt und über ein Tastenfeld änderbar
 • Zählweise mit einer Nachkommastelle, in ganzen Getränken oder gerundet
-• Wird mit der Aktivität gespeichert: Garmin Connect zeigt ein Bier-Diagramm, die Summe in der Zusammenfassung und die Biere pro Runde
+• Wird mit der Aktivität gespeichert: Garmin Connect zeigt ein Bier-Diagramm, Summe und Getränk in der Zusammenfassung und die Biere pro Runde
 • Einstellungen in der Connect-IQ-App oder direkt auf der Uhr
 
 Kostenlose Fortsetzung der Idee hinter dem eingestellten „Beers Earned Plus".
