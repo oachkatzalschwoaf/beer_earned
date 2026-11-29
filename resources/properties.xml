@@ -1,6 +1,10 @@
 <properties xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
     <property id="drink" type="number">0</property>
+    <property id="useCustomCalories" type="boolean">false</property>
+    <!-- Only counts with useCustomCalories; otherwise the drink's preset does. -->
     <property id="caloriesPerBeer" type="float">210.0</property>
+    <property id="useCustomName" type="boolean">false</property>
+    <property id="customName" type="string"></property>
     <property id="background" type="number">0</property>
     <property id="roundingMode" type="number">3</property>
     <property id="alertPopup" type="boolean">true</property>

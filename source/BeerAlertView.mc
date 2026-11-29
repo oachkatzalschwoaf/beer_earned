@@ -32,7 +32,7 @@ class BeerAlertView extends WatchUi.DataFieldAlert {
 
         var one = _scene.text.equals("1");
         var label = one ? Rez.Strings.BeerLabel : Rez.Strings.BeersLabel;
-        if (_scene.drink >= BeerSettings.DRINK_FIRST_SOFT) {
+        if (BeerSettings.isSoft(_scene.drink)) {
             label = one ? Rez.Strings.SodaLabel : Rez.Strings.SodasLabel;
         }
         dc.setColor(_scene.fg, Graphics.COLOR_TRANSPARENT);

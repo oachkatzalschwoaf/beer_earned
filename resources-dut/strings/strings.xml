@@ -8,20 +8,26 @@
 
     <string id="SettingsCaloriesPerBeer">kcal per drankje</string>
     <string id="SettingsDrink">Drank</string>
+    <string id="SettingsCustomCalories">Eigen kcal</string>
+    <string id="SettingsCaloriesHint">Met eigen kcal telt deze waarde voor elk drankje. Anders telt elk drankje met zijn standaardwaarde: bier 210, pils 140, weizen 215, weizen alcoholvrij 160, stout 115, cola 139, Spezi 200, kruidenfris 109 kcal.</string>
+    <string id="SettingsCustomName">Eigen naam</string>
+    <string id="SettingsName">Naam in de activiteit</string>
+    <string id="SettingsNameHint">Wordt bij elke activiteit opgeslagen in plaats van de naam van het drankje.</string>
     <string id="SettingsBackground">Achtergrond</string>
     <string id="SettingsRounding">Telling</string>
     <string id="SettingsAlertPopup">Pop-up per drankje</string>
     <string id="SettingsAlertVibrate">Trillen per drankje</string>
     <string id="SettingsAlertTone">Toon per drankje</string>
 
-    <string id="DrinkMug">Bierpul 0,5l (210 kcal)</string>
-    <string id="DrinkPils">Pils 0,33l (140 kcal)</string>
-    <string id="DrinkWheat">Weizen 0,33l (142 kcal)</string>
-    <string id="DrinkBottle">Fles 0,5l (200 kcal)</string>
-    <string id="DrinkStout">Stout 0,33l (115 kcal)</string>
-    <string id="DrinkCola">Cola 0,33l (139 kcal)</string>
-    <string id="DrinkSpezi">Spezi 0,5l (200 kcal)</string>
-    <string id="DrinkHerbal">Kruidenfris 0,33l (109 kcal)</string>
+    <string id="DrinkMug">Bier (pul)</string>
+    <string id="DrinkBottle">Bier (fles)</string>
+    <string id="DrinkPils">Pils</string>
+    <string id="DrinkWheat">Weizen</string>
+    <string id="DrinkWheatFree">Weizen alcoholvrij</string>
+    <string id="DrinkStout">Stout</string>
+    <string id="DrinkCola">Cola</string>
+    <string id="DrinkSpezi">Spezi</string>
+    <string id="DrinkHerbal">Kruidenfris</string>
 
     <string id="BgAuto">Automatisch</string>
     <string id="BgBlack">Zwart</string>

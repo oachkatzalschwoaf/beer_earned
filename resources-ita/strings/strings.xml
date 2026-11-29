@@ -8,20 +8,26 @@
 
     <string id="SettingsCaloriesPerBeer">kcal per bevanda</string>
     <string id="SettingsDrink">Bevanda</string>
+    <string id="SettingsCustomCalories">kcal personalizzate</string>
+    <string id="SettingsCaloriesHint">Con le kcal personalizzate, questo valore vale per ogni bevanda. Altrimenti ogni bevanda conta con il suo valore predefinito: birra 210, pils 140, weizen 215, weizen analcolica 160, stout 115, cola 139, Spezi 200, alle erbe 109 kcal.</string>
+    <string id="SettingsCustomName">Nome personalizzato</string>
+    <string id="SettingsName">Nome nell’attività</string>
+    <string id="SettingsNameHint">Salvato con ogni attività al posto del nome della bevanda.</string>
     <string id="SettingsBackground">Sfondo</string>
     <string id="SettingsRounding">Conteggio</string>
     <string id="SettingsAlertPopup">Pop-up per bevanda</string>
     <string id="SettingsAlertVibrate">Vibrazione per bevanda</string>
     <string id="SettingsAlertTone">Tono per bevanda</string>
 
-    <string id="DrinkMug">Boccale 0,5l (210 kcal)</string>
-    <string id="DrinkPils">Pils 0,33l (140 kcal)</string>
-    <string id="DrinkWheat">Weizen 0,33l (142 kcal)</string>
-    <string id="DrinkBottle">Bottiglia 0,5l (200 kcal)</string>
-    <string id="DrinkStout">Stout 0,33l (115 kcal)</string>
-    <string id="DrinkCola">Cola 0,33l (139 kcal)</string>
-    <string id="DrinkSpezi">Spezi 0,5l (200 kcal)</string>
-    <string id="DrinkHerbal">Alle erbe 0,33l (109 kcal)</string>
+    <string id="DrinkMug">Birra (boccale)</string>
+    <string id="DrinkBottle">Birra (bottiglia)</string>
+    <string id="DrinkPils">Pils</string>
+    <string id="DrinkWheat">Weizen</string>
+    <string id="DrinkWheatFree">Weizen analcolica</string>
+    <string id="DrinkStout">Stout</string>
+    <string id="DrinkCola">Cola</string>
+    <string id="DrinkSpezi">Spezi</string>
+    <string id="DrinkHerbal">Alle erbe</string>
 
     <string id="BgAuto">Automatico</string>
     <string id="BgBlack">Nero</string>

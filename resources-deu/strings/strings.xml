@@ -8,20 +8,26 @@
 
     <string id="SettingsCaloriesPerBeer">kcal pro Getränk</string>
     <string id="SettingsDrink">Getränk</string>
+    <string id="SettingsCustomCalories">Eigene kcal</string>
+    <string id="SettingsCaloriesHint">Mit eigenen kcal gilt dieser Wert für jedes Getränk. Sonst zählt jedes Getränk mit seiner Vorgabe: Bier 210, Pils 140, Weizen 215, Weizen alkoholfrei 160, Stout 115, Cola 139, Spezi 200, Kräuterlimo 109 kcal.</string>
+    <string id="SettingsCustomName">Eigene Bezeichnung</string>
+    <string id="SettingsName">Name in der Aktivität</string>
+    <string id="SettingsNameHint">Wird statt des Getränkenamens mit jeder Aktivität gespeichert.</string>
     <string id="SettingsBackground">Hintergrund</string>
     <string id="SettingsRounding">Zählweise</string>
     <string id="SettingsAlertPopup">Pop-up pro Getränk</string>
     <string id="SettingsAlertVibrate">Vibration pro Getränk</string>
     <string id="SettingsAlertTone">Ton pro Getränk</string>
 
-    <string id="DrinkMug">Krug 0,5l (210 kcal)</string>
-    <string id="DrinkPils">Pils 0,33l (140 kcal)</string>
-    <string id="DrinkWheat">Weizen 0,33l (142 kcal)</string>
-    <string id="DrinkBottle">Flasche 0,5l (200 kcal)</string>
-    <string id="DrinkStout">Stout 0,33l (115 kcal)</string>
-    <string id="DrinkCola">Cola 0,33l (139 kcal)</string>
-    <string id="DrinkSpezi">Spezi 0,5l (200 kcal)</string>
-    <string id="DrinkHerbal">Kräuterlimo 0,33l (109 kcal)</string>
+    <string id="DrinkMug">Bier (Krug)</string>
+    <string id="DrinkBottle">Bier (Flasche)</string>
+    <string id="DrinkPils">Pils</string>
+    <string id="DrinkWheat">Weizen</string>
+    <string id="DrinkWheatFree">Weizen alkoholfrei</string>
+    <string id="DrinkStout">Stout</string>
+    <string id="DrinkCola">Cola</string>
+    <string id="DrinkSpezi">Spezi</string>
+    <string id="DrinkHerbal">Kräuterlimo</string>
 
     <string id="BgAuto">Automatisch</string>
     <string id="BgBlack">Schwarz</string>

@@ -3,21 +3,26 @@ import Toybox.Lang;
 import Toybox.WatchUi;
 
 //! On-device settings, opened from the activity's settings on the watch; they mirror
-//! the Garmin Connect settings. The drink opens a list and the calories a number pad;
-//! selecting any other list item cycles it to its next value.
+//! the Garmin Connect settings, except the own name for the drink, which needs text
+//! input. The drink opens a list and the calories a number pad; selecting any other
+//! list item cycles it to its next value.
 class BeerSettingsMenu extends WatchUi.Menu2 {
 
-    // The two items that change together.
+    // The items that change together.
     private var _drink as WatchUi.MenuItem;
+    private var _custom as WatchUi.ToggleMenuItem;
     private var _calories as WatchUi.MenuItem;
 
     function initialize() {
         Menu2.initialize({ :title => Rez.Strings.AppName });
-        BeerSettings.sync();
+        BeerSettings.migrate();
         var cfg = new BeerSettings.Config();
 
         _drink = new WatchUi.MenuItem(Rez.Strings.SettingsDrink, "", BeerSettings.KEY_DRINK, null);
         addItem(_drink);
+        _custom = new WatchUi.ToggleMenuItem(Rez.Strings.SettingsCustomCalories, null,
+            BeerSettings.KEY_CUSTOM_CALORIES, cfg.customCalories, null);
+        addItem(_custom);
         _calories = new WatchUi.MenuItem(Rez.Strings.SettingsCaloriesPerBeer, "",
             BeerSettings.KEY_CALORIES, null);
         addItem(_calories);
@@ -32,11 +37,12 @@ class BeerSettingsMenu extends WatchUi.Menu2 {
             BeerSettings.KEY_TONE, cfg.alertTone, null));
     }
 
-    //! Show the chosen drink and its calories.
+    //! Show the chosen drink and the calories that count for it: the user's own, or
+    //! the drink's preset.
     function showDrink(cfg as BeerSettings.Config) as Void {
         var labels = choiceLabels(BeerSettings.KEY_DRINK) as Array<ResourceId>;
-        // Without the default calories: the item below shows the ones that count.
-        _drink.setSubLabel(BeerMath.drinkName(WatchUi.loadResource(labels[cfg.drink]) as String));
+        _drink.setSubLabel(labels[cfg.drink]);
+        _custom.setEnabled(cfg.customCalories);
         _calories.setSubLabel(caloriesText(cfg.caloriesPerBeer));
     }
 
@@ -63,6 +69,9 @@ class BeerSettingsDelegate extends WatchUi.Menu2InputDelegate {
         if (item instanceof WatchUi.ToggleMenuItem) {
             // The menu has already flipped the toggle.
             Application.Properties.setValue(key, item.isEnabled());
+            if (key.equals(BeerSettings.KEY_CUSTOM_CALORIES)) {
+                _menu.showDrink(new BeerSettings.Config());
+            }
         } else if (key.equals(BeerSettings.KEY_DRINK)) {
             var current = BeerSettings.readNumber(key, BeerSettings.DRINK_MUG, BeerSettings.DRINK_COUNT);
             WatchUi.pushView(new BeerDrinkMenu(current), new BeerDrinkDelegate(_menu), WatchUi.SLIDE_LEFT);
@@ -85,16 +94,15 @@ class BeerSettingsDelegate extends WatchUi.Menu2InputDelegate {
     }
 }
 
-//! The list of drinks, opened on the current one.
+//! The list of drinks in display order, opened on the current one.
 class BeerDrinkMenu extends WatchUi.Menu2 {
 
     function initialize(current as Number) {
-        Menu2.initialize({ :title => Rez.Strings.SettingsDrink, :focus => current });
+        var order = BeerSettings.drinkOrder();
+        Menu2.initialize({ :title => Rez.Strings.SettingsDrink, :focus => order.indexOf(current) });
         var labels = choiceLabels(BeerSettings.KEY_DRINK) as Array<ResourceId>;
-        // Name and calories on two lines: as one line they get cut off.
-        for (var i = 0; i < labels.size(); i++) {
-            var name = BeerMath.drinkName(WatchUi.loadResource(labels[i]) as String);
-            addItem(new WatchUi.MenuItem(name, caloriesText(BeerSettings.DRINK_CALORIES[i]), i, null));
+        for (var i = 0; i < order.size(); i++) {
+            addItem(new WatchUi.MenuItem(labels[order[i]], null, order[i], null));
         }
     }
 }
@@ -110,7 +118,6 @@ class BeerDrinkDelegate extends WatchUi.Menu2InputDelegate {
 
     function onSelect(item as WatchUi.MenuItem) as Void {
         Application.Properties.setValue(BeerSettings.KEY_DRINK, item.getId() as Number);
-        BeerSettings.sync(); // the new drink's calories
         _menu.showDrink(new BeerSettings.Config());
         getApp().onSettingsChanged();
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
@@ -122,7 +129,7 @@ function choiceLabels(key as String) as Array<ResourceId>? {
     if (key.equals(BeerSettings.KEY_DRINK)) {
         return [Rez.Strings.DrinkMug, Rez.Strings.DrinkPils, Rez.Strings.DrinkWheat,
             Rez.Strings.DrinkBottle, Rez.Strings.DrinkStout, Rez.Strings.DrinkCola,
-            Rez.Strings.DrinkSpezi, Rez.Strings.DrinkHerbal] as Array<ResourceId>;
+            Rez.Strings.DrinkSpezi, Rez.Strings.DrinkHerbal, Rez.Strings.DrinkWheatFree] as Array<ResourceId>;
     } else if (key.equals(BeerSettings.KEY_BACKGROUND)) {
         return [Rez.Strings.BgAuto, Rez.Strings.BgBlack, Rez.Strings.BgWhite] as Array<ResourceId>;
     } else if (key.equals(BeerSettings.KEY_ROUNDING)) {

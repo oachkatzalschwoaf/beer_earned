@@ -20,8 +20,8 @@ class BeersEarnedView extends WatchUi.DataField {
     private const FIELD_LAP = 2;   // LAP: beers earned within the lap -> laps table
     private const FIELD_DRINK = 3; // SESSION: the drink's name -> activity summary
 
-    // Bytes reserved for the drink's name in the FIT file, including the terminator;
-    // longer than the longest translated name.
+    // Bytes reserved for the drink's name in the FIT file, including the terminator.
+    // Longer than the longest translated name; the user's own name gets cut to fit.
     private const DRINK_NAME_BYTES = 24;
 
     private var _cfg as BeerSettings.Config;
@@ -37,11 +37,21 @@ class BeersEarnedView extends WatchUi.DataField {
     private var _lapField as FitContributor.Field?;
     private var _drinkField as FitContributor.Field?;
 
-    protected var _drinkName as String = ""; // of the chosen drink, in the watch's language
+    protected var _drinkName as String = ""; // as recorded: the user's own, or the drink's in the watch's language
+
+    // Screen size on round screens, else 0. Read once: getDeviceSettings() builds a
+    // whole object on every call.
+    private var _roundW as Number = 0;
+    private var _roundH as Number = 0;
 
     function initialize() {
         DataField.initialize();
-        BeerSettings.sync();
+        var ds = System.getDeviceSettings();
+        if (ds.screenShape == System.SCREEN_SHAPE_ROUND) {
+            _roundW = ds.screenWidth;
+            _roundH = ds.screenHeight;
+        }
+        BeerSettings.migrate();
         _cfg = new BeerSettings.Config();
         _loadDrinkName();
         _createFitFields();
@@ -117,14 +127,13 @@ class BeersEarnedView extends WatchUi.DataField {
         var cx = 0;
         var cy = 0;
         var r = 0;
-        var ds = System.getDeviceSettings();
-        if (ds.screenShape == System.SCREEN_SHAPE_ROUND) {
+        if (_roundW > 0) {
             // Locate this slot on the round screen from the bezel edges it touches,
             // so the renderer can keep the drawing clear of the bezel.
             var flags = getObscurityFlags() as Number;
-            r = ds.screenWidth / 2;
-            cx = r - _slotOffset(flags & OBSCURE_LEFT, flags & OBSCURE_RIGHT, ds.screenWidth, w);
-            cy = ds.screenHeight / 2 - _slotOffset(flags & OBSCURE_TOP, flags & OBSCURE_BOTTOM, ds.screenHeight, h);
+            r = _roundW / 2;
+            cx = r - _slotOffset(flags & OBSCURE_LEFT, flags & OBSCURE_RIGHT, _roundW, w);
+            cy = _roundH / 2 - _slotOffset(flags & OBSCURE_TOP, flags & OBSCURE_BOTTOM, _roundH, h);
         }
         new BeerPainter(dc, s).drawField(0, 0, w, h, cx, cy, r);
     }
@@ -138,7 +147,6 @@ class BeersEarnedView extends WatchUi.DataField {
     //! Re-read the settings after they changed on the phone or on the watch.
     function reloadSettings() as Void {
         var oldCalories = _cfg.caloriesPerBeer;
-        BeerSettings.sync();
         _cfg.load();
         _loadDrinkName();
         if (oldCalories != _cfg.caloriesPerBeer) {
@@ -148,10 +156,14 @@ class BeersEarnedView extends WatchUi.DataField {
         WatchUi.requestUpdate();
     }
 
-    // The settings label of the drink, without its calories.
+    // The name to record: the user's own, or the drink's settings label without the vessel.
     private function _loadDrinkName() as Void {
-        var labels = choiceLabels(BeerSettings.KEY_DRINK) as Array<ResourceId>;
-        _drinkName = BeerMath.drinkName(WatchUi.loadResource(labels[_cfg.drink]) as String);
+        var name = _cfg.name;
+        if (name == null) {
+            var labels = choiceLabels(BeerSettings.KEY_DRINK) as Array<ResourceId>;
+            name = BeerMath.drinkName(WatchUi.loadResource(labels[_cfg.drink]) as String);
+        }
+        _drinkName = BeerMath.fitText(name as String, DRINK_NAME_BYTES - 1);
     }
 
     // Offset of the slot from the screen's start edge along one axis: a slot touching
