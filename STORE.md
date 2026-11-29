@@ -105,9 +105,15 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Give the drink your own name for Garmin Connect, if you like
 > • Settings in the Connect IQ app or right on the watch
 >
-> Presets: beer 0.5 l 210 kcal, Pilsner 0.33 l 140 kcal, wheat beer 0.5 l 215 kcal,
-> alcohol-free wheat beer 0.5 l 160 kcal, stout 0.33 l 115 kcal, cola 0.33 l 139 kcal,
-> Spezi 0.5 l 200 kcal, herbal soda 0.33 l 109 kcal.
+> Presets per drink:
+> • Beer 0.5 l: 210 kcal
+> • Pilsner 0.33 l: 140 kcal
+> • Wheat beer 0.5 l: 215 kcal
+> • Alcohol-free wheat beer 0.5 l: 160 kcal
+> • Stout 0.33 l: 115 kcal
+> • Cola 0.33 l: 139 kcal
+> • Spezi 0.5 l: 200 kcal
+> • Herbal soda 0.33 l: 109 kcal
 >
 > A free continuation of the idea behind the discontinued "Beers Earned Plus".
 > Just for fun: calorie values are estimates. Please drink responsibly.
@@ -137,9 +143,15 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Auf Wunsch eine eigene Bezeichnung für das Getränk in Garmin Connect
 > • Einstellungen in der Connect-IQ-App oder direkt auf der Uhr
 >
-> Vorgaben: Bier 0,5 l 210 kcal, Pils 0,33 l 140 kcal, Weizen 0,5 l 215 kcal, Weizen
-> alkoholfrei 0,5 l 160 kcal, Stout 0,33 l 115 kcal, Cola 0,33 l 139 kcal, Spezi 0,5 l
-> 200 kcal, Kräuterlimo 0,33 l 109 kcal.
+> Vorgaben je Getränk:
+> • Bier 0,5 l: 210 kcal
+> • Pils 0,33 l: 140 kcal
+> • Weizen 0,5 l: 215 kcal
+> • Weizen alkoholfrei 0,5 l: 160 kcal
+> • Stout 0,33 l: 115 kcal
+> • Cola 0,33 l: 139 kcal
+> • Spezi 0,5 l: 200 kcal
+> • Kräuterlimo 0,33 l: 109 kcal
 >
 > Kostenlose Fortsetzung der Idee hinter dem eingestellten „Beers Earned Plus".
 > Nur zum Spaß: Kalorienwerte sind Schätzungen. Bitte verantwortungsvoll genießen.
