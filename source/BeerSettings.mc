@@ -9,7 +9,10 @@ import Toybox.Lang;
 module BeerSettings {
 
     const KEY_DRINK = "drink";
-    const KEY_CALORIES = "caloriesPerBeer";
+    const KEY_CUSTOM_CALORIES = "useCustomCalories";
+    const KEY_CALORIES = "caloriesPerBeer";  // only counts with KEY_CUSTOM_CALORIES
+    const KEY_CUSTOM_NAME = "useCustomName"; // phone only, like KEY_NAME
+    const KEY_NAME = "customName";           // only recorded with KEY_CUSTOM_NAME
     const KEY_ROUNDING = "roundingMode";
     const KEY_BACKGROUND = "background";
     const KEY_POPUP = "alertPopup";
@@ -20,24 +23,28 @@ module BeerSettings {
     const KEY_OLD_STYLE = "beerStyle";  // 0 Pils, 1 Hefeweizen, 2 Amber, 3 Red Ale, 4 Stout
     const KEY_OLD_SHAPE = "glassShape"; // 0 Mug, 1 Weizen, 2 Pint, 3 Bottle
 
-    // Application.Storage keys: drink and calories as last seen by sync().
+    // Application.Storage keys. STORED_LAYOUT holds the settings layout the install has
+    // been moved to, LAYOUT since 1.5.0. Before, 1.2.0 to 1.4.0 kept the drink and the
+    // calories as last seen; migrate() reads and deletes them.
+    const STORED_LAYOUT = "layout";
+    const LAYOUT = 2;
     const SEEN_DRINK = "seenDrink";
     const SEEN_CALORIES = "seenCalories";
 
-    // List values run in display order (the beers, then the soft drinks): the drink
-    // menu lists them in value order.
+    // Released values never change: a new drink takes the next free value and its
+    // place in drinkOrder().
     enum {
-        DRINK_MUG = 0,       // lager in a handled mug
+        DRINK_MUG = 0,       // beer in a handled mug
         DRINK_PILS = 1,
         DRINK_WHEAT = 2,
-        DRINK_BOTTLE = 3,    // bottled beer
+        DRINK_BOTTLE = 3,    // beer in a bottle
         DRINK_STOUT = 4,
         DRINK_COLA = 5,
         DRINK_SPEZI = 6,     // cola with orange soda, in a labelled bottle
-        DRINK_HERBAL = 7     // herbal soda
+        DRINK_HERBAL = 7,    // herbal soda
+        DRINK_WHEAT_FREE = 8 // alcohol-free wheat beer
     }
-    const DRINK_COUNT = 8;
-    const DRINK_FIRST_SOFT = 5; // this drink and all after it are soft drinks
+    const DRINK_COUNT = 9;
 
     // Vessels. No brand logos or copied label artwork.
     enum {
@@ -48,13 +55,14 @@ module BeerSettings {
         SHAPE_COLA_BOTTLE = 4 // waisted soda bottle
     }
 
-    // What a drink brings along, both indexed by DRINK_*: its vessel, and the default
-    // kcal that the calorie setting starts from. They are for the size named in the
-    // drink's label (strings.xml): 0.5 l for mug, bottle and Spezi, else 0.33 l.
+    // What a drink brings along, both indexed by DRINK_*: its vessel, and its preset
+    // kcal, which count unless the user sets their own. The presets assume 0.5 l of the
+    // beers (not Pilsner and stout) and of Spezi, else 0.33 l; README.md, STORE.md and
+    // the SettingsCaloriesHint strings list them.
     const DRINK_SHAPES = [SHAPE_MUG, SHAPE_PINT, SHAPE_WEIZEN, SHAPE_BOTTLE, SHAPE_PINT,
-        SHAPE_COLA_BOTTLE, SHAPE_BOTTLE, SHAPE_BOTTLE] as Array<Number>;
-    const DRINK_CALORIES = [210.0f, 140.0f, 142.0f, 200.0f, 115.0f,
-        139.0f, 200.0f, 109.0f] as Array<Float>;
+        SHAPE_COLA_BOTTLE, SHAPE_BOTTLE, SHAPE_BOTTLE, SHAPE_WEIZEN] as Array<Number>;
+    const DRINK_CALORIES = [210.0f, 140.0f, 215.0f, 210.0f, 115.0f,
+        139.0f, 200.0f, 109.0f, 160.0f] as Array<Float>;
 
     enum {
         BG_AUTO = 0, // follow the activity's own background colour
@@ -77,7 +85,9 @@ module BeerSettings {
 
     class Config {
         var drink as Number = DRINK_MUG;
-        var caloriesPerBeer as Float = 210.0f; // of whatever drink is chosen
+        var customCalories as Boolean = false;
+        var caloriesPerBeer as Float = 210.0f; // what counts: the user's own or the drink's preset
+        var name as String? = null;            // the user's own name for the drink, or null
         var rounding as Number = ROUND_EXACT;
         var background as Number = BG_AUTO;
         var alertPopup as Boolean = true;
@@ -89,10 +99,17 @@ module BeerSettings {
         }
 
         // Re-read all properties, falling back to defaults for missing or out-of-range values.
-        // Call sync() first where the drink may have changed.
         function load() as Void {
             drink = readNumber(KEY_DRINK, DRINK_MUG, DRINK_COUNT);
-            caloriesPerBeer = readCalories(drink);
+            customCalories = readBool(KEY_CUSTOM_CALORIES, false);
+            caloriesPerBeer = customCalories ? readCalories(drink) : DRINK_CALORIES[drink];
+            name = null;
+            if (readBool(KEY_CUSTOM_NAME, false)) {
+                var v = Application.Properties.getValue(KEY_NAME);
+                if (v instanceof String && v.length() > 0) {
+                    name = v;
+                }
+            }
             rounding = readNumber(KEY_ROUNDING, ROUND_EXACT, ROUNDING_COUNT);
             background = readNumber(KEY_BACKGROUND, BG_AUTO, BG_COUNT);
             alertPopup = readBool(KEY_POPUP, true);
@@ -101,36 +118,52 @@ module BeerSettings {
         }
     }
 
-    //! Keep the calories in step with the drink: another drink brings its own default,
-    //! unless the same change also set the calories. The first run of 1.2.0 picks the
-    //! drink from the old beer and glass settings and keeps the calories.
+    //! Move the settings of an older release to the 1.5.0 layout, once; call it before
+    //! the first Config. Before 1.5.0 a drink change copied the drink's preset into the
+    //! calories. Calories that are no preset were set by hand and now become the user's
+    //! own; presets give way to the new ones. An update from 1.1.0 or older first picks
+    //! the drink from the beer and glass settings.
     //! Not part of Config.load() to keep the call stack shallow.
-    function sync() as Void {
-        var drink = readNumber(KEY_DRINK, DRINK_MUG, DRINK_COUNT);
+    function migrate() as Void {
+        var layout = Application.Storage.getValue(STORED_LAYOUT);
+        if (layout instanceof Number && layout >= LAYOUT) {
+            return;
+        }
         // Cast: equals() on the untyped storage values doesn't compile for older devices.
         var seen = Application.Storage.getValue(SEEN_DRINK) as Number?;
-        var seenCalories = Application.Storage.getValue(SEEN_CALORIES) as Float?;
-        var firstRun = seen == null;
-        if (seen == null) {
-            if (drink == DRINK_MUG) {
-                drink = upgradedDrink();
+        var drink = readNumber(KEY_DRINK, DRINK_MUG, DRINK_COUNT);
+        if (seen == null && drink == DRINK_MUG) {
+            drink = upgradedDrink(); // still the mug on a fresh install
+            if (drink != DRINK_MUG) {
                 Application.Properties.setValue(KEY_DRINK, drink);
-            } else {
-                // Already chosen in the phone app before the first run.
-                seen = DRINK_MUG;
-                seenCalories = DRINK_CALORIES[DRINK_MUG];
             }
         }
-        var calories = readCalories(drink);
-        if (seen != null && seen != drink && seenCalories == calories) {
-            calories = DRINK_CALORIES[drink];
-            Application.Properties.setValue(KEY_CALORIES, calories);
+        // Already ticked: set in the phone app before this first run.
+        if (!readBool(KEY_CUSTOM_CALORIES, false)) {
+            // The presets of 1.2.0 (also those of 1.3.0) and of 1.4.0, a pair per drink.
+            // Local, so the array only exists during the move.
+            var old = [150.0f, 210.0f, 140.0f, 140.0f, 150.0f, 142.0f, 140.0f, 200.0f,
+                150.0f, 115.0f, 139.0f, 139.0f, 132.0f, 200.0f, 109.0f, 109.0f] as Array<Float>;
+            var cal = readCalories(drink);
+            var preset = cal == DRINK_CALORIES[drink];
+            if (2 * drink < old.size()) {
+                preset = preset || cal == old[2 * drink] || cal == old[2 * drink + 1];
+            }
+            if (seen == null) {
+                // Never seen by 1.2.0 or later: 150 kcal was the default before 1.4.0, 210 since.
+                preset = preset || cal == 150.0f || cal == 210.0f;
+            } else if (seen != drink) {
+                // A drink chosen on the phone since the last run, the calories untouched.
+                var seenCalories = Application.Storage.getValue(SEEN_CALORIES) as Float?;
+                preset = preset || cal == seenCalories;
+            }
+            if (!preset) {
+                Application.Properties.setValue(KEY_CUSTOM_CALORIES, true);
+            }
         }
-        // Runs on every onShow(), so only write what changed.
-        if (firstRun || drink != seen || calories != seenCalories) {
-            Application.Storage.setValue(SEEN_DRINK, drink);
-            Application.Storage.setValue(SEEN_CALORIES, calories);
-        }
+        Application.Storage.setValue(STORED_LAYOUT, LAYOUT);
+        Application.Storage.deleteValue(SEEN_DRINK);
+        Application.Storage.deleteValue(SEEN_CALORIES);
     }
 
     // The drink closest to the beer and glass chosen before 1.2.0.
@@ -147,7 +180,19 @@ module BeerSettings {
         return shape == SHAPE_PINT ? DRINK_PILS : DRINK_MUG;
     }
 
-    //! The calorie setting, or the drink's default if it is missing or out of range.
+    //! The order both drink lists show, the beers first; settings.xml lists its entries
+    //! the same way. A function, so the array only exists while the list is open.
+    function drinkOrder() as Array<Number> {
+        return [DRINK_MUG, DRINK_BOTTLE, DRINK_PILS, DRINK_WHEAT, DRINK_WHEAT_FREE,
+            DRINK_STOUT, DRINK_COLA, DRINK_SPEZI, DRINK_HERBAL] as Array<Number>;
+    }
+
+    //! Soft drinks only fizz, and the alert names them as such.
+    function isSoft(drink as Number) as Boolean {
+        return drink >= DRINK_COLA && drink <= DRINK_HERBAL;
+    }
+
+    //! The stored calories, or the drink's preset if they are missing or out of range.
     function readCalories(drink as Number) as Float {
         var v = Application.Properties.getValue(KEY_CALORIES);
         if (v instanceof Number || v instanceof Float || v instanceof Long || v instanceof Double) {

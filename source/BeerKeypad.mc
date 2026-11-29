@@ -5,7 +5,8 @@ import Toybox.System;
 import Toybox.WatchUi;
 
 //! Number pad for the calories per drink. Tap the keys on a touch screen, or move the
-//! highlight with up / down and press it with select. Back leaves without saving.
+//! highlight with up / down and press it with select. Back leaves without saving, and
+//! so does OK before the first digit.
 class BeerKeypad extends WatchUi.View {
 
     const KEY_DELETE = 9;
@@ -153,8 +154,9 @@ class BeerKeypadDelegate extends WatchUi.BehaviorDelegate {
         }
         var value = _pad.entry();
         if (value != null) {
+            // A typed value is the user's own, for every drink.
             Application.Properties.setValue(BeerSettings.KEY_CALORIES, value.toFloat());
-            BeerSettings.sync();
+            Application.Properties.setValue(BeerSettings.KEY_CUSTOM_CALORIES, true);
             _menu.showDrink(new BeerSettings.Config());
             getApp().onSettingsChanged();
         }

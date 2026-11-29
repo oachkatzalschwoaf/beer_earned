@@ -8,20 +8,26 @@
 
     <string id="SettingsCaloriesPerBeer">kcal por bebida</string>
     <string id="SettingsDrink">Bebida</string>
+    <string id="SettingsCustomCalories">kcal propias</string>
+    <string id="SettingsCaloriesHint">Con kcal propias, este valor cuenta para cada bebida. Si no, cada bebida cuenta con su valor predefinido: cerveza 210, pilsner 140, trigo 215, trigo sin alcohol 160, stout 115, cola 139, Spezi 200, hierbas 109 kcal.</string>
+    <string id="SettingsCustomName">Nombre propio</string>
+    <string id="SettingsName">Nombre en la actividad</string>
+    <string id="SettingsNameHint">Se guarda con cada actividad en lugar del nombre de la bebida.</string>
     <string id="SettingsBackground">Fondo</string>
     <string id="SettingsRounding">Recuento</string>
     <string id="SettingsAlertPopup">Aviso por bebida</string>
     <string id="SettingsAlertVibrate">Vibración por bebida</string>
     <string id="SettingsAlertTone">Tono por bebida</string>
 
-    <string id="DrinkMug">Jarra 0,5l (210 kcal)</string>
-    <string id="DrinkPils">Pilsner 0,33l (140 kcal)</string>
-    <string id="DrinkWheat">Trigo 0,33l (142 kcal)</string>
-    <string id="DrinkBottle">Botella 0,5l (200 kcal)</string>
-    <string id="DrinkStout">Stout 0,33l (115 kcal)</string>
-    <string id="DrinkCola">Cola 0,33l (139 kcal)</string>
-    <string id="DrinkSpezi">Spezi 0,5l (200 kcal)</string>
-    <string id="DrinkHerbal">Hierbas 0,33l (109 kcal)</string>
+    <string id="DrinkMug">Cerveza (jarra)</string>
+    <string id="DrinkBottle">Cerveza (botella)</string>
+    <string id="DrinkPils">Pilsner</string>
+    <string id="DrinkWheat">Trigo</string>
+    <string id="DrinkWheatFree">Trigo sin alcohol</string>
+    <string id="DrinkStout">Stout</string>
+    <string id="DrinkCola">Cola</string>
+    <string id="DrinkSpezi">Spezi</string>
+    <string id="DrinkHerbal">Hierbas</string>
 
     <string id="BgAuto">Automático</string>
     <string id="BgBlack">Negro</string>

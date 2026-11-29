@@ -91,21 +91,27 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > shows a glass filling up toward your next one, with foam and rising bubbles. Every whole
 > beer earned gets a "Cheers!" pop-up.
 >
-> • Eight drinks, each with its own look: mug, Pilsner, wheat beer, bottled beer, stout,
->   cola, Spezi or herbal soda
+> • Nine drinks, each with its own look: beer in a mug or bottle, Pilsner, wheat beer,
+>   alcohol-free wheat beer, stout, cola, Spezi or herbal soda
 > • Fits any data screen layout, from 1 to 8 fields, on round and rectangular screens
 > • Automatic, black or white background
 > • Optional vibration and tone for each beer
-> • Calories per drink preset for each one and adjustable on a number pad
+> • Each drink counts with its preset, or set your own kcal for all drinks, on the watch
+>   with a number pad
 > • Count with one decimal, in whole drinks or rounded
 > • Saved with your activity: Garmin Connect shows a beers chart, the total and your drink
 >   in the summary, and beers per lap
+> • Give the drink your own name for Garmin Connect, if you like
 > • Settings in the Connect IQ app or right on the watch
+>
+> Presets: beer 0.5 l 210 kcal, Pilsner 0.33 l 140 kcal, wheat beer 0.5 l 215 kcal,
+> alcohol-free wheat beer 0.5 l 160 kcal, stout 0.33 l 115 kcal, cola 0.33 l 139 kcal,
+> Spezi 0.5 l 200 kcal, herbal soda 0.33 l 109 kcal.
 >
 > A free continuation of the idea behind the discontinued "Beers Earned Plus".
 > Just for fun: calorie values are estimates. Please drink responsibly.
 
-**What's new (1.4.0):** Every drink now shows its size (0.33 l or 0.5 l), with revised calorie presets. Your stored calories are kept: to get a new preset, choose another drink and then yours again.
+**What's new (1.5.0):** Drinks now show only their name, and alcohol-free wheat beer is new. Each drink counts with its preset (wheat beer now 0.5 l, 215 kcal); the description lists them all. Turn on "Custom kcal" to use your own value for every drink. In the Connect IQ app you can also give the drink your own name for Garmin Connect. Calories you had set yourself are kept.
 
 ### Deutsch
 
@@ -117,21 +123,27 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > und zeigt ein Glas, das sich bis zum nächsten Bier füllt, mit Schaumkrone und
 > aufsteigenden Bläschen. Für jedes volle Bier gibt es ein „Prost!"-Pop-up.
 >
-> • Acht Getränke mit eigenem Aussehen: Krug, Pils, Weizen, Flaschenbier, Stout, Cola,
->   Spezi oder Kräuterlimo
+> • Neun Getränke mit eigenem Aussehen: Bier im Krug oder aus der Flasche, Pils, Weizen,
+>   Weizen alkoholfrei, Stout, Cola, Spezi oder Kräuterlimo
 > • Passt in jedes Datenseiten-Layout, von 1 bis 8 Feldern, auf runden und eckigen Displays
 > • Hintergrund automatisch, schwarz oder weiß
 > • Auf Wunsch Vibration und Ton bei jedem Bier
-> • Kalorien je Getränk voreingestellt und über ein Tastenfeld änderbar
+> • Jedes Getränk zählt mit seiner Vorgabe, oder du stellst eigene kcal für alle Getränke
+>   ein, auf der Uhr über ein Tastenfeld
 > • Zählweise mit einer Nachkommastelle, in ganzen Getränken oder gerundet
 > • Wird mit der Aktivität gespeichert: Garmin Connect zeigt ein Bier-Diagramm, Summe und
 >   Getränk in der Zusammenfassung und die Biere pro Runde
+> • Auf Wunsch eine eigene Bezeichnung für das Getränk in Garmin Connect
 > • Einstellungen in der Connect-IQ-App oder direkt auf der Uhr
+>
+> Vorgaben: Bier 0,5 l 210 kcal, Pils 0,33 l 140 kcal, Weizen 0,5 l 215 kcal, Weizen
+> alkoholfrei 0,5 l 160 kcal, Stout 0,33 l 115 kcal, Cola 0,33 l 139 kcal, Spezi 0,5 l
+> 200 kcal, Kräuterlimo 0,33 l 109 kcal.
 >
 > Kostenlose Fortsetzung der Idee hinter dem eingestellten „Beers Earned Plus".
 > Nur zum Spaß: Kalorienwerte sind Schätzungen. Bitte verantwortungsvoll genießen.
 
-**Neuigkeiten (1.4.0):** Jedes Getränk zeigt jetzt seine Größe (0,33 l oder 0,5 l), mit überarbeiteten Kalorienvorgaben. Deine gespeicherten Kalorien bleiben erhalten: Für eine neue Vorgabe wähle ein anderes Getränk und dann wieder deines.
+**Neuigkeiten (1.5.0):** Getränke zeigen jetzt nur noch ihren Namen, neu ist Weizen alkoholfrei. Jedes Getränk zählt mit seiner Vorgabe (Weizen jetzt 0,5 l, 215 kcal); die Beschreibung nennt alle. Mit „Eigene kcal" gilt dein eigener Wert für jedes Getränk. In der Connect-IQ-App kannst du dem Getränk außerdem eine eigene Bezeichnung für Garmin Connect geben. Selbst eingestellte Kalorien bleiben erhalten.
 
 ### Français
 
@@ -143,22 +155,28 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > bières et affiche un verre qui se remplit jusqu'à la prochaine, avec mousse et bulles qui
 > montent. Chaque bière entière gagnée déclenche un pop-up « Santé ! ».
 >
-> • Huit boissons, chacune avec son style : chope, pils, blanche, bière en bouteille,
->   stout, cola, Spezi ou soda aux herbes
+> • Neuf boissons, chacune avec son style : bière en chope ou en bouteille, pils, blanche,
+>   blanche sans alcool, stout, cola, Spezi ou soda aux herbes
 > • S'adapte à toutes les pages de données, de 1 à 8 champs, sur écrans ronds et
 >   rectangulaires
 > • Fond automatique, noir ou blanc
 > • Vibration et son en option pour chaque bière
-> • Calories préréglées pour chaque boisson, modifiables sur un pavé numérique
+> • Chaque boisson compte avec sa valeur par défaut, ou règle tes propres kcal pour toutes
+>   les boissons, sur la montre avec un pavé numérique
 > • Compte avec une décimale, en boissons entières ou arrondi
 > • Enregistré avec ton activité : Garmin Connect affiche un graphique des bières, le
 >   total et ta boisson dans le résumé et les bières par circuit
+> • Donne si tu veux ton propre nom à la boisson dans Garmin Connect
 > • Réglages dans l'application Connect IQ ou directement sur la montre
+>
+> Valeurs par défaut : bière 0,5 l 210 kcal, pils 0,33 l 140 kcal, blanche 0,5 l 215 kcal,
+> blanche sans alcool 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
+> Spezi 0,5 l 200 kcal, soda aux herbes 0,33 l 109 kcal.
 >
 > Suite gratuite de l'idée du « Beers Earned Plus », qui n'est plus disponible.
 > Juste pour le plaisir : les calories sont des estimations. À consommer avec modération.
 
-**Nouveautés (1.4.0) :** Chaque boisson indique désormais sa contenance (0,33 l ou 0,5 l), avec des calories par défaut revues. Tes calories enregistrées sont conservées : pour obtenir la nouvelle valeur, choisis une autre boisson, puis de nouveau la tienne.
+**Nouveautés (1.5.0) :** Les boissons n'affichent plus que leur nom, et la blanche sans alcool fait son entrée. Chaque boisson compte avec sa valeur par défaut (blanche désormais 0,5 l, 215 kcal) ; la description les liste toutes. Active « kcal personnalisées » pour utiliser ta propre valeur pour chaque boisson. Dans l'application Connect IQ, tu peux aussi donner ton propre nom à la boisson pour Garmin Connect. Les calories que tu avais réglées toi-même sont conservées.
 
 ### Español
 
@@ -170,22 +188,28 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > en cervezas y muestra un vaso que se llena hasta la siguiente, con espuma y burbujas que
 > suben. Cada cerveza entera ganada trae un aviso de «¡Salud!».
 >
-> • Ocho bebidas, cada una con su aspecto: jarra, pilsner, trigo, botellín, stout, cola,
->   Spezi o refresco de hierbas
+> • Nueve bebidas, cada una con su aspecto: cerveza en jarra o en botella, pilsner, trigo,
+>   trigo sin alcohol, stout, cola, Spezi o refresco de hierbas
 > • Se adapta a cualquier pantalla de datos, de 1 a 8 campos, en pantallas redondas y
 >   rectangulares
 > • Fondo automático, negro o blanco
 > • Vibración y tono opcionales con cada cerveza
-> • Calorías preajustadas para cada bebida y modificables con un teclado numérico
+> • Cada bebida cuenta con su valor predefinido, o ajusta tus propias kcal para todas las
+>   bebidas, en el reloj con un teclado numérico
 > • Cuenta con un decimal, en bebidas enteras o redondeadas
 > • Se guarda con tu actividad: Garmin Connect muestra un gráfico de cervezas, el total y
 >   tu bebida en el resumen y las cervezas por vuelta
+> • Si quieres, da a la bebida tu propio nombre en Garmin Connect
 > • Ajustes en la app Connect IQ o directamente en el reloj
+>
+> Valores predefinidos: cerveza 0,5 l 210 kcal, pilsner 0,33 l 140 kcal, trigo 0,5 l
+> 215 kcal, trigo sin alcohol 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
+> Spezi 0,5 l 200 kcal, refresco de hierbas 0,33 l 109 kcal.
 >
 > Continuación gratuita de la idea del ya retirado «Beers Earned Plus».
 > Solo por diversión: las calorías son estimaciones. Bebe con moderación.
 
-**Novedades (1.4.0):** Cada bebida muestra ahora su tamaño (0,33 l o 0,5 l), con calorías predefinidas revisadas. Se conservan tus calorías guardadas: para obtener el nuevo valor, elige otra bebida y vuelve a la tuya.
+**Novedades (1.5.0):** Las bebidas muestran ahora solo su nombre, y llega el trigo sin alcohol. Cada bebida cuenta con su valor predefinido (trigo ahora 0,5 l, 215 kcal); la descripción los recoge todos. Activa «kcal propias» para usar tu propio valor con cada bebida. En la app Connect IQ también puedes dar a la bebida tu propio nombre para Garmin Connect. Se conservan las calorías que habías ajustado tú.
 
 ### Italiano
 
@@ -197,21 +221,27 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > e mostra un bicchiere che si riempie fino alla prossima, con schiuma e bollicine che
 > salgono. Ogni birra intera guadagnata fa comparire un pop-up «Cin cin!».
 >
-> • Otto bevande, ognuna con il suo aspetto: boccale, pils, weizen, birra in bottiglia,
->   stout, cola, Spezi o bibita alle erbe
+> • Nove bevande, ognuna con il suo aspetto: birra in boccale o in bottiglia, pils, weizen,
+>   weizen analcolica, stout, cola, Spezi o bibita alle erbe
 > • Si adatta a ogni pagina dati, da 1 a 8 campi, su schermi rotondi e rettangolari
 > • Sfondo automatico, nero o bianco
 > • Vibrazione e tono opzionali per ogni birra
-> • Calorie preimpostate per ogni bevanda e modificabili con un tastierino
+> • Ogni bevanda conta con il suo valore predefinito, oppure imposta le tue kcal per tutte
+>   le bevande, sull'orologio con un tastierino
 > • Conta con un decimale, in bevande intere o arrotondate
 > • Salvato con l'attività: Garmin Connect mostra un grafico delle birre, il totale e la
 >   tua bevanda nel riepilogo e le birre per giro
+> • Se vuoi, dai alla bevanda un nome tuo in Garmin Connect
 > • Impostazioni nell'app Connect IQ o direttamente sull'orologio
+>
+> Valori predefiniti: birra 0,5 l 210 kcal, pils 0,33 l 140 kcal, weizen 0,5 l 215 kcal,
+> weizen analcolica 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
+> Spezi 0,5 l 200 kcal, bibita alle erbe 0,33 l 109 kcal.
 >
 > Continuazione gratuita dell'idea alla base di «Beers Earned Plus», non più disponibile.
 > Solo per divertimento: le calorie sono stime. Bevi responsabilmente.
 
-**Novità (1.4.0):** Ogni bevanda ora mostra il formato (0,33 l o 0,5 l), con calorie predefinite aggiornate. Le calorie salvate restano invariate: per ottenere il nuovo valore, scegli un'altra bevanda e poi di nuovo la tua.
+**Novità (1.5.0):** Le bevande ora mostrano solo il nome, ed è arrivata la weizen analcolica. Ogni bevanda conta con il suo valore predefinito (weizen ora 0,5 l, 215 kcal); la descrizione li elenca tutti. Attiva «kcal personalizzate» per usare il tuo valore per ogni bevanda. Nell'app Connect IQ puoi anche dare alla bevanda un nome tuo per Garmin Connect. Le calorie che avevi impostato tu restano invariate.
 
 ### Nederlands
 
@@ -223,21 +253,27 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > een glas dat volloopt tot het volgende, met schuimkraag en opstijgende belletjes. Elk vol
 > bier dat je verdient levert een "Proost!"-pop-up op.
 >
-> • Acht drankjes met elk een eigen uiterlijk: bierpul, pils, weizen, flesje bier, stout,
->   cola, Spezi of kruidenfris
+> • Negen drankjes met elk een eigen uiterlijk: bier uit een pul of een flesje, pils,
+>   weizen, weizen alcoholvrij, stout, cola, Spezi of kruidenfris
 > • Past in elke datapagina, van 1 tot 8 velden, op ronde en rechthoekige schermen
 > • Achtergrond automatisch, zwart of wit
 > • Optioneel trillen en een toon bij elk bier
-> • Calorieën per drankje vooraf ingesteld en aan te passen met een cijferblok
+> • Elk drankje telt met zijn standaardwaarde, of stel je eigen kcal in voor alle
+>   drankjes, op het horloge met een cijferblok
 > • Tel met één decimaal, in hele drankjes of afgerond
 > • Opgeslagen bij je activiteit: Garmin Connect toont een biergrafiek, het totaal en je
 >   drankje in de samenvatting en de bieren per ronde
+> • Geef het drankje desgewenst een eigen naam in Garmin Connect
 > • Instellingen in de Connect IQ-app of direct op het horloge
+>
+> Standaardwaarden: bier 0,5 l 210 kcal, pils 0,33 l 140 kcal, weizen 0,5 l 215 kcal,
+> weizen alcoholvrij 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
+> Spezi 0,5 l 200 kcal, kruidenfris 0,33 l 109 kcal.
 >
 > Gratis voortzetting van het idee achter het niet meer beschikbare "Beers Earned Plus".
 > Alleen voor de lol: calorieën zijn schattingen. Geniet, maar drink met mate.
 
-**Nieuw (1.4.0):** Elk drankje toont nu de inhoud (0,33 l of 0,5 l), met herziene standaardcalorieën. Je opgeslagen calorieën blijven behouden: kies voor de nieuwe waarde een ander drankje en daarna weer het jouwe.
+**Nieuw (1.5.0):** Drankjes tonen nu alleen hun naam, en weizen alcoholvrij is nieuw. Elk drankje telt met zijn standaardwaarde (weizen nu 0,5 l, 215 kcal); de beschrijving noemt ze allemaal. Zet "Eigen kcal" aan om je eigen waarde voor elk drankje te gebruiken. In de Connect IQ-app kun je het drankje ook een eigen naam voor Garmin Connect geven. Calorieën die je zelf had ingesteld blijven behouden.
 
 ### Čeština
 
@@ -249,22 +285,28 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > sklenici, která se plní k dalšímu pivu, s pěnou a stoupajícími bublinkami. Za každé celé
 > vydělané pivo vyskočí okno „Na zdraví!“.
 >
-> • Osm nápojů, každý s vlastním vzhledem: korbel, pils, pšeničné, lahvové pivo, stout,
->   cola, Spezi nebo bylinná limonáda
+> • Devět nápojů, každý s vlastním vzhledem: pivo v korbelu nebo z láhve, pils, pšeničné,
+>   pšeničné nealko, stout, cola, Spezi nebo bylinná limonáda
 > • Hodí se do každého rozvržení datové obrazovky, od 1 do 8 polí, na kulatých
 >   i obdélníkových displejích
 > • Pozadí automatické, černé nebo bílé
 > • Volitelně vibrace a tón za každé pivo
-> • Kalorie přednastavené pro každý nápoj a upravitelné na číselné klávesnici
+> • Každý nápoj se počítá se svou výchozí hodnotou, nebo si nastavte vlastní kcal pro
+>   všechny nápoje, v hodinkách na číselné klávesnici
 > • Počítání s jedním desetinným místem, v celých nápojích nebo zaokrouhleně
 > • Ukládá se s aktivitou: Garmin Connect zobrazí graf piv, součet a váš nápoj v přehledu
 >   a piva za okruh
+> • Volitelně vlastní název nápoje v Garmin Connect
 > • Nastavení v aplikaci Connect IQ nebo přímo v hodinkách
+>
+> Výchozí hodnoty: pivo 0,5 l 210 kcal, pils 0,33 l 140 kcal, pšeničné 0,5 l 215 kcal,
+> pšeničné nealko 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
+> Spezi 0,5 l 200 kcal, bylinná limonáda 0,33 l 109 kcal.
 >
 > Bezplatné pokračování nápadu, na kterém stála již nedostupná aplikace „Beers Earned Plus“.
 > Jen pro zábavu: hodnoty kalorií jsou odhady. Pijte zodpovědně.
 
-**Novinky (1.4.0):** Každý nápoj nyní ukazuje svou velikost (0,33 l nebo 0,5 l) a má upravené výchozí kalorie. Uložené kalorie zůstávají: novou hodnotu získáte, když vyberete jiný nápoj a pak znovu ten svůj.
+**Novinky (1.5.0):** Nápoje teď ukazují jen svůj název a nově je tu pšeničné nealko. Každý nápoj se počítá se svou výchozí hodnotou (pšeničné nyní 0,5 l, 215 kcal); popis uvádí všechny. Zapněte „Vlastní kcal“ a vaše hodnota bude platit pro každý nápoj. V aplikaci Connect IQ můžete nápoji dát i vlastní název pro Garmin Connect. Kalorie, které jste si nastavili sami, zůstávají.
 
 ### Polski
 
@@ -276,22 +318,28 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > szklankę, która napełnia się do następnego piwa, z pianą i unoszącymi się bąbelkami. Za
 > każde pełne zarobione piwo pojawia się okienko „Na zdrowie!”.
 >
-> • Osiem napojów, każdy z własnym wyglądem: kufel, pils, pszeniczne, piwo butelkowe,
->   stout, cola, Spezi lub napój ziołowy
+> • Dziewięć napojów, każdy z własnym wyglądem: piwo w kuflu lub z butelki, pils,
+>   pszeniczne, pszeniczne bezalkoholowe, stout, cola, Spezi lub napój ziołowy
 > • Pasuje do każdego układu ekranu danych, od 1 do 8 pól, na okrągłych i prostokątnych
 >   ekranach
 > • Tło automatyczne, czarne lub białe
 > • Opcjonalnie wibracja i dźwięk przy każdym piwie
-> • Kalorie ustawione dla każdego napoju, do zmiany na klawiaturze numerycznej
+> • Każdy napój liczy się ze swoją wartością domyślną albo ustaw własne kcal dla
+>   wszystkich napojów, na zegarku na klawiaturze numerycznej
 > • Liczenie z jednym miejscem po przecinku, w całych napojach lub z zaokrągleniem
 > • Zapisywane z aktywnością: Garmin Connect pokazuje wykres piw, sumę i twój napój w
 >   podsumowaniu oraz piwa na okrążenie
+> • Opcjonalnie własna nazwa napoju w Garmin Connect
 > • Ustawienia w aplikacji Connect IQ lub bezpośrednio na zegarku
+>
+> Wartości domyślne: piwo 0,5 l 210 kcal, pils 0,33 l 140 kcal, pszeniczne 0,5 l 215 kcal,
+> pszeniczne bezalkoholowe 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
+> Spezi 0,5 l 200 kcal, napój ziołowy 0,33 l 109 kcal.
 >
 > Darmowa kontynuacja pomysłu wycofanej aplikacji „Beers Earned Plus”.
 > Tylko dla zabawy: wartości kalorii są szacunkowe. Pij odpowiedzialnie.
 
-**Nowości (1.4.0):** Każdy napój pokazuje teraz swoją pojemność (0,33 l lub 0,5 l) i ma poprawione domyślne kalorie. Zapisane kalorie zostają: aby pobrać nową wartość, wybierz inny napój, a potem znów swój.
+**Nowości (1.5.0):** Napoje pokazują teraz tylko nazwę, a nowością jest pszeniczne bezalkoholowe. Każdy napój liczy się ze swoją wartością domyślną (pszeniczne teraz 0,5 l, 215 kcal); opis podaje wszystkie. Włącz „Własne kcal”, aby używać własnej wartości dla każdego napoju. W aplikacji Connect IQ możesz też nadać napojowi własną nazwę dla Garmin Connect. Samodzielnie ustawione kalorie zostają.
 
 ### Português
 
@@ -303,22 +351,28 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > cervejas e mostra um copo que se enche até a próxima, com espuma e bolhas subindo. Cada
 > cerveja inteira conquistada traz um pop-up de "Saúde!".
 >
-> • Oito bebidas, cada uma com seu visual: caneca, pilsen, trigo, cerveja de garrafa,
->   stout, cola, Spezi ou refrigerante de ervas
+> • Nove bebidas, cada uma com seu visual: cerveja na caneca ou na garrafa, pilsen, trigo,
+>   trigo sem álcool, stout, cola, Spezi ou refrigerante de ervas
 > • Cabe em qualquer layout de tela de dados, de 1 a 8 campos, em telas redondas e
 >   retangulares
 > • Fundo automático, preto ou branco
 > • Vibração e som opcionais a cada cerveja
-> • Calorias predefinidas para cada bebida e ajustáveis em um teclado numérico
+> • Cada bebida conta com seu valor padrão, ou defina suas próprias kcal para todas as
+>   bebidas, no relógio com um teclado numérico
 > • Conte com uma casa decimal, em bebidas inteiras ou arredondadas
 > • Salvo com a atividade: o Garmin Connect mostra um gráfico de cervejas, o total e sua
 >   bebida no resumo e as cervejas por volta
+> • Se quiser, dê à bebida um nome próprio no Garmin Connect
 > • Configurações no app Connect IQ ou direto no relógio
+>
+> Valores padrão: cerveja 0,5 l 210 kcal, pilsen 0,33 l 140 kcal, trigo 0,5 l 215 kcal,
+> trigo sem álcool 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
+> Spezi 0,5 l 200 kcal, refrigerante de ervas 0,33 l 109 kcal.
 >
 > Continuação gratuita da ideia por trás do descontinuado "Beers Earned Plus".
 > Só por diversão: as calorias são estimativas. Beba com moderação.
 
-**Novidades (1.4.0):** Cada bebida agora mostra seu tamanho (0,33 l ou 0,5 l), com calorias padrão revisadas. As calorias salvas são mantidas: para obter o novo valor, escolha outra bebida e depois a sua novamente.
+**Novidades (1.5.0):** As bebidas agora mostram só o nome, e chegou o trigo sem álcool. Cada bebida conta com seu valor padrão (trigo agora 0,5 l, 215 kcal); a descrição lista todos. Ative "kcal próprias" para usar seu próprio valor em todas as bebidas. No app Connect IQ você também pode dar à bebida um nome próprio para o Garmin Connect. As calorias que você havia ajustado são mantidas.
 
 ## Store-Material
 

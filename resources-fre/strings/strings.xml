@@ -8,20 +8,26 @@
 
     <string id="SettingsCaloriesPerBeer">kcal par boisson</string>
     <string id="SettingsDrink">Boisson</string>
+    <string id="SettingsCustomCalories">kcal personnalisées</string>
+    <string id="SettingsCaloriesHint">Avec les kcal personnalisées, cette valeur compte pour chaque boisson. Sinon, chaque boisson compte avec sa valeur par défaut : bière 210, pils 140, blanche 215, blanche sans alcool 160, stout 115, cola 139, Spezi 200, soda aux herbes 109 kcal.</string>
+    <string id="SettingsCustomName">Nom personnalisé</string>
+    <string id="SettingsName">Nom dans l’activité</string>
+    <string id="SettingsNameHint">Enregistré avec chaque activité à la place du nom de la boisson.</string>
     <string id="SettingsBackground">Fond</string>
     <string id="SettingsRounding">Comptage</string>
     <string id="SettingsAlertPopup">Pop-up par boisson</string>
     <string id="SettingsAlertVibrate">Vibration par boisson</string>
     <string id="SettingsAlertTone">Son par boisson</string>
 
-    <string id="DrinkMug">Chope 0,5l (210 kcal)</string>
-    <string id="DrinkPils">Pils 0,33l (140 kcal)</string>
-    <string id="DrinkWheat">Blanche 0,33l (142 kcal)</string>
-    <string id="DrinkBottle">Bouteille 0,5l (200 kcal)</string>
-    <string id="DrinkStout">Stout 0,33l (115 kcal)</string>
-    <string id="DrinkCola">Cola 0,33l (139 kcal)</string>
-    <string id="DrinkSpezi">Spezi 0,5l (200 kcal)</string>
-    <string id="DrinkHerbal">Soda aux herbes 0,33l (109 kcal)</string>
+    <string id="DrinkMug">Bière (chope)</string>
+    <string id="DrinkBottle">Bière (bouteille)</string>
+    <string id="DrinkPils">Pils</string>
+    <string id="DrinkWheat">Blanche</string>
+    <string id="DrinkWheatFree">Blanche sans alcool</string>
+    <string id="DrinkStout">Stout</string>
+    <string id="DrinkCola">Cola</string>
+    <string id="DrinkSpezi">Spezi</string>
+    <string id="DrinkHerbal">Soda aux herbes</string>
 
     <string id="BgAuto">Automatique</string>
     <string id="BgBlack">Noir</string>

@@ -14,8 +14,9 @@ It's an independent re-implementation: no original code or artwork is used.
 ## Features
 
 - **Live count**: kcal burned ÷ kcal per drink. Every activity starts at zero.
-- **Eight drinks**: mug, Pilsner, wheat beer, bottled beer, stout, cola, Spezi (cola mix)
-  and herbal soda. Each has its own vessel and default calories, which you can overwrite.
+- **Nine drinks**: beer in a mug or a bottle, Pilsner, wheat beer, alcohol-free wheat beer,
+  stout, cola, Spezi (cola mix) and herbal soda. Each has its own vessel and a calorie
+  preset. Your own kcal can replace the presets for every drink.
 - **Animated vessel**: it fills toward the next drink, with foam or fizz and rising bubbles.
 - **Every data-screen layout**: 1 to 8 fields, round and rectangular screens. On round
   screens the drawing stays clear of the bezel. Wide slots show a small glass next to the
@@ -24,7 +25,7 @@ It's an independent re-implementation: no original code or artwork is used.
 - **An alert for each drink**: pop-up (on by default), vibration and tone (off by default).
 - **Counting**: one decimal (default), whole drinks, rounded, or rounded up.
 - **Garmin Connect**: a "Beers Earned" chart, the total and your drink in the activity
-  summary, and beers per lap in the laps table.
+  summary, and beers per lap in the laps table. The drink can carry your own name.
 - **Settings** in the Connect IQ / Garmin Connect app or right on the watch.
 - English, German, French, Spanish, Italian, Dutch, Czech, Polish and Portuguese.
 
@@ -32,37 +33,48 @@ It's an independent re-implementation: no original code or artwork is used.
 
 | Setting | Options | Default |
 |---|---|---|
-| Drink | see below | Mug |
-| kcal per drink | 10–5000 | the drink's default |
+| Drink | see below | Beer (mug) |
+| Custom kcal | on / off | off |
+| kcal per drink | 10–5000, counts only with *Custom kcal* | 210 |
+| Custom name | on / off, phone only | off |
+| Name in the activity | up to 23 characters, phone only | empty |
 | Background | Automatic, Black, White | Automatic |
 | Counting | Whole drinks, Rounded, Rounded up, One decimal | One decimal |
 | Pop-up per drink | on / off | on |
 | Vibrate per drink | on / off | off |
 | Tone per drink | on / off | off |
 
-Choosing another drink sets *kcal per drink* to that drink's default for its size:
+Without *Custom kcal* each drink counts with its preset. The app shows no sizes; the presets
+assume these:
 
 | Drink | Vessel | Size | kcal |
 |---|---|---|---|
-| Mug | handled mug | 0.5 l | 210 |
+| Beer (mug) | handled mug | 0.5 l | 210 |
+| Beer (bottle) | beer bottle | 0.5 l | 210 |
 | Pilsner | pint glass | 0.33 l | 140 |
-| Wheat beer | wheat-beer glass | 0.33 l | 142 |
-| Bottle | beer bottle | 0.5 l | 200 |
+| Wheat beer | wheat-beer glass | 0.5 l | 215 |
+| Alcohol-free wheat beer | wheat-beer glass | 0.5 l | 160 |
 | Stout | pint glass | 0.33 l | 115 |
 | Cola | cola bottle | 0.33 l | 139 |
 | Spezi | labelled bottle | 0.5 l | 200 |
 | Herbal soda | bottle | 0.33 l | 109 |
 
-An update of the field keeps your stored *kcal per drink*. To get a changed default,
-choose another drink and then yours again.
+With *Custom kcal* on, *kcal per drink* counts for every drink, and choosing another drink
+keeps it. Turning it off brings back the presets; your value stays stored for next time.
 
 The field still calls its count "beers" in Garmin Connect, whatever the drink; the summary
-names the drink next to it.
+names the drink next to it. Both beers record as "Beer". With *Custom name* on, the summary
+shows *Name in the activity* instead, unless it's empty. That name has no watch setting,
+because the watch has no text input for data fields.
 
-On the watch, the same settings live in the activity's settings, under this data field. The
-exact menu path depends on the model. *Drink* opens a list and *kcal per drink* a number pad:
-tap the keys, or move with up / down and press select. Selecting any other item moves it to
-its next value.
+On the watch, the settings live in the activity's settings, under this data field. The exact
+menu path depends on the model. *Drink* opens a list, *Custom kcal* is a switch, and
+*kcal per drink* shows the calories that count and opens a number pad: tap the keys, or move
+with up / down and press select. Typing a value turns *Custom kcal* on. Selecting any other
+item moves it to its next value.
+
+Updating to 1.5 or later keeps calories you had set yourself and turns *Custom kcal* on for
+them. Calories that were an older preset give way to the new presets.
 
 Updating from 1.1 or older keeps your calories and counting mode, and picks the drink closest
 to your former beer and glass.
@@ -76,7 +88,7 @@ The field writes four values into the activity's FIT file:
 | `beers` (every second, unrounded) | Chart "Beers Earned" |
 | `total_beers` (session, as displayed) | Activity summary |
 | `lap_beers` (per lap) | Laps table |
-| `drink` (session, the drink's name in the watch's language) | Activity summary, "Drink" |
+| `drink` (session, the drink's name in the watch's language, or your own) | Activity summary, "Drink" |
 
 Garmin Connect only labels and charts these for apps installed from the Connect IQ store.
 With a sideloaded build the values are still in the FIT file, but Garmin Connect doesn't
@@ -122,11 +134,11 @@ the VS Code *Monkey C* extension and a developer key.
 | `source/BeersEarnedApp.mc` | App entry; settings views and change notifications |
 | `source/BeersEarnedView.mc` | The data field: calories to beers, alerts, FIT fields |
 | `source/BeerRenderer.mc` | Drawing: glasses, foam, bubbles, layout per slot size |
-| `source/BeerSettings.mc` | Setting keys, values and validated loading |
+| `source/BeerSettings.mc` | Setting keys, values, presets, validated loading and the update of older settings |
 | `source/BeerSettingsMenu.mc` | On-device settings menu and drink list |
 | `source/BeerKeypad.mc` | Number pad for the calories |
 | `source/BeerAlertView.mc` | "Cheers!" pop-up |
-| `source/BeerMath.mc` | Rounding and fill-level maths |
+| `source/BeerMath.mc` | Rounding, fill level and the recorded name |
 | `tests/` | Unit tests |
 | `resources/` | Strings, settings, FIT labels, launcher icon (`resources-<lang>/` for the translations) |
 | `store/` | Store icon and screenshots |

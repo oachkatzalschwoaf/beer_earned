@@ -89,13 +89,15 @@ and in `README.md`.
   - The mug is a rounded rectangle plus a handle ellipse. The other glasses and bottles are
     half-width profiles filled with `fillPolygon`. Cola gets a red band and Spezi a label of
     coloured waves, drawn over the contents.
-- `BeerSettings.mc`: property keys, enum values, the per-drink tables, `sync()` and a validated
-  `Config` snapshot.
-- `BeerSettingsMenu.mc`: the on-device `Menu2` and the drink list it pushes. Background and
-  counting cycle on selection. `choiceLabels()` maps list values to their string ids.
+- `BeerSettings.mc`: property keys, enum values, the per-drink tables, `migrate()` and a
+  validated `Config` snapshot.
+- `BeerSettingsMenu.mc`: the on-device `Menu2` and the drink list it pushes, in `drinkOrder()`.
+  Background and counting cycle on selection. `choiceLabels()` maps list values to their
+  string ids.
 - `BeerKeypad.mc`: the number pad for the calories, for touch screens and button devices.
 - `BeerAlertView.mc`: the "Cheers!" `DataFieldAlert`.
-- `BeerMath.mc`: rounding, count text and fill level. These are pure functions and unit-tested.
+- `BeerMath.mc`: rounding, count text, fill level, the recorded drink name and cutting text to
+  whole UTF-8 characters. These are pure functions and unit-tested.
 - `tests/BeersEarnedTests.mc`: `(:test)` functions plus two helper classes.
   - `RecordingView` overrides the protected `_createFitFields()`, because `createField` fails
     outside an activity. It also overrides `_celebrate()`.
@@ -108,15 +110,21 @@ and in `README.md`.
   parameters. That's why `BeerPainter` keeps geometry in members and its `_fit*` methods only
   measure. `drawField` then draws at shallow depth. Keep new drawing code flat, and test
   any change in the simulator, because the compiler won't catch this.
+- **Memory.** Peak RAM with 1.5.0: about 27 of 124.5 KB on the fēnix 8 Solar 51mm and 31.5 of
+  60.5 KB on the FR645M, the smallest target (simulator, *File > View Memory*). Module-level
+  constant arrays stay on the heap for the whole run, so arrays needed only briefly are built in
+  functions (`drinkOrder()`, the old presets in `migrate()`). `System.getDeviceSettings()` builds
+  a whole object per call, so the view reads the screen size once.
 - **Colours** are palette-exact (components 00/55/AA/FF) so 64-colour MIP screens don't dither.
 - **FIT fields** `beers` (record), `total_beers` (session), `lap_beers` (lap) and `drink`
   (session, text, since 1.3.0), ids 0 to 3, are labelled by
   `resources/fitcontributions/fitcontributions.xml`. Never renumber or retype them after
   release. Garmin Connect only shows them for store installs. Its labels are fixed per field id
   and language, so they can't follow the drink; that's what `drink` is for. It holds the
-  drink's settings label without the calories (name and size, since 1.4.0) in a field of
-  `DRINK_NAME_BYTES` (24) bytes including the terminator, so keep that part of every
-  translated label at 23 bytes of UTF-8 or less.
+  drink's settings label without a vessel in parentheses (since 1.5.0), or the user's custom
+  name, in a field of `DRINK_NAME_BYTES` (24) bytes including the terminator.
+  `BeerMath.fitText()` cuts the custom name to fit; keep the name part of every translated
+  label at 23 bytes of UTF-8 or less.
 - **Checking FIT output:** in the simulator's *Activity Data* window press *Start*, *Stop*,
   *Save*. The file appears in `%TEMP%\com.garmin.connectiq\GARMIN\Activities\`.
 - **App id** in `manifest.xml` is the permanent store identity. `STORE.md` has a separate beta id.
@@ -130,34 +138,50 @@ Each setting lives in four places that must stay in sync:
 - `BeerSettings.mc`: the key constant plus `Config.load()` with validation.
 - `BeerSettingsMenu.mc`: the on-device item.
 
+The custom name (`useCustomName`, `customName`) is the exception: it's phone only, because a
+data field gets no text input on the watch.
+
 A drink additionally needs an entry in `DRINK_SHAPES`, `DRINK_CALORIES`, `BEER_COLORS`,
-`HIGHLIGHT_COLORS`, `choiceLabels()` and `settings.xml` (`testDrinkTables` checks the sizes).
+`HIGHLIGHT_COLORS`, `drinkOrder()`, `choiceLabels()` and `settings.xml` (`testDrinkTables`
+checks the sizes). Its preset also goes into every `SettingsCaloriesHint` string (kcal only),
+`README.md` and `STORE.md` (with the size it assumes).
 
 It also needs `@Strings` labels in `resources/strings/strings.xml` and in every translation,
-`resources-<lang>/strings/strings.xml` (deu, fre, spa, ita, dut, ces, pol, por). A drink label
-reads "Name size (kcal)", e.g. "Mug 0.5l (210 kcal)", with a decimal comma in the
-translations; size and calories must match `DRINK_CALORIES`. A new language
-also goes into the manifest's `<iq:languages>`. The alert only knows singular and plural
-(`BeerLabel` for exactly 1, otherwise `BeersLabel`; `SodaLabel` / `SodasLabel` for soft drinks).
-Czech and Polish therefore use their 2–4 form ("Piva", "Piwa") as the plural. Translated
-store texts live in `STORE.md`. List values are numbered in display order (beers before soft
-drinks, "automatic" first), because the on-device menus show or cycle them in value order.
-Once released, never renumber them.
+`resources-<lang>/strings/strings.xml` (deu, fre, spa, ita, dut, ces, pol, por). Since 1.5.0
+a drink label is only the drink's name, without size or calories. Two vessels of one drink add
+the vessel in parentheses, "Beer (mug)" and "Beer (bottle)", and record the same name. A new
+language also goes into the manifest's `<iq:languages>`. The alert only knows singular and
+plural (`BeerLabel` for exactly 1, otherwise `BeersLabel`; `SodaLabel` / `SodasLabel` for soft
+drinks, see `isSoft()`). Czech and Polish therefore use their 2–4 form ("Piva", "Piwa") as the
+plural. Translated store texts live in `STORE.md`. Background and counting values run in
+display order ("automatic" first), because the on-device menu cycles them in value order.
+Drinks show in the order of `drinkOrder()`, and `settings.xml` lists them the same way, so a new
+drink takes the next free value. Once released, never renumber them.
 
 | Key | Type | Values (default) |
 |---|---|---|
-| `drink` | number | 0 Mug (0), 1 Pils, 2 Wheat, 3 Bottle, 4 Stout, 5 Cola, 6 Spezi, 7 Herbal soda |
-| `caloriesPerBeer` | float | 10–5000 (210); "kcal per drink" in the UI |
+| `drink` | number | 0 Mug (0), 1 Pils, 2 Wheat, 3 Bottle, 4 Stout, 5 Cola, 6 Spezi, 7 Herbal soda, 8 Alcohol-free wheat |
+| `useCustomCalories` | boolean | false; "Custom kcal" in the UI |
+| `caloriesPerBeer` | float | 10–5000 (210); "kcal per drink", counts only with `useCustomCalories` |
+| `useCustomName` | boolean | false; phone only |
+| `customName` | string | up to 23 characters (empty); phone only, recorded only with `useCustomName` |
 | `background` | number | 0 Auto (0), 1 Black, 2 White |
 | `roundingMode` | number | 0 Down, 1 Nearest, 2 Up, 3 One decimal (3) |
 | `alertPopup` / `alertVibrate` / `alertTone` | boolean | true / false / false |
 | `beerStyle`, `glassShape` | number | pre-1.2.0, not settable; `upgradedDrink()` reads them once |
 
-`BeerSettings.sync()` ties the calories to the drink: when the drink changes and the calories
-don't, it writes the new drink's default to `caloriesPerBeer`. It remembers both in
-`Application.Storage` (`seenDrink`, `seenCalories`). Its first run migrates from 1.1. Call it
-before `Config.load()` wherever the drink may have changed. It isn't inside `load()` because of
-the tiny call stack.
+On the phone, `caloriesPerBeer` and `customName` sit in groups that `enableIfTrue` greys out
+until their check box is on. The phone can't show the current drink's preset in the field, so
+the group description lists them all.
+
+Without `useCustomCalories` the drink's preset counts, so a drink change never writes the
+calories. `BeerSettings.migrate()` moves older settings once and then marks the layout in
+`Application.Storage` (`layout`). Before 1.5.0 a drink change copied the preset into
+`caloriesPerBeer`, so calories that match no former preset (`OLD_CALORIES`, 150, or a pending
+drink change seen in `seenDrink` / `seenCalories`) were typed by hand and turn
+`useCustomCalories` on. It deletes the two 1.2–1.4 storage keys, and on an update from 1.1 it
+also picks the drink. Call it before the first `Config`: the view and the menu do it in
+`initialize()`. It isn't inside `load()` because of the tiny call stack.
 
 **Brands.** No logos, brand lettering or copied label artwork. "Spezi" (a registered trademark)
 is the one brand name in the app and the store texts, chosen by the author. Cola and Spezi

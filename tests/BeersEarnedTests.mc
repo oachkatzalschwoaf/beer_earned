@@ -39,34 +39,17 @@ function testFillFraction(logger as Logger) as Boolean {
 
 (:test)
 function testDrinkName(logger as Logger) as Boolean {
-    var ok = TestKit.expect(logger, BeerMath.drinkName("Spezi 0.5l (200 kcal)"), "Spezi 0.5l", "calories cut");
-    ok = TestKit.expect(logger, BeerMath.drinkName("Wheat beer 0.33l (142 kcal)"), "Wheat beer 0.33l", "two words") && ok;
-    return TestKit.expect(logger, BeerMath.drinkName("Cola"), "Cola", "plain") && ok;
+    var ok = TestKit.expect(logger, BeerMath.drinkName("Beer (bottle)"), "Beer", "vessel cut");
+    return TestKit.expect(logger, BeerMath.drinkName("Alcohol-free wheat"), "Alcohol-free wheat", "plain") && ok;
 }
 
 (:test)
-function testRecordedDrinkFollowsTheSetting(logger as Logger) as Boolean {
-    TestKit.defaults();
-    var view = new RecordingView();
-    var first = view.drinkName();
-    TestKit.set(BeerSettings.KEY_DRINK, BeerSettings.DRINK_SPEZI);
-    view.reloadSettings();
-    var second = view.drinkName();
-    TestKit.defaults();
-    // The simulator runs the tests in English.
-    var ok = TestKit.expect(logger, first, "Mug 0.5l", "default");
-    return TestKit.expect(logger, second, "Spezi 0.5l", "after the change") && ok;
-}
-
-(:test)
-function testInvalidSettingsFallBack(logger as Logger) as Boolean {
-    TestKit.defaults();
-    TestKit.set(BeerSettings.KEY_DRINK, 99);
-    TestKit.set(BeerSettings.KEY_CALORIES, 0.0f);
-    var cfg = new BeerSettings.Config();
-    TestKit.defaults();
-    var ok = TestKit.expect(logger, cfg.drink, BeerSettings.DRINK_MUG, "drink");
-    return TestKit.expect(logger, cfg.caloriesPerBeer, 210.0f, "calories") && ok;
+function testFitText(logger as Logger) as Boolean {
+    var ok = TestKit.expect(logger, BeerMath.fitText("Spezi", 23), "Spezi", "short");
+    ok = TestKit.expect(logger, BeerMath.fitText("abcdef", 4), "abcd", "cut") && ok;
+    // "ä" takes two bytes of UTF-8: it fits whole or not at all.
+    ok = TestKit.expect(logger, BeerMath.fitText("aää", 4), "aä", "no half character") && ok;
+    return TestKit.expect(logger, BeerMath.fitText("aää", 5), "aää", "exactly full") && ok;
 }
 
 (:test)
@@ -76,39 +59,120 @@ function testDrinkTables(logger as Logger) as Boolean {
     ok = TestKit.expect(logger, BeerSettings.DRINK_CALORIES.size(), n, "calories") && ok;
     ok = TestKit.expect(logger, BeerRenderer.BEER_COLORS.size(), n, "colours") && ok;
     ok = TestKit.expect(logger, BeerRenderer.HIGHLIGHT_COLORS.size(), n, "highlights") && ok;
-    return TestKit.expect(logger, (choiceLabels(BeerSettings.KEY_DRINK) as Array).size(), n, "labels") && ok;
+    ok = TestKit.expect(logger, (choiceLabels(BeerSettings.KEY_DRINK) as Array).size(), n, "labels") && ok;
+    // The display order lists every drink once.
+    var order = BeerSettings.drinkOrder();
+    ok = TestKit.expect(logger, order.size(), n, "order") && ok;
+    for (var i = 0; i < n; i++) {
+        ok = TestKit.expect(logger, order.indexOf(i) >= 0, true, "drink " + i + " listed") && ok;
+    }
+    return ok;
 }
 
 (:test)
-function testNewDrinkBringsItsCalories(logger as Logger) as Boolean {
+function testPresetFollowsTheDrink(logger as Logger) as Boolean {
     TestKit.defaults();
+    TestKit.set(BeerSettings.KEY_CALORIES, 180.0f); // stored, but not ticked
     TestKit.set(BeerSettings.KEY_DRINK, BeerSettings.DRINK_COLA);
-    BeerSettings.sync();
     var cola = new BeerSettings.Config().caloriesPerBeer;
-    // The user's own value stays while the drink does.
-    TestKit.set(BeerSettings.KEY_CALORIES, 200.0f);
-    BeerSettings.sync();
-    BeerSettings.sync();
-    var own = new BeerSettings.Config().caloriesPerBeer;
-    // Another drink goes back to a default.
-    TestKit.set(BeerSettings.KEY_DRINK, BeerSettings.DRINK_PILS);
-    BeerSettings.sync();
-    var pils = new BeerSettings.Config().caloriesPerBeer;
+    TestKit.set(BeerSettings.KEY_DRINK, BeerSettings.DRINK_WHEAT_FREE);
+    var wheatFree = new BeerSettings.Config().caloriesPerBeer;
     TestKit.defaults();
-    var ok = TestKit.expect(logger, cola, 139.0f, "cola default");
-    ok = TestKit.expect(logger, own, 200.0f, "own value kept") && ok;
-    return TestKit.expect(logger, pils, 140.0f, "pils default") && ok;
+    var ok = TestKit.expect(logger, cola, 139.0f, "cola");
+    return TestKit.expect(logger, wheatFree, 160.0f, "alcohol-free wheat") && ok;
 }
 
 (:test)
-function testCaloriesSetWithTheDrinkAreKept(logger as Logger) as Boolean {
+function testOwnCaloriesCountForEveryDrink(logger as Logger) as Boolean {
     TestKit.defaults();
-    TestKit.set(BeerSettings.KEY_DRINK, BeerSettings.DRINK_COLA);
+    TestKit.set(BeerSettings.KEY_CUSTOM_CALORIES, true);
     TestKit.set(BeerSettings.KEY_CALORIES, 180.0f);
-    BeerSettings.sync();
+    var mug = new BeerSettings.Config().caloriesPerBeer;
+    TestKit.set(BeerSettings.KEY_DRINK, BeerSettings.DRINK_COLA);
+    var cola = new BeerSettings.Config().caloriesPerBeer;
+    TestKit.defaults();
+    var ok = TestKit.expect(logger, mug, 180.0f, "mug");
+    return TestKit.expect(logger, cola, 180.0f, "kept for cola") && ok;
+}
+
+(:test)
+function testInvalidSettingsFallBack(logger as Logger) as Boolean {
+    TestKit.defaults();
+    TestKit.set(BeerSettings.KEY_DRINK, 99);
+    TestKit.set(BeerSettings.KEY_CUSTOM_CALORIES, true);
+    TestKit.set(BeerSettings.KEY_CALORIES, 0.0f);
     var cfg = new BeerSettings.Config();
     TestKit.defaults();
-    return TestKit.expect(logger, cfg.caloriesPerBeer, 180.0f, "one change, both settings");
+    var ok = TestKit.expect(logger, cfg.drink, BeerSettings.DRINK_MUG, "drink");
+    return TestKit.expect(logger, cfg.caloriesPerBeer, 210.0f, "calories") && ok;
+}
+
+(:test)
+function testRecordedName(logger as Logger) as Boolean {
+    TestKit.defaults();
+    var view = new RecordingView();
+    var mug = view.drinkName();
+    TestKit.set(BeerSettings.KEY_DRINK, BeerSettings.DRINK_BOTTLE);
+    view.reloadSettings();
+    var bottle = view.drinkName();
+    TestKit.set(BeerSettings.KEY_DRINK, BeerSettings.DRINK_SPEZI);
+    TestKit.set(BeerSettings.KEY_CUSTOM_NAME, true); // ticked, but no name yet
+    view.reloadSettings();
+    var unnamed = view.drinkName();
+    TestKit.set(BeerSettings.KEY_NAME, "Feierabendbier");
+    view.reloadSettings();
+    var own = view.drinkName();
+    TestKit.set(BeerSettings.KEY_NAME, "Wöchentliches Feierabendbier"); // 29 bytes
+    view.reloadSettings();
+    var cut = view.drinkName();
+    TestKit.set(BeerSettings.KEY_CUSTOM_NAME, false);
+    view.reloadSettings();
+    var unticked = view.drinkName();
+    TestKit.defaults();
+    // The simulator runs the tests in English.
+    var ok = TestKit.expect(logger, mug, "Beer", "mug");
+    ok = TestKit.expect(logger, bottle, "Beer", "bottle") && ok;
+    ok = TestKit.expect(logger, unnamed, "Spezi", "no own name yet") && ok;
+    ok = TestKit.expect(logger, own, "Feierabendbier", "own name") && ok;
+    ok = TestKit.expect(logger, cut, "Wöchentliches Feierabe", "cut to 23 bytes") && ok;
+    return TestKit.expect(logger, unticked, "Spezi", "unticked") && ok;
+}
+
+(:test)
+function testUpdateKeepsOwnCalories(logger as Logger) as Boolean {
+    TestKit.update(BeerSettings.DRINK_WHEAT, 180.0f);
+    BeerSettings.migrate();
+    var cfg = new BeerSettings.Config();
+    TestKit.defaults();
+    var ok = TestKit.expect(logger, cfg.customCalories, true, "ticked");
+    return TestKit.expect(logger, cfg.caloriesPerBeer, 180.0f, "kept") && ok;
+}
+
+(:test)
+function testUpdateReplacesOldPresets(logger as Logger) as Boolean {
+    // The wheat beer preset of 1.4.0 and the bottle preset of 1.2.0.
+    TestKit.update(BeerSettings.DRINK_WHEAT, 142.0f);
+    BeerSettings.migrate();
+    var wheat = new BeerSettings.Config();
+    TestKit.update(BeerSettings.DRINK_BOTTLE, 140.0f);
+    BeerSettings.migrate();
+    var bottle = new BeerSettings.Config();
+    TestKit.defaults();
+    var ok = TestKit.expect(logger, wheat.customCalories, false, "not ticked");
+    ok = TestKit.expect(logger, wheat.caloriesPerBeer, 215.0f, "new wheat beer preset") && ok;
+    return TestKit.expect(logger, bottle.caloriesPerBeer, 210.0f, "new bottle preset") && ok;
+}
+
+(:test)
+function testUpdateAfterDrinkChangeOnPhone(logger as Logger) as Boolean {
+    // Cola chosen on the phone after the last run of 1.4.0, which saw wheat beer.
+    TestKit.update(BeerSettings.DRINK_WHEAT, 142.0f);
+    TestKit.set(BeerSettings.KEY_DRINK, BeerSettings.DRINK_COLA);
+    BeerSettings.migrate();
+    var cfg = new BeerSettings.Config();
+    TestKit.defaults();
+    var ok = TestKit.expect(logger, cfg.customCalories, false, "not ticked");
+    return TestKit.expect(logger, cfg.caloriesPerBeer, 139.0f, "cola preset") && ok;
 }
 
 (:test)
@@ -117,7 +181,7 @@ function testUpgradeFromOldSettings(logger as Logger) as Boolean {
     TestKit.set(BeerSettings.KEY_OLD_STYLE, 4);
     TestKit.set(BeerSettings.KEY_OLD_SHAPE, BeerSettings.SHAPE_PINT);
     TestKit.set(BeerSettings.KEY_CALORIES, 180.0f);
-    BeerSettings.sync();
+    BeerSettings.migrate();
     var cfg = new BeerSettings.Config();
     TestKit.defaults();
     var ok = TestKit.expect(logger, cfg.drink, BeerSettings.DRINK_STOUT, "stout");
@@ -125,14 +189,38 @@ function testUpgradeFromOldSettings(logger as Logger) as Boolean {
 }
 
 (:test)
+function testUpgradeWithOldDefault(logger as Logger) as Boolean {
+    // 150 kcal, the default before 1.2.0, and a pint of Pils.
+    TestKit.firstRun();
+    TestKit.set(BeerSettings.KEY_OLD_STYLE, 0);
+    TestKit.set(BeerSettings.KEY_OLD_SHAPE, BeerSettings.SHAPE_PINT);
+    TestKit.set(BeerSettings.KEY_CALORIES, 150.0f);
+    BeerSettings.migrate();
+    var cfg = new BeerSettings.Config();
+    TestKit.defaults();
+    var ok = TestKit.expect(logger, cfg.drink, BeerSettings.DRINK_PILS, "pils");
+    return TestKit.expect(logger, cfg.caloriesPerBeer, 140.0f, "pils preset") && ok;
+}
+
+(:test)
 function testDrinkChosenBeforeFirstRun(logger as Logger) as Boolean {
     TestKit.firstRun();
     TestKit.set(BeerSettings.KEY_DRINK, BeerSettings.DRINK_COLA);
-    BeerSettings.sync();
+    BeerSettings.migrate();
     var cfg = new BeerSettings.Config();
     TestKit.defaults();
     var ok = TestKit.expect(logger, cfg.drink, BeerSettings.DRINK_COLA, "choice kept");
-    return TestKit.expect(logger, cfg.caloriesPerBeer, 139.0f, "cola calories") && ok;
+    return TestKit.expect(logger, cfg.caloriesPerBeer, 139.0f, "cola preset") && ok;
+}
+
+(:test)
+function testMigratesOnlyOnce(logger as Logger) as Boolean {
+    TestKit.defaults();
+    TestKit.set(BeerSettings.KEY_CALORIES, 180.0f);
+    BeerSettings.migrate();
+    var cfg = new BeerSettings.Config();
+    TestKit.defaults();
+    return TestKit.expect(logger, cfg.customCalories, false, "not ticked by a second run");
 }
 
 (:test)
@@ -166,6 +254,7 @@ function testNoAlertWhenSettingsJump(logger as Logger) as Boolean {
     TestKit.defaults();
     var view = new RecordingView();
     TestKit.feed(view, [0, 100] as Array<Number>);
+    TestKit.set(BeerSettings.KEY_CUSTOM_CALORIES, true);
     TestKit.set(BeerSettings.KEY_CALORIES, 20.0f);
     view.reloadSettings();
     TestKit.feed(view, [110, 160] as Array<Number>);
@@ -217,25 +306,38 @@ class TestKit {
         }
     }
 
-    static function set(key as String, value as Number or Float) as Void {
+    static function set(key as String, value as Number or Float or Boolean or String) as Void {
         Application.Properties.setValue(key, value);
     }
 
-    // The shipped defaults, already seen by sync().
+    // The shipped defaults, already moved to the current settings layout.
     static function defaults() as Void {
         set(BeerSettings.KEY_DRINK, BeerSettings.DRINK_MUG);
+        set(BeerSettings.KEY_CUSTOM_CALORIES, false);
         set(BeerSettings.KEY_CALORIES, 210.0f);
+        set(BeerSettings.KEY_CUSTOM_NAME, false);
+        set(BeerSettings.KEY_NAME, "");
         set(BeerSettings.KEY_OLD_STYLE, 2);
         set(BeerSettings.KEY_OLD_SHAPE, BeerSettings.SHAPE_MUG);
-        Application.Storage.setValue(BeerSettings.SEEN_DRINK, BeerSettings.DRINK_MUG);
-        Application.Storage.setValue(BeerSettings.SEEN_CALORIES, 210.0f);
-    }
-
-    // As right after installing or updating: sync() has never run.
-    static function firstRun() as Void {
-        defaults();
+        Application.Storage.setValue(BeerSettings.STORED_LAYOUT, BeerSettings.LAYOUT);
         Application.Storage.deleteValue(BeerSettings.SEEN_DRINK);
         Application.Storage.deleteValue(BeerSettings.SEEN_CALORIES);
+    }
+
+    // As right after installing, or after updating from 1.1.0 or older: nothing stored.
+    static function firstRun() as Void {
+        defaults();
+        Application.Storage.deleteValue(BeerSettings.STORED_LAYOUT);
+    }
+
+    // As right after updating from 1.2.0 to 1.4.0, whose last run saw this drink and
+    // these calories.
+    static function update(drink as Number, calories as Float) as Void {
+        firstRun();
+        set(BeerSettings.KEY_DRINK, drink);
+        set(BeerSettings.KEY_CALORIES, calories);
+        Application.Storage.setValue(BeerSettings.SEEN_DRINK, drink);
+        Application.Storage.setValue(BeerSettings.SEEN_CALORIES, calories);
     }
 
     static function expect(logger as Logger, actual as Object?, expected as Object?, what as String) as Boolean {
