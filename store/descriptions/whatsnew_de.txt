@@ -1,1 +1,1 @@
-Die Zusammenfassung der Aktivität in Garmin Connect zeigt jetzt auch dein Getränk.
+Getränke zeigen jetzt nur noch ihren Namen, neu ist Weizen alkoholfrei. Jedes Getränk zählt mit seiner Vorgabe (Weizen jetzt 0,5 l, 215 kcal); die Beschreibung nennt alle. Mit „Eigene kcal" gilt dein eigener Wert für jedes Getränk. In der Connect-IQ-App kannst du dem Getränk außerdem eine eigene Bezeichnung für Garmin Connect geben. Selbst eingestellte Kalorien bleiben erhalten.

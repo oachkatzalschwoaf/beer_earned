@@ -1,1 +1,1 @@
-The activity summary in Garmin Connect now also shows your drink.
+Drinks now show only their name, and alcohol-free wheat beer is new. Each drink counts with its preset (wheat beer now 0.5 l, 215 kcal); the description lists them all. Turn on "Custom kcal" to use your own value for every drink. In the Connect IQ app you can also give the drink your own name for Garmin Connect. Calories you had set yourself are kept.

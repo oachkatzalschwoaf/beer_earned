@@ -191,6 +191,9 @@ only hint at the originals.
 
 - `README.md`: features, settings and the device list, for users and contributors.
 - `STORE.md`: the publishing and update steps, plus the listing texts in all nine languages.
+- `store/descriptions/`: the same listing texts as plain text, ready to paste
+  (`description_<lang>.txt`, `whatsnew_<lang>.txt`). Update them together with `STORE.md`. The
+  store listing uses only en and de for now, so the other seven files may lag behind.
 - `SIDELOAD.md`: USB install.
 - `store/`: the store icon and screenshots. Screenshots are simulator captures of the display
   (454×454, round, from a scratch app that calls `BeerPainter`).

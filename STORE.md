@@ -1,7 +1,8 @@
 # Veröffentlichen im Connect IQ Store
 
 Anleitung für den kostenlosen Store-Release. Die Listing-Texte unten sind fertig zum
-Einfügen, in neun Sprachen.
+Einfügen, in neun Sprachen. Als reiner Text ohne Markdown liegen sie auch in
+`store/descriptions/`. Im Store gepflegt werden derzeit nur Englisch und Deutsch.
 
 ## Vorher wissen
 
