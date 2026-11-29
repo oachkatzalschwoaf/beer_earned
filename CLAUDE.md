@@ -114,8 +114,9 @@ and in `README.md`.
   `resources/fitcontributions/fitcontributions.xml`. Never renumber or retype them after
   release. Garmin Connect only shows them for store installs. Its labels are fixed per field id
   and language, so they can't follow the drink; that's what `drink` is for. It holds the
-  drink's settings label without the calories, in at most `DRINK_NAME_BYTES` (24) bytes of
-  UTF-8, so keep every translated drink name shorter.
+  drink's settings label without the calories (name and size, since 1.4.0) in a field of
+  `DRINK_NAME_BYTES` (24) bytes including the terminator, so keep that part of every
+  translated label at 23 bytes of UTF-8 or less.
 - **Checking FIT output:** in the simulator's *Activity Data* window press *Start*, *Stop*,
   *Save*. The file appears in `%TEMP%\com.garmin.connectiq\GARMIN\Activities\`.
 - **App id** in `manifest.xml` is the permanent store identity. `STORE.md` has a separate beta id.
@@ -133,7 +134,9 @@ A drink additionally needs an entry in `DRINK_SHAPES`, `DRINK_CALORIES`, `BEER_C
 `HIGHLIGHT_COLORS`, `choiceLabels()` and `settings.xml` (`testDrinkTables` checks the sizes).
 
 It also needs `@Strings` labels in `resources/strings/strings.xml` and in every translation,
-`resources-<lang>/strings/strings.xml` (deu, fre, spa, ita, dut, ces, pol, por). A new language
+`resources-<lang>/strings/strings.xml` (deu, fre, spa, ita, dut, ces, pol, por). A drink label
+reads "Name size (kcal)", e.g. "Mug 0.5l (210 kcal)", with a decimal comma in the
+translations; size and calories must match `DRINK_CALORIES`. A new language
 also goes into the manifest's `<iq:languages>`. The alert only knows singular and plural
 (`BeerLabel` for exactly 1, otherwise `BeersLabel`; `SodaLabel` / `SodasLabel` for soft drinks).
 Czech and Polish therefore use their 2–4 form ("Piva", "Piwa") as the plural. Translated
@@ -144,7 +147,7 @@ Once released, never renumber them.
 | Key | Type | Values (default) |
 |---|---|---|
 | `drink` | number | 0 Mug (0), 1 Pils, 2 Wheat, 3 Bottle, 4 Stout, 5 Cola, 6 Spezi, 7 Herbal soda |
-| `caloriesPerBeer` | float | 10–5000 (150); "kcal per drink" in the UI |
+| `caloriesPerBeer` | float | 10–5000 (210); "kcal per drink" in the UI |
 | `background` | number | 0 Auto (0), 1 Black, 2 White |
 | `roundingMode` | number | 0 Down, 1 Nearest, 2 Up, 3 One decimal (3) |
 | `alertPopup` / `alertVibrate` / `alertTone` | boolean | true / false / false |

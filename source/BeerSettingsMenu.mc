@@ -35,7 +35,8 @@ class BeerSettingsMenu extends WatchUi.Menu2 {
     //! Show the chosen drink and its calories.
     function showDrink(cfg as BeerSettings.Config) as Void {
         var labels = choiceLabels(BeerSettings.KEY_DRINK) as Array<ResourceId>;
-        _drink.setSubLabel(labels[cfg.drink]);
+        // Without the default calories: the item below shows the ones that count.
+        _drink.setSubLabel(BeerMath.drinkName(WatchUi.loadResource(labels[cfg.drink]) as String));
         _calories.setSubLabel(caloriesText(cfg.caloriesPerBeer));
     }
 
@@ -90,8 +91,10 @@ class BeerDrinkMenu extends WatchUi.Menu2 {
     function initialize(current as Number) {
         Menu2.initialize({ :title => Rez.Strings.SettingsDrink, :focus => current });
         var labels = choiceLabels(BeerSettings.KEY_DRINK) as Array<ResourceId>;
+        // Name and calories on two lines: as one line they get cut off.
         for (var i = 0; i < labels.size(); i++) {
-            addItem(new WatchUi.MenuItem(labels[i], null, i, null));
+            var name = BeerMath.drinkName(WatchUi.loadResource(labels[i]) as String);
+            addItem(new WatchUi.MenuItem(name, caloriesText(BeerSettings.DRINK_CALORIES[i]), i, null));
         }
     }
 }

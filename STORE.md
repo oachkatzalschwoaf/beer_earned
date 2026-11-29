@@ -105,7 +105,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > A free continuation of the idea behind the discontinued "Beers Earned Plus".
 > Just for fun: calorie values are estimates. Please drink responsibly.
 
-**What's new (1.3.0):** The activity summary in Garmin Connect now also shows your drink.
+**What's new (1.4.0):** Every drink now shows its size (0.33 l or 0.5 l), with revised calorie presets. Your stored calories are kept: to get a new preset, choose another drink and then yours again.
 
 ### Deutsch
 
@@ -131,7 +131,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Kostenlose Fortsetzung der Idee hinter dem eingestellten „Beers Earned Plus".
 > Nur zum Spaß: Kalorienwerte sind Schätzungen. Bitte verantwortungsvoll genießen.
 
-**Neuigkeiten (1.3.0):** Die Zusammenfassung der Aktivität in Garmin Connect zeigt jetzt auch dein Getränk.
+**Neuigkeiten (1.4.0):** Jedes Getränk zeigt jetzt seine Größe (0,33 l oder 0,5 l), mit überarbeiteten Kalorienvorgaben. Deine gespeicherten Kalorien bleiben erhalten: Für eine neue Vorgabe wähle ein anderes Getränk und dann wieder deines.
 
 ### Français
 
@@ -158,7 +158,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Suite gratuite de l'idée du « Beers Earned Plus », qui n'est plus disponible.
 > Juste pour le plaisir : les calories sont des estimations. À consommer avec modération.
 
-**Nouveautés (1.3.0) :** Le résumé de l'activité dans Garmin Connect affiche désormais aussi ta boisson.
+**Nouveautés (1.4.0) :** Chaque boisson indique désormais sa contenance (0,33 l ou 0,5 l), avec des calories par défaut revues. Tes calories enregistrées sont conservées : pour obtenir la nouvelle valeur, choisis une autre boisson, puis de nouveau la tienne.
 
 ### Español
 
@@ -185,7 +185,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Continuación gratuita de la idea del ya retirado «Beers Earned Plus».
 > Solo por diversión: las calorías son estimaciones. Bebe con moderación.
 
-**Novedades (1.3.0):** El resumen de la actividad en Garmin Connect ahora muestra también tu bebida.
+**Novedades (1.4.0):** Cada bebida muestra ahora su tamaño (0,33 l o 0,5 l), con calorías predefinidas revisadas. Se conservan tus calorías guardadas: para obtener el nuevo valor, elige otra bebida y vuelve a la tuya.
 
 ### Italiano
 
@@ -211,7 +211,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Continuazione gratuita dell'idea alla base di «Beers Earned Plus», non più disponibile.
 > Solo per divertimento: le calorie sono stime. Bevi responsabilmente.
 
-**Novità (1.3.0):** Il riepilogo dell'attività in Garmin Connect ora mostra anche la tua bevanda.
+**Novità (1.4.0):** Ogni bevanda ora mostra il formato (0,33 l o 0,5 l), con calorie predefinite aggiornate. Le calorie salvate restano invariate: per ottenere il nuovo valore, scegli un'altra bevanda e poi di nuovo la tua.
 
 ### Nederlands
 
@@ -237,7 +237,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Gratis voortzetting van het idee achter het niet meer beschikbare "Beers Earned Plus".
 > Alleen voor de lol: calorieën zijn schattingen. Geniet, maar drink met mate.
 
-**Nieuw (1.3.0):** De samenvatting van je activiteit in Garmin Connect toont nu ook je drankje.
+**Nieuw (1.4.0):** Elk drankje toont nu de inhoud (0,33 l of 0,5 l), met herziene standaardcalorieën. Je opgeslagen calorieën blijven behouden: kies voor de nieuwe waarde een ander drankje en daarna weer het jouwe.
 
 ### Čeština
 
@@ -264,7 +264,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Bezplatné pokračování nápadu, na kterém stála již nedostupná aplikace „Beers Earned Plus“.
 > Jen pro zábavu: hodnoty kalorií jsou odhady. Pijte zodpovědně.
 
-**Novinky (1.3.0):** Přehled aktivity v Garmin Connect nyní zobrazuje také váš nápoj.
+**Novinky (1.4.0):** Každý nápoj nyní ukazuje svou velikost (0,33 l nebo 0,5 l) a má upravené výchozí kalorie. Uložené kalorie zůstávají: novou hodnotu získáte, když vyberete jiný nápoj a pak znovu ten svůj.
 
 ### Polski
 
@@ -291,7 +291,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Darmowa kontynuacja pomysłu wycofanej aplikacji „Beers Earned Plus”.
 > Tylko dla zabawy: wartości kalorii są szacunkowe. Pij odpowiedzialnie.
 
-**Nowości (1.3.0):** Podsumowanie aktywności w Garmin Connect pokazuje teraz także twój napój.
+**Nowości (1.4.0):** Każdy napój pokazuje teraz swoją pojemność (0,33 l lub 0,5 l) i ma poprawione domyślne kalorie. Zapisane kalorie zostają: aby pobrać nową wartość, wybierz inny napój, a potem znów swój.
 
 ### Português
 
@@ -318,7 +318,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Continuação gratuita da ideia por trás do descontinuado "Beers Earned Plus".
 > Só por diversão: as calorias são estimativas. Beba com moderação.
 
-**Novidades (1.3.0):** O resumo da atividade no Garmin Connect agora também mostra sua bebida.
+**Novidades (1.4.0):** Cada bebida agora mostra seu tamanho (0,33 l ou 0,5 l), com calorias padrão revisadas. As calorias salvas são mantidas: para obter o novo valor, escolha outra bebida e depois a sua novamente.
 
 ## Store-Material
 

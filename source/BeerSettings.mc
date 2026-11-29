@@ -49,11 +49,12 @@ module BeerSettings {
     }
 
     // What a drink brings along, both indexed by DRINK_*: its vessel, and the default
-    // kcal per 0.33 l that the calorie setting starts from.
+    // kcal that the calorie setting starts from. They are for the size named in the
+    // drink's label (strings.xml): 0.5 l for mug, bottle and Spezi, else 0.33 l.
     const DRINK_SHAPES = [SHAPE_MUG, SHAPE_PINT, SHAPE_WEIZEN, SHAPE_BOTTLE, SHAPE_PINT,
         SHAPE_COLA_BOTTLE, SHAPE_BOTTLE, SHAPE_BOTTLE] as Array<Number>;
-    const DRINK_CALORIES = [150.0f, 140.0f, 150.0f, 140.0f, 150.0f,
-        139.0f, 132.0f, 109.0f] as Array<Float>;
+    const DRINK_CALORIES = [210.0f, 140.0f, 142.0f, 200.0f, 115.0f,
+        139.0f, 200.0f, 109.0f] as Array<Float>;
 
     enum {
         BG_AUTO = 0, // follow the activity's own background colour
@@ -76,7 +77,7 @@ module BeerSettings {
 
     class Config {
         var drink as Number = DRINK_MUG;
-        var caloriesPerBeer as Float = 150.0f; // of whatever drink is chosen
+        var caloriesPerBeer as Float = 210.0f; // of whatever drink is chosen
         var rounding as Number = ROUND_EXACT;
         var background as Number = BG_AUTO;
         var alertPopup as Boolean = true;

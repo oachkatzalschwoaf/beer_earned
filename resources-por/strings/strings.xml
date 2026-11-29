@@ -14,14 +14,14 @@
     <string id="SettingsAlertVibrate">Vibração por bebida</string>
     <string id="SettingsAlertTone">Som por bebida</string>
 
-    <string id="DrinkMug">Caneca (150 kcal)</string>
-    <string id="DrinkPils">Pilsen (140 kcal)</string>
-    <string id="DrinkWheat">Trigo (150 kcal)</string>
-    <string id="DrinkBottle">Garrafa (140 kcal)</string>
-    <string id="DrinkStout">Stout (150 kcal)</string>
-    <string id="DrinkCola">Cola (139 kcal)</string>
-    <string id="DrinkSpezi">Spezi (132 kcal)</string>
-    <string id="DrinkHerbal">Ervas (109 kcal)</string>
+    <string id="DrinkMug">Caneca 0,5l (210 kcal)</string>
+    <string id="DrinkPils">Pilsen 0,33l (140 kcal)</string>
+    <string id="DrinkWheat">Trigo 0,33l (142 kcal)</string>
+    <string id="DrinkBottle">Garrafa 0,5l (200 kcal)</string>
+    <string id="DrinkStout">Stout 0,33l (115 kcal)</string>
+    <string id="DrinkCola">Cola 0,33l (139 kcal)</string>
+    <string id="DrinkSpezi">Spezi 0,5l (200 kcal)</string>
+    <string id="DrinkHerbal">Ervas 0,33l (109 kcal)</string>
 
     <string id="BgAuto">Automático</string>
     <string id="BgBlack">Preto</string>
