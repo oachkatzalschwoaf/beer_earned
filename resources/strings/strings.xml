@@ -14,14 +14,14 @@
     <string id="SettingsAlertVibrate">Vibrate per drink</string>
     <string id="SettingsAlertTone">Tone per drink</string>
 
-    <string id="DrinkMug">Mug (150 kcal)</string>
-    <string id="DrinkPils">Pilsner (140 kcal)</string>
-    <string id="DrinkWheat">Wheat beer (150 kcal)</string>
-    <string id="DrinkBottle">Bottle (140 kcal)</string>
-    <string id="DrinkStout">Stout (150 kcal)</string>
-    <string id="DrinkCola">Cola (139 kcal)</string>
-    <string id="DrinkSpezi">Spezi (132 kcal)</string>
-    <string id="DrinkHerbal">Herbal soda (109 kcal)</string>
+    <string id="DrinkMug">Mug 0.5l (210 kcal)</string>
+    <string id="DrinkPils">Pilsner 0.33l (140 kcal)</string>
+    <string id="DrinkWheat">Wheat beer 0.33l (142 kcal)</string>
+    <string id="DrinkBottle">Bottle 0.5l (200 kcal)</string>
+    <string id="DrinkStout">Stout 0.33l (115 kcal)</string>
+    <string id="DrinkCola">Cola 0.33l (139 kcal)</string>
+    <string id="DrinkSpezi">Spezi 0.5l (200 kcal)</string>
+    <string id="DrinkHerbal">Herbal soda 0.33l (109 kcal)</string>
 
     <string id="BgAuto">Automatic</string>
     <string id="BgBlack">Black</string>

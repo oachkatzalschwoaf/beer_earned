@@ -29,7 +29,8 @@ module BeerMath {
         return f < 0.0f ? 0.0f : (f > 1.0f ? 1.0f : f);
     }
 
-    //! A drink's name from its settings label, which ends in its calories: " (150 kcal)".
+    //! A drink's name and size from its settings label, which ends in its calories:
+    //! " (210 kcal)".
     function drinkName(label as String) as String {
         var end = label.find(" (");
         return end == null ? label : label.substring(0, end) as String;

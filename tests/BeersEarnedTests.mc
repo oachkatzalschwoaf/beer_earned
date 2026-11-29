@@ -39,8 +39,8 @@ function testFillFraction(logger as Logger) as Boolean {
 
 (:test)
 function testDrinkName(logger as Logger) as Boolean {
-    var ok = TestKit.expect(logger, BeerMath.drinkName("Spezi (132 kcal)"), "Spezi", "calories cut");
-    ok = TestKit.expect(logger, BeerMath.drinkName("Wheat beer (150 kcal)"), "Wheat beer", "two words") && ok;
+    var ok = TestKit.expect(logger, BeerMath.drinkName("Spezi 0.5l (200 kcal)"), "Spezi 0.5l", "calories cut");
+    ok = TestKit.expect(logger, BeerMath.drinkName("Wheat beer 0.33l (142 kcal)"), "Wheat beer 0.33l", "two words") && ok;
     return TestKit.expect(logger, BeerMath.drinkName("Cola"), "Cola", "plain") && ok;
 }
 
@@ -54,8 +54,8 @@ function testRecordedDrinkFollowsTheSetting(logger as Logger) as Boolean {
     var second = view.drinkName();
     TestKit.defaults();
     // The simulator runs the tests in English.
-    var ok = TestKit.expect(logger, first, "Mug", "default");
-    return TestKit.expect(logger, second, "Spezi", "after the change") && ok;
+    var ok = TestKit.expect(logger, first, "Mug 0.5l", "default");
+    return TestKit.expect(logger, second, "Spezi 0.5l", "after the change") && ok;
 }
 
 (:test)
@@ -66,7 +66,7 @@ function testInvalidSettingsFallBack(logger as Logger) as Boolean {
     var cfg = new BeerSettings.Config();
     TestKit.defaults();
     var ok = TestKit.expect(logger, cfg.drink, BeerSettings.DRINK_MUG, "drink");
-    return TestKit.expect(logger, cfg.caloriesPerBeer, 150.0f, "calories") && ok;
+    return TestKit.expect(logger, cfg.caloriesPerBeer, 210.0f, "calories") && ok;
 }
 
 (:test)
@@ -104,11 +104,11 @@ function testNewDrinkBringsItsCalories(logger as Logger) as Boolean {
 function testCaloriesSetWithTheDrinkAreKept(logger as Logger) as Boolean {
     TestKit.defaults();
     TestKit.set(BeerSettings.KEY_DRINK, BeerSettings.DRINK_COLA);
-    TestKit.set(BeerSettings.KEY_CALORIES, 210.0f);
+    TestKit.set(BeerSettings.KEY_CALORIES, 180.0f);
     BeerSettings.sync();
     var cfg = new BeerSettings.Config();
     TestKit.defaults();
-    return TestKit.expect(logger, cfg.caloriesPerBeer, 210.0f, "one change, both settings");
+    return TestKit.expect(logger, cfg.caloriesPerBeer, 180.0f, "one change, both settings");
 }
 
 (:test)
@@ -149,7 +149,7 @@ function testMilestonesFollowTheDrink(logger as Logger) as Boolean {
 function testMilestoneAlerts(logger as Logger) as Boolean {
     TestKit.defaults();
     var view = new RecordingView();
-    TestKit.feed(view, [0, 100, 149, 150, 151, 299, 300, 460] as Array<Number>);
+    TestKit.feed(view, [0, 100, 209, 210, 211, 419, 420, 640] as Array<Number>);
     return TestKit.expect(logger, view.celebrated.toString(), "[1, 2, 3]", "one alert per whole beer");
 }
 
@@ -157,7 +157,7 @@ function testMilestoneAlerts(logger as Logger) as Boolean {
 function testNoAlertWhenAddedMidActivity(logger as Logger) as Boolean {
     TestKit.defaults();
     var view = new RecordingView();
-    TestKit.feed(view, [320, 330, 450] as Array<Number>);
+    TestKit.feed(view, [440, 450, 630] as Array<Number>);
     return TestKit.expect(logger, view.celebrated.toString(), "[3]", "baseline from the first sample");
 }
 
@@ -170,7 +170,7 @@ function testNoAlertWhenSettingsJump(logger as Logger) as Boolean {
     view.reloadSettings();
     TestKit.feed(view, [110, 160] as Array<Number>);
     TestKit.defaults();
-    // 0.7 -> 5.5 by the setting: no alert; 5.5 -> 8.0 by burning calories: alert.
+    // 0.5 -> 5.5 by the setting: no alert; 5.5 -> 8.0 by burning calories: alert.
     return TestKit.expect(logger, view.celebrated.toString(), "[8]", "new calories re-baseline");
 }
 
@@ -178,9 +178,9 @@ function testNoAlertWhenSettingsJump(logger as Logger) as Boolean {
 function testTimerResetStartsOver(logger as Logger) as Boolean {
     TestKit.defaults();
     var view = new RecordingView();
-    TestKit.feed(view, [0, 400] as Array<Number>);
+    TestKit.feed(view, [0, 440] as Array<Number>);
     view.onTimerReset();
-    TestKit.feed(view, [0, 160] as Array<Number>);
+    TestKit.feed(view, [0, 220] as Array<Number>);
     return TestKit.expect(logger, view.celebrated.toString(), "[2, 1]", "second activity counts from zero");
 }
 
@@ -224,11 +224,11 @@ class TestKit {
     // The shipped defaults, already seen by sync().
     static function defaults() as Void {
         set(BeerSettings.KEY_DRINK, BeerSettings.DRINK_MUG);
-        set(BeerSettings.KEY_CALORIES, 150.0f);
+        set(BeerSettings.KEY_CALORIES, 210.0f);
         set(BeerSettings.KEY_OLD_STYLE, 2);
         set(BeerSettings.KEY_OLD_SHAPE, BeerSettings.SHAPE_MUG);
         Application.Storage.setValue(BeerSettings.SEEN_DRINK, BeerSettings.DRINK_MUG);
-        Application.Storage.setValue(BeerSettings.SEEN_CALORIES, 150.0f);
+        Application.Storage.setValue(BeerSettings.SEEN_CALORIES, 210.0f);
     }
 
     // As right after installing or updating: sync() has never run.

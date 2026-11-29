@@ -14,14 +14,14 @@
     <string id="SettingsAlertVibrate">Vibración por bebida</string>
     <string id="SettingsAlertTone">Tono por bebida</string>
 
-    <string id="DrinkMug">Jarra (150 kcal)</string>
-    <string id="DrinkPils">Pilsner (140 kcal)</string>
-    <string id="DrinkWheat">Trigo (150 kcal)</string>
-    <string id="DrinkBottle">Botella (140 kcal)</string>
-    <string id="DrinkStout">Stout (150 kcal)</string>
-    <string id="DrinkCola">Cola (139 kcal)</string>
-    <string id="DrinkSpezi">Spezi (132 kcal)</string>
-    <string id="DrinkHerbal">Hierbas (109 kcal)</string>
+    <string id="DrinkMug">Jarra 0,5l (210 kcal)</string>
+    <string id="DrinkPils">Pilsner 0,33l (140 kcal)</string>
+    <string id="DrinkWheat">Trigo 0,33l (142 kcal)</string>
+    <string id="DrinkBottle">Botella 0,5l (200 kcal)</string>
+    <string id="DrinkStout">Stout 0,33l (115 kcal)</string>
+    <string id="DrinkCola">Cola 0,33l (139 kcal)</string>
+    <string id="DrinkSpezi">Spezi 0,5l (200 kcal)</string>
+    <string id="DrinkHerbal">Hierbas 0,33l (109 kcal)</string>
 
     <string id="BgAuto">Automático</string>
     <string id="BgBlack">Negro</string>

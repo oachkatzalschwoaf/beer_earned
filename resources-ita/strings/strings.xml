@@ -14,14 +14,14 @@
     <string id="SettingsAlertVibrate">Vibrazione per bevanda</string>
     <string id="SettingsAlertTone">Tono per bevanda</string>
 
-    <string id="DrinkMug">Boccale (150 kcal)</string>
-    <string id="DrinkPils">Pils (140 kcal)</string>
-    <string id="DrinkWheat">Weizen (150 kcal)</string>
-    <string id="DrinkBottle">Bottiglia (140 kcal)</string>
-    <string id="DrinkStout">Stout (150 kcal)</string>
-    <string id="DrinkCola">Cola (139 kcal)</string>
-    <string id="DrinkSpezi">Spezi (132 kcal)</string>
-    <string id="DrinkHerbal">Alle erbe (109 kcal)</string>
+    <string id="DrinkMug">Boccale 0,5l (210 kcal)</string>
+    <string id="DrinkPils">Pils 0,33l (140 kcal)</string>
+    <string id="DrinkWheat">Weizen 0,33l (142 kcal)</string>
+    <string id="DrinkBottle">Bottiglia 0,5l (200 kcal)</string>
+    <string id="DrinkStout">Stout 0,33l (115 kcal)</string>
+    <string id="DrinkCola">Cola 0,33l (139 kcal)</string>
+    <string id="DrinkSpezi">Spezi 0,5l (200 kcal)</string>
+    <string id="DrinkHerbal">Alle erbe 0,33l (109 kcal)</string>
 
     <string id="BgAuto">Automatico</string>
     <string id="BgBlack">Nero</string>

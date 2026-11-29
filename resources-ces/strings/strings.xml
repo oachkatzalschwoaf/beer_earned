@@ -14,14 +14,14 @@
     <string id="SettingsAlertVibrate">Vibrace za nápoj</string>
     <string id="SettingsAlertTone">Tón za nápoj</string>
 
-    <string id="DrinkMug">Korbel (150 kcal)</string>
-    <string id="DrinkPils">Pils (140 kcal)</string>
-    <string id="DrinkWheat">Pšeničné (150 kcal)</string>
-    <string id="DrinkBottle">Láhev (140 kcal)</string>
-    <string id="DrinkStout">Stout (150 kcal)</string>
-    <string id="DrinkCola">Cola (139 kcal)</string>
-    <string id="DrinkSpezi">Spezi (132 kcal)</string>
-    <string id="DrinkHerbal">Bylinná limonáda (109 kcal)</string>
+    <string id="DrinkMug">Korbel 0,5l (210 kcal)</string>
+    <string id="DrinkPils">Pils 0,33l (140 kcal)</string>
+    <string id="DrinkWheat">Pšeničné 0,33l (142 kcal)</string>
+    <string id="DrinkBottle">Láhev 0,5l (200 kcal)</string>
+    <string id="DrinkStout">Stout 0,33l (115 kcal)</string>
+    <string id="DrinkCola">Cola 0,33l (139 kcal)</string>
+    <string id="DrinkSpezi">Spezi 0,5l (200 kcal)</string>
+    <string id="DrinkHerbal">Bylinná limo 0,33l (109 kcal)</string>
 
     <string id="BgAuto">Automaticky</string>
     <string id="BgBlack">Černé</string>

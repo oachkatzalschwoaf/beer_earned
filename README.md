@@ -40,18 +40,21 @@ It's an independent re-implementation: no original code or artwork is used.
 | Vibrate per drink | on / off | off |
 | Tone per drink | on / off | off |
 
-Choosing another drink sets *kcal per drink* to that drink's default (per 0.33 l):
+Choosing another drink sets *kcal per drink* to that drink's default for its size:
 
-| Drink | Vessel | kcal |
-|---|---|---|
-| Mug | handled mug | 150 |
-| Pilsner | pint glass | 140 |
-| Wheat beer | wheat-beer glass | 150 |
-| Bottle | beer bottle | 140 |
-| Stout | pint glass | 150 |
-| Cola | cola bottle | 139 |
-| Spezi | labelled bottle | 132 |
-| Herbal soda | bottle | 109 |
+| Drink | Vessel | Size | kcal |
+|---|---|---|---|
+| Mug | handled mug | 0.5 l | 210 |
+| Pilsner | pint glass | 0.33 l | 140 |
+| Wheat beer | wheat-beer glass | 0.33 l | 142 |
+| Bottle | beer bottle | 0.5 l | 200 |
+| Stout | pint glass | 0.33 l | 115 |
+| Cola | cola bottle | 0.33 l | 139 |
+| Spezi | labelled bottle | 0.5 l | 200 |
+| Herbal soda | bottle | 0.33 l | 109 |
+
+An update of the field keeps your stored *kcal per drink*. To get a changed default,
+choose another drink and then yours again.
 
 The field still calls its count "beers" in Garmin Connect, whatever the drink; the summary
 names the drink next to it.

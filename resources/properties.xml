@@ -1,6 +1,6 @@
 <properties xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
     <property id="drink" type="number">0</property>
-    <property id="caloriesPerBeer" type="float">150.0</property>
+    <property id="caloriesPerBeer" type="float">210.0</property>
     <property id="background" type="number">0</property>
     <property id="roundingMode" type="number">3</property>
     <property id="alertPopup" type="boolean">true</property>
