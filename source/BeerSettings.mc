@@ -58,7 +58,7 @@ module BeerSettings {
     // What a drink brings along, both indexed by DRINK_*: its vessel, and its preset
     // kcal, which count unless the user sets their own. The presets assume 0.5 l of the
     // beers (not Pilsner and stout) and of Spezi, else 0.33 l; README.md, STORE.md and
-    // the SettingsCaloriesHint strings list them.
+    // the Drink*Kcal strings (the phone's drink list) name them.
     const DRINK_SHAPES = [SHAPE_MUG, SHAPE_PINT, SHAPE_WEIZEN, SHAPE_BOTTLE, SHAPE_PINT,
         SHAPE_COLA_BOTTLE, SHAPE_BOTTLE, SHAPE_BOTTLE, SHAPE_WEIZEN] as Array<Number>;
     const DRINK_CALORIES = [210.0f, 140.0f, 215.0f, 210.0f, 115.0f,

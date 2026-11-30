@@ -1,1 +1,1 @@
-O resumo da atividade no Garmin Connect agora também mostra sua bebida.
+A lista de bebidas agora mostra as kcal de cada bebida, p. ex. "Cerveja (caneca) – 210 kcal", no app Connect IQ e no relógio. O seu próprio valor agora se chama "kcal por unidade", sem a longa lista de valores padrão.

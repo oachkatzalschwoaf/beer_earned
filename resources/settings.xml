@@ -1,25 +1,24 @@
 <settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
-    <!-- The drinks in the order of BeerSettings.drinkOrder(); released values never change. -->
+    <!-- The drinks in the order of BeerSettings.drinkOrder(); released values never change.
+         The labels name each drink's preset kcal, since the field can't show it here. -->
     <setting propertyKey="@Properties.drink" title="@Strings.SettingsDrink">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.DrinkMug</listEntry>
-            <listEntry value="3">@Strings.DrinkBottle</listEntry>
-            <listEntry value="1">@Strings.DrinkPils</listEntry>
-            <listEntry value="2">@Strings.DrinkWheat</listEntry>
-            <listEntry value="8">@Strings.DrinkWheatFree</listEntry>
-            <listEntry value="4">@Strings.DrinkStout</listEntry>
-            <listEntry value="5">@Strings.DrinkCola</listEntry>
-            <listEntry value="6">@Strings.DrinkSpezi</listEntry>
-            <listEntry value="7">@Strings.DrinkHerbal</listEntry>
+            <listEntry value="0">@Strings.DrinkMugKcal</listEntry>
+            <listEntry value="3">@Strings.DrinkBottleKcal</listEntry>
+            <listEntry value="1">@Strings.DrinkPilsKcal</listEntry>
+            <listEntry value="2">@Strings.DrinkWheatKcal</listEntry>
+            <listEntry value="8">@Strings.DrinkWheatFreeKcal</listEntry>
+            <listEntry value="4">@Strings.DrinkStoutKcal</listEntry>
+            <listEntry value="5">@Strings.DrinkColaKcal</listEntry>
+            <listEntry value="6">@Strings.DrinkSpeziKcal</listEntry>
+            <listEntry value="7">@Strings.DrinkHerbalKcal</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.useCustomCalories" title="@Strings.SettingsCustomCalories">
         <settingConfig type="boolean"/>
     </setting>
-    <!-- The phone can't show the current drink's preset in the field, so the
-         description lists all presets. -->
     <group id="calories" title="@Strings.SettingsCaloriesPerBeer"
-        description="@Strings.SettingsCaloriesHint" enableIfTrue="@Properties.useCustomCalories">
+        enableIfTrue="@Properties.useCustomCalories">
         <setting propertyKey="@Properties.caloriesPerBeer" title="@Strings.SettingsCaloriesPerBeer">
             <settingConfig type="numeric" min="10" max="5000"/>
         </setting>

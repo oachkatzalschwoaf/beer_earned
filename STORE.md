@@ -118,7 +118,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > A free continuation of the idea behind the discontinued "Beers Earned Plus".
 > Just for fun: calorie values are estimates. Please drink responsibly.
 
-**What's new (1.5.0):** Drinks now show only their name, and alcohol-free wheat beer is new. Each drink counts with its preset (wheat beer now 0.5 l, 215 kcal); the description lists them all. Turn on "Custom kcal" to use your own value for every drink. In the Connect IQ app you can also give the drink your own name for Garmin Connect. Calories you had set yourself are kept.
+**What's new (1.5.1):** The drink list now shows each drink's kcal, e.g. "Beer (mug) – 210 kcal", in the Connect IQ app and on the watch. Your own value is now called "kcal per unit", without the long list of presets.
 
 ### Deutsch
 
@@ -156,7 +156,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Kostenlose Fortsetzung der Idee hinter dem eingestellten „Beers Earned Plus".
 > Nur zum Spaß: Kalorienwerte sind Schätzungen. Bitte verantwortungsvoll genießen.
 
-**Neuigkeiten (1.5.0):** Getränke zeigen jetzt nur noch ihren Namen, neu ist Weizen alkoholfrei. Jedes Getränk zählt mit seiner Vorgabe (Weizen jetzt 0,5 l, 215 kcal); die Beschreibung nennt alle. Mit „Eigene kcal" gilt dein eigener Wert für jedes Getränk. In der Connect-IQ-App kannst du dem Getränk außerdem eine eigene Bezeichnung für Garmin Connect geben. Selbst eingestellte Kalorien bleiben erhalten.
+**Neuigkeiten (1.5.1):** Die Getränkeliste zeigt jetzt die kcal jedes Getränks, z. B. „Bier (Krug) – 210 kcal“, in der Connect-IQ-App und auf der Uhr. Der eigene Wert heißt jetzt „kcal pro Einheit“, ohne die lange Liste der Vorgaben.
 
 ### Français
 
@@ -189,7 +189,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Suite gratuite de l'idée du « Beers Earned Plus », qui n'est plus disponible.
 > Juste pour le plaisir : les calories sont des estimations. À consommer avec modération.
 
-**Nouveautés (1.5.0) :** Les boissons n'affichent plus que leur nom, et la blanche sans alcool fait son entrée. Chaque boisson compte avec sa valeur par défaut (blanche désormais 0,5 l, 215 kcal) ; la description les liste toutes. Active « kcal personnalisées » pour utiliser ta propre valeur pour chaque boisson. Dans l'application Connect IQ, tu peux aussi donner ton propre nom à la boisson pour Garmin Connect. Les calories que tu avais réglées toi-même sont conservées.
+**Nouveautés (1.5.1) :** La liste des boissons affiche maintenant les kcal de chaque boisson, p. ex. « Bière (chope) – 210 kcal », dans l'application Connect IQ et sur la montre. Ta propre valeur s'appelle désormais « kcal par unité », sans la longue liste des valeurs par défaut.
 
 ### Español
 
@@ -222,7 +222,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Continuación gratuita de la idea del ya retirado «Beers Earned Plus».
 > Solo por diversión: las calorías son estimaciones. Bebe con moderación.
 
-**Novedades (1.5.0):** Las bebidas muestran ahora solo su nombre, y llega el trigo sin alcohol. Cada bebida cuenta con su valor predefinido (trigo ahora 0,5 l, 215 kcal); la descripción los recoge todos. Activa «kcal propias» para usar tu propio valor con cada bebida. En la app Connect IQ también puedes dar a la bebida tu propio nombre para Garmin Connect. Se conservan las calorías que habías ajustado tú.
+**Novedades (1.5.1):** La lista de bebidas muestra ahora las kcal de cada bebida, p. ej. «Cerveza (jarra) – 210 kcal», en la app Connect IQ y en el reloj. Tu propio valor se llama ahora «kcal por unidad», sin la larga lista de valores predefinidos.
 
 ### Italiano
 
@@ -254,7 +254,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Continuazione gratuita dell'idea alla base di «Beers Earned Plus», non più disponibile.
 > Solo per divertimento: le calorie sono stime. Bevi responsabilmente.
 
-**Novità (1.5.0):** Le bevande ora mostrano solo il nome, ed è arrivata la weizen analcolica. Ogni bevanda conta con il suo valore predefinito (weizen ora 0,5 l, 215 kcal); la descrizione li elenca tutti. Attiva «kcal personalizzate» per usare il tuo valore per ogni bevanda. Nell'app Connect IQ puoi anche dare alla bevanda un nome tuo per Garmin Connect. Le calorie che avevi impostato tu restano invariate.
+**Novità (1.5.1):** L'elenco delle bevande ora mostra le kcal di ogni bevanda, ad es. «Birra (boccale) – 210 kcal», nell'app Connect IQ e sull'orologio. Il tuo valore ora si chiama «kcal per unità», senza il lungo elenco dei valori predefiniti.
 
 ### Nederlands
 
@@ -286,7 +286,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Gratis voortzetting van het idee achter het niet meer beschikbare "Beers Earned Plus".
 > Alleen voor de lol: calorieën zijn schattingen. Geniet, maar drink met mate.
 
-**Nieuw (1.5.0):** Drankjes tonen nu alleen hun naam, en weizen alcoholvrij is nieuw. Elk drankje telt met zijn standaardwaarde (weizen nu 0,5 l, 215 kcal); de beschrijving noemt ze allemaal. Zet "Eigen kcal" aan om je eigen waarde voor elk drankje te gebruiken. In de Connect IQ-app kun je het drankje ook een eigen naam voor Garmin Connect geven. Calorieën die je zelf had ingesteld blijven behouden.
+**Nieuw (1.5.1):** De lijst met drankjes toont nu de kcal van elk drankje, bijv. "Bier (pul) – 210 kcal", in de Connect IQ-app en op het horloge. Je eigen waarde heet nu "kcal per eenheid", zonder de lange lijst met standaardwaarden.
 
 ### Čeština
 
@@ -319,7 +319,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Bezplatné pokračování nápadu, na kterém stála již nedostupná aplikace „Beers Earned Plus“.
 > Jen pro zábavu: hodnoty kalorií jsou odhady. Pijte zodpovědně.
 
-**Novinky (1.5.0):** Nápoje teď ukazují jen svůj název a nově je tu pšeničné nealko. Každý nápoj se počítá se svou výchozí hodnotou (pšeničné nyní 0,5 l, 215 kcal); popis uvádí všechny. Zapněte „Vlastní kcal“ a vaše hodnota bude platit pro každý nápoj. V aplikaci Connect IQ můžete nápoji dát i vlastní název pro Garmin Connect. Kalorie, které jste si nastavili sami, zůstávají.
+**Novinky (1.5.1):** Seznam nápojů teď ukazuje kcal každého nápoje, např. „Pivo (korbel) – 210 kcal“, v aplikaci Connect IQ i na hodinkách. Vlastní hodnota se teď jmenuje „kcal na jednotku“, bez dlouhého seznamu výchozích hodnot.
 
 ### Polski
 
@@ -352,7 +352,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Darmowa kontynuacja pomysłu wycofanej aplikacji „Beers Earned Plus”.
 > Tylko dla zabawy: wartości kalorii są szacunkowe. Pij odpowiedzialnie.
 
-**Nowości (1.5.0):** Napoje pokazują teraz tylko nazwę, a nowością jest pszeniczne bezalkoholowe. Każdy napój liczy się ze swoją wartością domyślną (pszeniczne teraz 0,5 l, 215 kcal); opis podaje wszystkie. Włącz „Własne kcal”, aby używać własnej wartości dla każdego napoju. W aplikacji Connect IQ możesz też nadać napojowi własną nazwę dla Garmin Connect. Samodzielnie ustawione kalorie zostają.
+**Nowości (1.5.1):** Lista napojów pokazuje teraz kcal każdego napoju, np. „Piwo (kufel) – 210 kcal”, w aplikacji Connect IQ i na zegarku. Własna wartość nazywa się teraz „kcal na jednostkę”, bez długiej listy wartości domyślnych.
 
 ### Português
 
@@ -385,7 +385,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > Continuação gratuita da ideia por trás do descontinuado "Beers Earned Plus".
 > Só por diversão: as calorias são estimativas. Beba com moderação.
 
-**Novidades (1.5.0):** As bebidas agora mostram só o nome, e chegou o trigo sem álcool. Cada bebida conta com seu valor padrão (trigo agora 0,5 l, 215 kcal); a descrição lista todos. Ative "kcal próprias" para usar seu próprio valor em todas as bebidas. No app Connect IQ você também pode dar à bebida um nome próprio para o Garmin Connect. As calorias que você havia ajustado são mantidas.
+**Novidades (1.5.1):** A lista de bebidas agora mostra as kcal de cada bebida, p. ex. "Cerveja (caneca) – 210 kcal", no app Connect IQ e no relógio. O seu próprio valor agora se chama "kcal por unidade", sem a longa lista de valores padrão.
 
 ## Store-Material
 

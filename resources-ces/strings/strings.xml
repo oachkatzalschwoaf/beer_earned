@@ -6,10 +6,9 @@
     <string id="SodasLabel">Limonády</string>
     <string id="AlertTitle">Na zdraví!</string>
 
-    <string id="SettingsCaloriesPerBeer">kcal na nápoj</string>
+    <string id="SettingsCaloriesPerBeer">kcal na jednotku</string>
     <string id="SettingsDrink">Nápoj</string>
     <string id="SettingsCustomCalories">Vlastní kcal</string>
-    <string id="SettingsCaloriesHint">S vlastními kcal platí tato hodnota pro každý nápoj. Jinak se každý nápoj počítá se svou výchozí hodnotou: pivo 210, pils 140, pšeničné 215, pšeničné nealko 160, stout 115, cola 139, Spezi 200, bylinná limo 109 kcal.</string>
     <string id="SettingsCustomName">Vlastní název</string>
     <string id="SettingsName">Název v aktivitě</string>
     <string id="SettingsNameHint">Ukládá se s každou aktivitou místo názvu nápoje.</string>
@@ -28,6 +27,17 @@
     <string id="DrinkCola">Cola</string>
     <string id="DrinkSpezi">Spezi</string>
     <string id="DrinkHerbal">Bylinná limo</string>
+
+    <!-- Phone list only: the label and its preset from BeerSettings.DRINK_CALORIES. -->
+    <string id="DrinkMugKcal">Pivo (korbel) – 210 kcal</string>
+    <string id="DrinkBottleKcal">Pivo (láhev) – 210 kcal</string>
+    <string id="DrinkPilsKcal">Pils – 140 kcal</string>
+    <string id="DrinkWheatKcal">Pšeničné – 215 kcal</string>
+    <string id="DrinkWheatFreeKcal">Pšeničné nealko – 160 kcal</string>
+    <string id="DrinkStoutKcal">Stout – 115 kcal</string>
+    <string id="DrinkColaKcal">Cola – 139 kcal</string>
+    <string id="DrinkSpeziKcal">Spezi – 200 kcal</string>
+    <string id="DrinkHerbalKcal">Bylinná limo – 109 kcal</string>
 
     <string id="BgAuto">Automaticky</string>
     <string id="BgBlack">Černé</string>

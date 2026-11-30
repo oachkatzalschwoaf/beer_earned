@@ -6,10 +6,9 @@
     <string id="SodasLabel">Sodas</string>
     <string id="AlertTitle">Santé !</string>
 
-    <string id="SettingsCaloriesPerBeer">kcal par boisson</string>
+    <string id="SettingsCaloriesPerBeer">kcal par unité</string>
     <string id="SettingsDrink">Boisson</string>
     <string id="SettingsCustomCalories">kcal personnalisées</string>
-    <string id="SettingsCaloriesHint">Avec les kcal personnalisées, cette valeur compte pour chaque boisson. Sinon, chaque boisson compte avec sa valeur par défaut : bière 210, pils 140, blanche 215, blanche sans alcool 160, stout 115, cola 139, Spezi 200, soda aux herbes 109 kcal.</string>
     <string id="SettingsCustomName">Nom personnalisé</string>
     <string id="SettingsName">Nom dans l’activité</string>
     <string id="SettingsNameHint">Enregistré avec chaque activité à la place du nom de la boisson.</string>
@@ -28,6 +27,17 @@
     <string id="DrinkCola">Cola</string>
     <string id="DrinkSpezi">Spezi</string>
     <string id="DrinkHerbal">Soda aux herbes</string>
+
+    <!-- Phone list only: the label and its preset from BeerSettings.DRINK_CALORIES. -->
+    <string id="DrinkMugKcal">Bière (chope) – 210 kcal</string>
+    <string id="DrinkBottleKcal">Bière (bouteille) – 210 kcal</string>
+    <string id="DrinkPilsKcal">Pils – 140 kcal</string>
+    <string id="DrinkWheatKcal">Blanche – 215 kcal</string>
+    <string id="DrinkWheatFreeKcal">Blanche sans alcool – 160 kcal</string>
+    <string id="DrinkStoutKcal">Stout – 115 kcal</string>
+    <string id="DrinkColaKcal">Cola – 139 kcal</string>
+    <string id="DrinkSpeziKcal">Spezi – 200 kcal</string>
+    <string id="DrinkHerbalKcal">Soda aux herbes – 109 kcal</string>
 
     <string id="BgAuto">Automatique</string>
     <string id="BgBlack">Noir</string>

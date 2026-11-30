@@ -1,1 +1,1 @@
-Il riepilogo dell'attività in Garmin Connect ora mostra anche la tua bevanda.
+L'elenco delle bevande ora mostra le kcal di ogni bevanda, ad es. «Birra (boccale) – 210 kcal», nell'app Connect IQ e sull'orologio. Il tuo valore ora si chiama «kcal per unità», senza il lungo elenco dei valori predefiniti.

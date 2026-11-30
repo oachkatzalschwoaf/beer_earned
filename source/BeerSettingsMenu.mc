@@ -94,7 +94,8 @@ class BeerSettingsDelegate extends WatchUi.Menu2InputDelegate {
     }
 }
 
-//! The list of drinks in display order, opened on the current one.
+//! The list of drinks in display order, opened on the current one. Each shows its
+//! preset kcal, like the list on the phone.
 class BeerDrinkMenu extends WatchUi.Menu2 {
 
     function initialize(current as Number) {
@@ -102,7 +103,9 @@ class BeerDrinkMenu extends WatchUi.Menu2 {
         Menu2.initialize({ :title => Rez.Strings.SettingsDrink, :focus => order.indexOf(current) });
         var labels = choiceLabels(BeerSettings.KEY_DRINK) as Array<ResourceId>;
         for (var i = 0; i < order.size(); i++) {
-            addItem(new WatchUi.MenuItem(labels[order[i]], null, order[i], null));
+            var drink = order[i];
+            addItem(new WatchUi.MenuItem(labels[drink],
+                caloriesText(BeerSettings.DRINK_CALORIES[drink]), drink, null));
         }
     }
 }

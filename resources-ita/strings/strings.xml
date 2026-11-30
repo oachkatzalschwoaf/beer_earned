@@ -6,10 +6,9 @@
     <string id="SodasLabel">Bibite</string>
     <string id="AlertTitle">Cin cin!</string>
 
-    <string id="SettingsCaloriesPerBeer">kcal per bevanda</string>
+    <string id="SettingsCaloriesPerBeer">kcal per unità</string>
     <string id="SettingsDrink">Bevanda</string>
     <string id="SettingsCustomCalories">kcal personalizzate</string>
-    <string id="SettingsCaloriesHint">Con le kcal personalizzate, questo valore vale per ogni bevanda. Altrimenti ogni bevanda conta con il suo valore predefinito: birra 210, pils 140, weizen 215, weizen analcolica 160, stout 115, cola 139, Spezi 200, alle erbe 109 kcal.</string>
     <string id="SettingsCustomName">Nome personalizzato</string>
     <string id="SettingsName">Nome nell’attività</string>
     <string id="SettingsNameHint">Salvato con ogni attività al posto del nome della bevanda.</string>
@@ -28,6 +27,17 @@
     <string id="DrinkCola">Cola</string>
     <string id="DrinkSpezi">Spezi</string>
     <string id="DrinkHerbal">Alle erbe</string>
+
+    <!-- Phone list only: the label and its preset from BeerSettings.DRINK_CALORIES. -->
+    <string id="DrinkMugKcal">Birra (boccale) – 210 kcal</string>
+    <string id="DrinkBottleKcal">Birra (bottiglia) – 210 kcal</string>
+    <string id="DrinkPilsKcal">Pils – 140 kcal</string>
+    <string id="DrinkWheatKcal">Weizen – 215 kcal</string>
+    <string id="DrinkWheatFreeKcal">Weizen analcolica – 160 kcal</string>
+    <string id="DrinkStoutKcal">Stout – 115 kcal</string>
+    <string id="DrinkColaKcal">Cola – 139 kcal</string>
+    <string id="DrinkSpeziKcal">Spezi – 200 kcal</string>
+    <string id="DrinkHerbalKcal">Alle erbe – 109 kcal</string>
 
     <string id="BgAuto">Automatico</string>
     <string id="BgBlack">Nero</string>
