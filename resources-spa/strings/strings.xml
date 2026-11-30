@@ -6,10 +6,9 @@
     <string id="SodasLabel">Refrescos</string>
     <string id="AlertTitle">¡Salud!</string>
 
-    <string id="SettingsCaloriesPerBeer">kcal por bebida</string>
+    <string id="SettingsCaloriesPerBeer">kcal por unidad</string>
     <string id="SettingsDrink">Bebida</string>
     <string id="SettingsCustomCalories">kcal propias</string>
-    <string id="SettingsCaloriesHint">Con kcal propias, este valor cuenta para cada bebida. Si no, cada bebida cuenta con su valor predefinido: cerveza 210, pilsner 140, trigo 215, trigo sin alcohol 160, stout 115, cola 139, Spezi 200, hierbas 109 kcal.</string>
     <string id="SettingsCustomName">Nombre propio</string>
     <string id="SettingsName">Nombre en la actividad</string>
     <string id="SettingsNameHint">Se guarda con cada actividad en lugar del nombre de la bebida.</string>
@@ -28,6 +27,17 @@
     <string id="DrinkCola">Cola</string>
     <string id="DrinkSpezi">Spezi</string>
     <string id="DrinkHerbal">Hierbas</string>
+
+    <!-- Phone list only: the label and its preset from BeerSettings.DRINK_CALORIES. -->
+    <string id="DrinkMugKcal">Cerveza (jarra) – 210 kcal</string>
+    <string id="DrinkBottleKcal">Cerveza (botella) – 210 kcal</string>
+    <string id="DrinkPilsKcal">Pilsner – 140 kcal</string>
+    <string id="DrinkWheatKcal">Trigo – 215 kcal</string>
+    <string id="DrinkWheatFreeKcal">Trigo sin alcohol – 160 kcal</string>
+    <string id="DrinkStoutKcal">Stout – 115 kcal</string>
+    <string id="DrinkColaKcal">Cola – 139 kcal</string>
+    <string id="DrinkSpeziKcal">Spezi – 200 kcal</string>
+    <string id="DrinkHerbalKcal">Hierbas – 109 kcal</string>
 
     <string id="BgAuto">Automático</string>
     <string id="BgBlack">Negro</string>

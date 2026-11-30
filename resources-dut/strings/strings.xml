@@ -6,10 +6,9 @@
     <string id="SodasLabel">Frisdranken</string>
     <string id="AlertTitle">Proost!</string>
 
-    <string id="SettingsCaloriesPerBeer">kcal per drankje</string>
+    <string id="SettingsCaloriesPerBeer">kcal per eenheid</string>
     <string id="SettingsDrink">Drank</string>
     <string id="SettingsCustomCalories">Eigen kcal</string>
-    <string id="SettingsCaloriesHint">Met eigen kcal telt deze waarde voor elk drankje. Anders telt elk drankje met zijn standaardwaarde: bier 210, pils 140, weizen 215, weizen alcoholvrij 160, stout 115, cola 139, Spezi 200, kruidenfris 109 kcal.</string>
     <string id="SettingsCustomName">Eigen naam</string>
     <string id="SettingsName">Naam in de activiteit</string>
     <string id="SettingsNameHint">Wordt bij elke activiteit opgeslagen in plaats van de naam van het drankje.</string>
@@ -28,6 +27,17 @@
     <string id="DrinkCola">Cola</string>
     <string id="DrinkSpezi">Spezi</string>
     <string id="DrinkHerbal">Kruidenfris</string>
+
+    <!-- Phone list only: the label and its preset from BeerSettings.DRINK_CALORIES. -->
+    <string id="DrinkMugKcal">Bier (pul) – 210 kcal</string>
+    <string id="DrinkBottleKcal">Bier (fles) – 210 kcal</string>
+    <string id="DrinkPilsKcal">Pils – 140 kcal</string>
+    <string id="DrinkWheatKcal">Weizen – 215 kcal</string>
+    <string id="DrinkWheatFreeKcal">Weizen alcoholvrij – 160 kcal</string>
+    <string id="DrinkStoutKcal">Stout – 115 kcal</string>
+    <string id="DrinkColaKcal">Cola – 139 kcal</string>
+    <string id="DrinkSpeziKcal">Spezi – 200 kcal</string>
+    <string id="DrinkHerbalKcal">Kruidenfris – 109 kcal</string>
 
     <string id="BgAuto">Automatisch</string>
     <string id="BgBlack">Zwart</string>

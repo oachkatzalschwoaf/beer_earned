@@ -6,10 +6,9 @@
     <string id="SodasLabel">Sodas</string>
     <string id="AlertTitle">Cheers!</string>
 
-    <string id="SettingsCaloriesPerBeer">kcal per drink</string>
+    <string id="SettingsCaloriesPerBeer">kcal per unit</string>
     <string id="SettingsDrink">Drink</string>
     <string id="SettingsCustomCalories">Custom kcal</string>
-    <string id="SettingsCaloriesHint">With custom kcal on, this value counts for every drink. Otherwise each drink counts with its preset: beer 210, Pilsner 140, wheat beer 215, alcohol-free wheat 160, stout 115, cola 139, Spezi 200, herbal soda 109 kcal.</string>
     <string id="SettingsCustomName">Custom name</string>
     <string id="SettingsName">Name in the activity</string>
     <string id="SettingsNameHint">Saved with each activity in place of the drink name.</string>
@@ -29,6 +28,17 @@
     <string id="DrinkCola">Cola</string>
     <string id="DrinkSpezi">Spezi</string>
     <string id="DrinkHerbal">Herbal soda</string>
+
+    <!-- Phone list only: the label and its preset from BeerSettings.DRINK_CALORIES. -->
+    <string id="DrinkMugKcal">Beer (mug) – 210 kcal</string>
+    <string id="DrinkBottleKcal">Beer (bottle) – 210 kcal</string>
+    <string id="DrinkPilsKcal">Pilsner – 140 kcal</string>
+    <string id="DrinkWheatKcal">Wheat beer – 215 kcal</string>
+    <string id="DrinkWheatFreeKcal">Alcohol-free wheat – 160 kcal</string>
+    <string id="DrinkStoutKcal">Stout – 115 kcal</string>
+    <string id="DrinkColaKcal">Cola – 139 kcal</string>
+    <string id="DrinkSpeziKcal">Spezi – 200 kcal</string>
+    <string id="DrinkHerbalKcal">Herbal soda – 109 kcal</string>
 
     <string id="BgAuto">Automatic</string>
     <string id="BgBlack">Black</string>

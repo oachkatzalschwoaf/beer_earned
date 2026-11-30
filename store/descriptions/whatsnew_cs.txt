@@ -1,1 +1,1 @@
-Přehled aktivity v Garmin Connect nyní zobrazuje také váš nápoj.
+Seznam nápojů teď ukazuje kcal každého nápoje, např. „Pivo (korbel) – 210 kcal“, v aplikaci Connect IQ i na hodinkách. Vlastní hodnota se teď jmenuje „kcal na jednotku“, bez dlouhého seznamu výchozích hodnot.

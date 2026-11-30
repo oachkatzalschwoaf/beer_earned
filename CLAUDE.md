@@ -143,12 +143,15 @@ data field gets no text input on the watch.
 
 A drink additionally needs an entry in `DRINK_SHAPES`, `DRINK_CALORIES`, `BEER_COLORS`,
 `HIGHLIGHT_COLORS`, `drinkOrder()`, `choiceLabels()` and `settings.xml` (`testDrinkTables`
-checks the sizes). Its preset also goes into every `SettingsCaloriesHint` string (kcal only),
-`README.md` and `STORE.md` (with the size it assumes).
+checks the sizes). Its preset also goes into `README.md` and `STORE.md` (with the size it
+assumes). The phone's drink list uses its own labels, `Drink<Name>Kcal` ("Beer (mug) – 210
+kcal"), in every language and in `testPhoneLabelsNamePresets`; that test checks them
+against `DRINK_CALORIES` in the simulator's language.
 
 It also needs `@Strings` labels in `resources/strings/strings.xml` and in every translation,
 `resources-<lang>/strings/strings.xml` (deu, fre, spa, ita, dut, ces, pol, por). Since 1.5.0
-a drink label is only the drink's name, without size or calories. Two vessels of one drink add
+a drink label is only the drink's name, without size or calories (only the phone list adds
+the kcal, since 1.5.1). Two vessels of one drink add
 the vessel in parentheses, "Beer (mug)" and "Beer (bottle)", and record the same name. A new
 language also goes into the manifest's `<iq:languages>`. The alert only knows singular and
 plural (`BeerLabel` for exactly 1, otherwise `BeersLabel`; `SodaLabel` / `SodasLabel` for soft
@@ -162,7 +165,7 @@ drink takes the next free value. Once released, never renumber them.
 |---|---|---|
 | `drink` | number | 0 Mug (0), 1 Pils, 2 Wheat, 3 Bottle, 4 Stout, 5 Cola, 6 Spezi, 7 Herbal soda, 8 Alcohol-free wheat |
 | `useCustomCalories` | boolean | false; "Custom kcal" in the UI |
-| `caloriesPerBeer` | float | 10–5000 (210); "kcal per drink", counts only with `useCustomCalories` |
+| `caloriesPerBeer` | float | 10–5000 (210); "kcal per unit", counts only with `useCustomCalories` |
 | `useCustomName` | boolean | false; phone only |
 | `customName` | string | up to 23 characters (empty); phone only, recorded only with `useCustomName` |
 | `background` | number | 0 Auto (0), 1 Black, 2 White |
@@ -172,7 +175,7 @@ drink takes the next free value. Once released, never renumber them.
 
 On the phone, `caloriesPerBeer` and `customName` sit in groups that `enableIfTrue` greys out
 until their check box is on. The phone can't show the current drink's preset in the field, so
-the group description lists them all.
+the drink list names each preset; the watch's drink list shows it as a sub-label.
 
 Without `useCustomCalories` the drink's preset counts, so a drink change never writes the
 calories. `BeerSettings.migrate()` moves older settings once and then marks the layout in

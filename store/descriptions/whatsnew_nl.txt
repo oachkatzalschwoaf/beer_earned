@@ -1,1 +1,1 @@
-De samenvatting van je activiteit in Garmin Connect toont nu ook je drankje.
+De lijst met drankjes toont nu de kcal van elk drankje, bijv. "Bier (pul) – 210 kcal", in de Connect IQ-app en op het horloge. Je eigen waarde heet nu "kcal per eenheid", zonder de lange lijst met standaardwaarden.

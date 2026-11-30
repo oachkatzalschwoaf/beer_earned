@@ -6,10 +6,9 @@
     <string id="SodasLabel">Limos</string>
     <string id="AlertTitle">Prost!</string>
 
-    <string id="SettingsCaloriesPerBeer">kcal pro Getränk</string>
+    <string id="SettingsCaloriesPerBeer">kcal pro Einheit</string>
     <string id="SettingsDrink">Getränk</string>
     <string id="SettingsCustomCalories">Eigene kcal</string>
-    <string id="SettingsCaloriesHint">Mit eigenen kcal gilt dieser Wert für jedes Getränk. Sonst zählt jedes Getränk mit seiner Vorgabe: Bier 210, Pils 140, Weizen 215, Weizen alkoholfrei 160, Stout 115, Cola 139, Spezi 200, Kräuterlimo 109 kcal.</string>
     <string id="SettingsCustomName">Eigene Bezeichnung</string>
     <string id="SettingsName">Name in der Aktivität</string>
     <string id="SettingsNameHint">Wird statt des Getränkenamens mit jeder Aktivität gespeichert.</string>
@@ -28,6 +27,17 @@
     <string id="DrinkCola">Cola</string>
     <string id="DrinkSpezi">Spezi</string>
     <string id="DrinkHerbal">Kräuterlimo</string>
+
+    <!-- Phone list only: the label and its preset from BeerSettings.DRINK_CALORIES. -->
+    <string id="DrinkMugKcal">Bier (Krug) – 210 kcal</string>
+    <string id="DrinkBottleKcal">Bier (Flasche) – 210 kcal</string>
+    <string id="DrinkPilsKcal">Pils – 140 kcal</string>
+    <string id="DrinkWheatKcal">Weizen – 215 kcal</string>
+    <string id="DrinkWheatFreeKcal">Weizen alkoholfrei – 160 kcal</string>
+    <string id="DrinkStoutKcal">Stout – 115 kcal</string>
+    <string id="DrinkColaKcal">Cola – 139 kcal</string>
+    <string id="DrinkSpeziKcal">Spezi – 200 kcal</string>
+    <string id="DrinkHerbalKcal">Kräuterlimo – 109 kcal</string>
 
     <string id="BgAuto">Automatisch</string>
     <string id="BgBlack">Schwarz</string>

@@ -13,7 +13,7 @@ It's an independent re-implementation: no original code or artwork is used.
 
 ## Features
 
-- **Live count**: kcal burned ÷ kcal per drink. Every activity starts at zero.
+- **Live count**: kcal burned ÷ kcal per unit. Every activity starts at zero.
 - **Nine drinks**: beer in a mug or a bottle, Pilsner, wheat beer, alcohol-free wheat beer,
   stout, cola, Spezi (cola mix) and herbal soda. Each has its own vessel and a calorie
   preset. Your own kcal can replace the presets for every drink.
@@ -35,7 +35,7 @@ It's an independent re-implementation: no original code or artwork is used.
 |---|---|---|
 | Drink | see below | Beer (mug) |
 | Custom kcal | on / off | off |
-| kcal per drink | 10–5000, counts only with *Custom kcal* | 210 |
+| kcal per unit | 10–5000, counts only with *Custom kcal* | 210 |
 | Custom name | on / off, phone only | off |
 | Name in the activity | up to 23 characters, phone only | empty |
 | Background | Automatic, Black, White | Automatic |
@@ -44,8 +44,8 @@ It's an independent re-implementation: no original code or artwork is used.
 | Vibrate per drink | on / off | off |
 | Tone per drink | on / off | off |
 
-Without *Custom kcal* each drink counts with its preset. The app shows no sizes; the presets
-assume these:
+Without *Custom kcal* each drink counts with its preset. The drink lists on the phone and the
+watch name each preset next to the drink. The app shows no sizes; the presets assume these:
 
 | Drink | Vessel | Size | kcal |
 |---|---|---|---|
@@ -59,7 +59,7 @@ assume these:
 | Spezi | labelled bottle | 0.5 l | 200 |
 | Herbal soda | bottle | 0.33 l | 109 |
 
-With *Custom kcal* on, *kcal per drink* counts for every drink, and choosing another drink
+With *Custom kcal* on, *kcal per unit* counts for every drink, and choosing another drink
 keeps it. Turning it off brings back the presets; your value stays stored for next time.
 
 The field still calls its count "beers" in Garmin Connect, whatever the drink; the summary
@@ -69,7 +69,7 @@ because the watch has no text input for data fields.
 
 On the watch, the settings live in the activity's settings, under this data field. The exact
 menu path depends on the model. *Drink* opens a list, *Custom kcal* is a switch, and
-*kcal per drink* shows the calories that count and opens a number pad: tap the keys, or move
+*kcal per unit* shows the calories that count and opens a number pad: tap the keys, or move
 with up / down and press select. Typing a value turns *Custom kcal* on. Selecting any other
 item moves it to its next value.
 

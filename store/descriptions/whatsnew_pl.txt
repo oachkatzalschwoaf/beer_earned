@@ -1,1 +1,1 @@
-Podsumowanie aktywności w Garmin Connect pokazuje teraz także twój napój.
+Lista napojów pokazuje teraz kcal każdego napoju, np. „Piwo (kufel) – 210 kcal”, w aplikacji Connect IQ i na zegarku. Własna wartość nazywa się teraz „kcal na jednostkę”, bez długiej listy wartości domyślnych.

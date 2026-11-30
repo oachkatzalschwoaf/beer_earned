@@ -6,10 +6,9 @@
     <string id="SodasLabel">Napoje</string>
     <string id="AlertTitle">Na zdrowie!</string>
 
-    <string id="SettingsCaloriesPerBeer">kcal na napój</string>
+    <string id="SettingsCaloriesPerBeer">kcal na jednostkę</string>
     <string id="SettingsDrink">Napój</string>
     <string id="SettingsCustomCalories">Własne kcal</string>
-    <string id="SettingsCaloriesHint">Z własnymi kcal ta wartość obowiązuje dla każdego napoju. W przeciwnym razie każdy napój liczy się ze swoją wartością domyślną: piwo 210, pils 140, pszeniczne 215, pszeniczne bezalkoholowe 160, stout 115, cola 139, Spezi 200, napój ziołowy 109 kcal.</string>
     <string id="SettingsCustomName">Własna nazwa</string>
     <string id="SettingsName">Nazwa w aktywności</string>
     <string id="SettingsNameHint">Zapisywana z każdą aktywnością zamiast nazwy napoju.</string>
@@ -28,6 +27,17 @@
     <string id="DrinkCola">Cola</string>
     <string id="DrinkSpezi">Spezi</string>
     <string id="DrinkHerbal">Napój ziołowy</string>
+
+    <!-- Phone list only: the label and its preset from BeerSettings.DRINK_CALORIES. -->
+    <string id="DrinkMugKcal">Piwo (kufel) – 210 kcal</string>
+    <string id="DrinkBottleKcal">Piwo (butelka) – 210 kcal</string>
+    <string id="DrinkPilsKcal">Pils – 140 kcal</string>
+    <string id="DrinkWheatKcal">Pszeniczne – 215 kcal</string>
+    <string id="DrinkWheatFreeKcal">Pszeniczne 0,0% – 160 kcal</string>
+    <string id="DrinkStoutKcal">Stout – 115 kcal</string>
+    <string id="DrinkColaKcal">Cola – 139 kcal</string>
+    <string id="DrinkSpeziKcal">Spezi – 200 kcal</string>
+    <string id="DrinkHerbalKcal">Napój ziołowy – 109 kcal</string>
 
     <string id="BgAuto">Automatyczne</string>
     <string id="BgBlack">Czarne</string>

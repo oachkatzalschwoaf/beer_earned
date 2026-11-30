@@ -2,6 +2,7 @@ import Toybox.Activity;
 import Toybox.Application;
 import Toybox.Lang;
 import Toybox.Test;
+import Toybox.WatchUi;
 
 // Unit tests (Run No Evil). They only exist in builds made with --unit-test and run
 // inside the simulator: see "Tests" in CLAUDE.md. Every (:test) function is a test;
@@ -65,6 +66,24 @@ function testDrinkTables(logger as Logger) as Boolean {
     ok = TestKit.expect(logger, order.size(), n, "order") && ok;
     for (var i = 0; i < n; i++) {
         ok = TestKit.expect(logger, order.indexOf(i) >= 0, true, "drink " + i + " listed") && ok;
+    }
+    return ok;
+}
+
+(:test)
+function testPhoneLabelsNamePresets(logger as Logger) as Boolean {
+    // The phone's drink list, indexed by DRINK_* like choiceLabels(). Its labels are
+    // fixed strings, so they must follow DRINK_CALORIES by hand.
+    var phone = [Rez.Strings.DrinkMugKcal, Rez.Strings.DrinkPilsKcal, Rez.Strings.DrinkWheatKcal,
+        Rez.Strings.DrinkBottleKcal, Rez.Strings.DrinkStoutKcal, Rez.Strings.DrinkColaKcal,
+        Rez.Strings.DrinkSpeziKcal, Rez.Strings.DrinkHerbalKcal,
+        Rez.Strings.DrinkWheatFreeKcal] as Array<ResourceId>;
+    var labels = choiceLabels(BeerSettings.KEY_DRINK) as Array<ResourceId>;
+    var ok = TestKit.expect(logger, phone.size(), BeerSettings.DRINK_COUNT, "count");
+    for (var i = 0; i < phone.size(); i++) {
+        var want = (WatchUi.loadResource(labels[i]) as String) + " – "
+            + caloriesText(BeerSettings.DRINK_CALORIES[i]);
+        ok = TestKit.expect(logger, WatchUi.loadResource(phone[i]), want, "drink " + i) && ok;
     }
     return ok;
 }
