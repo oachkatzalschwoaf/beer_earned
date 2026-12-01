@@ -117,7 +117,6 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Spezi 0.5 l: 200 kcal
 > • Herbal soda 0.33 l: 109 kcal
 >
-> A free continuation of the idea behind the discontinued "Beers Earned Plus".
 > Just for fun: calorie values are estimates. Please drink responsibly.
 
 **What's new (1.6.0):** New: a drink tally. Every drink earned shows as a small glass beside the big one, wherever the data screen has room; tight spots get dots, and after 10 (5 on the Forerunner 255) a "+" follows. On by default; switch it off with "Drink tally" in the settings.
@@ -157,7 +156,6 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Spezi 0,5 l: 200 kcal
 > • Kräuterlimo 0,33 l: 109 kcal
 >
-> Kostenlose Fortsetzung der Idee hinter dem eingestellten „Beers Earned Plus".
 > Nur zum Spaß: Kalorienwerte sind Schätzungen. Bitte verantwortungsvoll genießen.
 
 **Neuigkeiten (1.6.0):** Neu: die Strichliste. Jedes verdiente Getränk erscheint als kleines Glas neben dem großen, wo die Datenseite Platz hat; wo es eng ist, als Punkt, und nach 10 (auf der Forerunner 255 nach 5) folgt ein „+“. Standardmäßig an; abschalten mit „Strichliste“ in den Einstellungen.
@@ -192,7 +190,6 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > blanche sans alcool 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
 > Spezi 0,5 l 200 kcal, soda aux herbes 0,33 l 109 kcal.
 >
-> Suite gratuite de l'idée du « Beers Earned Plus », qui n'est plus disponible.
 > Juste pour le plaisir : les calories sont des estimations. À consommer avec modération.
 
 **Nouveautés (1.6.0) :** Nouveau : le pointage. Chaque boisson gagnée s'affiche en petit verre à côté du grand, là où la page de données a de la place ; quand c'est serré, en point, et après 10 vient un « + ». Activé par défaut ; à désactiver avec « Boissons gagnées » dans les réglages.
@@ -227,7 +224,6 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > 215 kcal, trigo sin alcohol 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
 > Spezi 0,5 l 200 kcal, refresco de hierbas 0,33 l 109 kcal.
 >
-> Continuación gratuita de la idea del ya retirado «Beers Earned Plus».
 > Solo por diversión: las calorías son estimaciones. Bebe con moderación.
 
 **Novedades (1.6.0):** Novedad: el recuento. Cada bebida ganada aparece como un vasito junto al grande, donde la pantalla de datos tenga sitio; si hay poco espacio, como un punto, y después de 10 sigue un «+». Activado por defecto; se desactiva con «Bebidas ganadas» en los ajustes.
@@ -261,7 +257,6 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > weizen analcolica 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
 > Spezi 0,5 l 200 kcal, bibita alle erbe 0,33 l 109 kcal.
 >
-> Continuazione gratuita dell'idea alla base di «Beers Earned Plus», non più disponibile.
 > Solo per divertimento: le calorie sono stime. Bevi responsabilmente.
 
 **Novità (1.6.0):** Novità: il conteggio. Ogni bevanda guadagnata appare come un bicchierino accanto a quello grande, dove la pagina dati ha spazio; se lo spazio è poco, come un punto, e dopo 10 segue un «+». Attivo di default; si disattiva con «Bevande guadagnate» nelle impostazioni.
@@ -295,7 +290,6 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > weizen alcoholvrij 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
 > Spezi 0,5 l 200 kcal, kruidenfris 0,33 l 109 kcal.
 >
-> Gratis voortzetting van het idee achter het niet meer beschikbare "Beers Earned Plus".
 > Alleen voor de lol: calorieën zijn schattingen. Geniet, maar drink met mate.
 
 **Nieuw (1.6.0):** Nieuw: de turflijst. Elk verdiend drankje verschijnt als een klein glas naast het grote, waar het gegevensscherm ruimte heeft; waar het krap is als een stip, en na 10 volgt een "+". Standaard aan; uit te zetten met "Turflijst" in de instellingen.
@@ -330,7 +324,6 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > pšeničné nealko 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
 > Spezi 0,5 l 200 kcal, bylinná limonáda 0,33 l 109 kcal.
 >
-> Bezplatné pokračování nápadu, na kterém stála již nedostupná aplikace „Beers Earned Plus“.
 > Jen pro zábavu: hodnoty kalorií jsou odhady. Pijte zodpovědně.
 
 **Novinky (1.6.0):** Novinka: čárky. Každý získaný nápoj se ukáže jako malá sklenička vedle velké, kde má datová obrazovka místo; kde je těsno, jako tečka, a po 10 následuje „+“. Ve výchozím stavu zapnuto; vypnete to položkou „Získané nápoje“ v nastavení.
@@ -365,7 +358,6 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > pszeniczne bezalkoholowe 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
 > Spezi 0,5 l 200 kcal, napój ziołowy 0,33 l 109 kcal.
 >
-> Darmowa kontynuacja pomysłu wycofanej aplikacji „Beers Earned Plus”.
 > Tylko dla zabawy: wartości kalorii są szacunkowe. Pij odpowiedzialnie.
 
 **Nowości (1.6.0):** Nowość: licznik. Każdy zdobyty napój pojawia się jako mała szklanka obok dużej, gdzie na ekranie danych jest miejsce; gdy jest ciasno, jako kropka, a po 10 pojawia się „+”. Domyślnie włączone; wyłączysz to opcją „Zdobyte napoje” w ustawieniach.
@@ -400,7 +392,6 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > trigo sem álcool 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
 > Spezi 0,5 l 200 kcal, refrigerante de ervas 0,33 l 109 kcal.
 >
-> Continuação gratuita da ideia por trás do descontinuado "Beers Earned Plus".
 > Só por diversão: as calorias são estimativas. Beba com moderação.
 
 **Novidades (1.6.0):** Novidade: a contagem. Cada bebida ganha aparece como um copinho ao lado do grande, onde a tela de dados tiver espaço; onde estiver apertado, como um ponto, e depois de 10 vem um "+". Ativado por padrão; desative com "Bebidas ganhas" nas configurações.

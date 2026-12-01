@@ -10,5 +10,4 @@ Zamień trening na piwo! Beers Earned przelicza spalone kalorie na piwa i pokazu
 • Zapisywane z aktywnością: Garmin Connect pokazuje wykres piw, sumę i twój napój w podsumowaniu oraz piwa na okrążenie
 • Ustawienia w aplikacji Connect IQ lub bezpośrednio na zegarku
 
-Darmowa kontynuacja pomysłu wycofanej aplikacji „Beers Earned Plus”.
 Tylko dla zabawy: wartości kalorii są szacunkowe. Pij odpowiedzialnie.
