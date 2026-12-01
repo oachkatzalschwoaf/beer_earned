@@ -1,1 +1,1 @@
-Seznam nápojů teď ukazuje kcal každého nápoje, např. „Pivo (korbel) – 210 kcal“, v aplikaci Connect IQ i na hodinkách. Vlastní hodnota se teď jmenuje „kcal na jednotku“, bez dlouhého seznamu výchozích hodnot.
+Novinka: čárky. Každý získaný nápoj se ukáže jako malá sklenička vedle velké, kde má datová obrazovka místo; kde je těsno, jako tečka, a po 10 následuje „+“. Ve výchozím stavu zapnuto; vypnete to položkou „Získané nápoje“ v nastavení.

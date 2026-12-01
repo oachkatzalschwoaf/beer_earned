@@ -15,6 +15,7 @@ module BeerSettings {
     const KEY_NAME = "customName";           // only recorded with KEY_CUSTOM_NAME
     const KEY_ROUNDING = "roundingMode";
     const KEY_BACKGROUND = "background";
+    const KEY_TALLY = "showTally";           // whole drinks as small vessels beside the big one
     const KEY_POPUP = "alertPopup";
     const KEY_VIBRATE = "alertVibrate";
     const KEY_TONE = "alertTone";
@@ -90,6 +91,7 @@ module BeerSettings {
         var name as String? = null;            // the user's own name for the drink, or null
         var rounding as Number = ROUND_EXACT;
         var background as Number = BG_AUTO;
+        var tally as Boolean = true;
         var alertPopup as Boolean = true;
         var alertVibrate as Boolean = false;
         var alertTone as Boolean = false;
@@ -112,6 +114,7 @@ module BeerSettings {
             }
             rounding = readNumber(KEY_ROUNDING, ROUND_EXACT, ROUNDING_COUNT);
             background = readNumber(KEY_BACKGROUND, BG_AUTO, BG_COUNT);
+            tally = readBool(KEY_TALLY, true);
             alertPopup = readBool(KEY_POPUP, true);
             alertVibrate = readBool(KEY_VIBRATE, false);
             alertTone = readBool(KEY_TONE, false);

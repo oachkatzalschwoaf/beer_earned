@@ -2,6 +2,7 @@ Transforme seu treino em cerveja! O Beers Earned converte as calorias queimadas 
 
 • Oito bebidas, cada uma com seu visual: caneca, pilsen, trigo, cerveja de garrafa, stout, cola, Spezi ou refrigerante de ervas
 • Cabe em qualquer layout de tela de dados, de 1 a 8 campos, em telas redondas e retangulares
+• Uma contagem ao lado do copo: um copinho por cada bebida ganha, onde a tela tiver espaço
 • Fundo automático, preto ou branco
 • Vibração e som opcionais a cada cerveja
 • Calorias predefinidas para cada bebida e ajustáveis em um teclado numérico

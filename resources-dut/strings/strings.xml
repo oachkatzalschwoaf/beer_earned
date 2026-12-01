@@ -14,6 +14,7 @@
     <string id="SettingsNameHint">Wordt bij elke activiteit opgeslagen in plaats van de naam van het drankje.</string>
     <string id="SettingsBackground">Achtergrond</string>
     <string id="SettingsRounding">Telling</string>
+    <string id="SettingsTally">Turflijst</string>
     <string id="SettingsAlertPopup">Pop-up per drankje</string>
     <string id="SettingsAlertVibrate">Trillen per drankje</string>
     <string id="SettingsAlertTone">Toon per drankje</string>

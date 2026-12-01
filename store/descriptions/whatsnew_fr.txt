@@ -1,1 +1,1 @@
-La liste des boissons affiche maintenant les kcal de chaque boisson, p. ex. « Bière (chope) – 210 kcal », dans l'application Connect IQ et sur la montre. Ta propre valeur s'appelle désormais « kcal par unité », sans la longue liste des valeurs par défaut.
+Nouveau : le pointage. Chaque boisson gagnée s'affiche en petit verre à côté du grand, là où la page de données a de la place ; quand c'est serré, en point, et après 10 vient un « + ». Activé par défaut ; à désactiver avec « Boissons gagnées » dans les réglages.

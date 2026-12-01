@@ -48,6 +48,9 @@
             <listEntry value="3">@Strings.RoundExact</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.showTally" title="@Strings.SettingsTally">
+        <settingConfig type="boolean"/>
+    </setting>
     <setting propertyKey="@Properties.alertPopup" title="@Strings.SettingsAlertPopup">
         <settingConfig type="boolean"/>
     </setting>

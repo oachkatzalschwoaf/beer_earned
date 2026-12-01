@@ -2,6 +2,7 @@ Turn your workout into beers! Beers Earned converts the calories you burn into b
 
 • Nine drinks, each with its own look: beer in a mug or bottle, Pilsner, wheat beer, alcohol-free wheat beer, stout, cola, Spezi or herbal soda
 • Fits any data screen layout, from 1 to 8 fields, on round and rectangular screens
+• A tally beside the glass: a small glass for every drink earned, wherever the screen has room
 • Automatic, black or white background
 • Optional vibration and tone for each beer
 • Each drink counts with its preset, or set your own kcal for all drinks, on the watch with a number pad

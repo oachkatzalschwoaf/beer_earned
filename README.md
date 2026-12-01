@@ -18,6 +18,10 @@ It's an independent re-implementation: no original code or artwork is used.
   stout, cola, Spezi (cola mix) and herbal soda. Each has its own vessel and a calorie
   preset. Your own kcal can replace the presets for every drink.
 - **Animated vessel**: it fills toward the next drink, with foam or fizz and rising bubbles.
+- **Drink tally**: each drink you've finished shows as a small full vessel in the space
+  beside the big one, or as a dot where that space is tight. After 10 a "+" follows
+  (after 5 on the Forerunner 255 and 255S, which allow less drawing per second).
+  Where there's no room, the tally stays hidden. On by default; it can be switched off.
 - **Every data-screen layout**: 1 to 8 fields, round and rectangular screens. On round
   screens the drawing stays clear of the bezel. Wide slots show a small glass next to the
   number, tiny slots just the number.
@@ -40,6 +44,7 @@ It's an independent re-implementation: no original code or artwork is used.
 | Name in the activity | up to 23 characters, phone only | empty |
 | Background | Automatic, Black, White | Automatic |
 | Counting | Whole drinks, Rounded, Rounded up, One decimal | One decimal |
+| Drink tally | on / off | on |
 | Pop-up per drink | on / off | on |
 | Vibrate per drink | on / off | off |
 | Tone per drink | on / off | off |

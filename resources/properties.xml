@@ -7,6 +7,7 @@
     <property id="customName" type="string"></property>
     <property id="background" type="number">0</property>
     <property id="roundingMode" type="number">3</property>
+    <property id="showTally" type="boolean">true</property>
     <property id="alertPopup" type="boolean">true</property>
     <property id="alertVibrate" type="boolean">false</property>
     <property id="alertTone" type="boolean">false</property>

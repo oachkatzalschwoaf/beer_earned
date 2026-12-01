@@ -14,6 +14,7 @@
     <string id="SettingsNameHint">Ukládá se s každou aktivitou místo názvu nápoje.</string>
     <string id="SettingsBackground">Pozadí</string>
     <string id="SettingsRounding">Počítání</string>
+    <string id="SettingsTally">Získané nápoje</string>
     <string id="SettingsAlertPopup">Okno za nápoj</string>
     <string id="SettingsAlertVibrate">Vibrace za nápoj</string>
     <string id="SettingsAlertTone">Tón za nápoj</string>

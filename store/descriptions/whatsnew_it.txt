@@ -1,1 +1,1 @@
-L'elenco delle bevande ora mostra le kcal di ogni bevanda, ad es. «Birra (boccale) – 210 kcal», nell'app Connect IQ e sull'orologio. Il tuo valore ora si chiama «kcal per unità», senza il lungo elenco dei valori predefiniti.
+Novità: il conteggio. Ogni bevanda guadagnata appare come un bicchierino accanto a quello grande, dove la pagina dati ha spazio; se lo spazio è poco, come un punto, e dopo 10 segue un «+». Attivo di default; si disattiva con «Bevande guadagnate» nelle impostazioni.

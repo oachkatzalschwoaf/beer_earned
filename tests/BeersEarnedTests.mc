@@ -127,6 +127,18 @@ function testInvalidSettingsFallBack(logger as Logger) as Boolean {
 }
 
 (:test)
+function testTallySetting(logger as Logger) as Boolean {
+    TestKit.defaults();
+    var ok = TestKit.expect(logger, new BeerSettings.Config().tally, true, "default on");
+    TestKit.set(BeerSettings.KEY_TALLY, false);
+    ok = TestKit.expect(logger, new BeerSettings.Config().tally, false, "off") && ok;
+    TestKit.set(BeerSettings.KEY_TALLY, 5);
+    ok = TestKit.expect(logger, new BeerSettings.Config().tally, true, "invalid") && ok;
+    TestKit.defaults();
+    return ok;
+}
+
+(:test)
 function testRecordedName(logger as Logger) as Boolean {
     TestKit.defaults();
     var view = new RecordingView();
@@ -336,6 +348,7 @@ class TestKit {
         set(BeerSettings.KEY_CALORIES, 210.0f);
         set(BeerSettings.KEY_CUSTOM_NAME, false);
         set(BeerSettings.KEY_NAME, "");
+        set(BeerSettings.KEY_TALLY, true);
         set(BeerSettings.KEY_OLD_STYLE, 2);
         set(BeerSettings.KEY_OLD_SHAPE, BeerSettings.SHAPE_MUG);
         Application.Storage.setValue(BeerSettings.STORED_LAYOUT, BeerSettings.LAYOUT);

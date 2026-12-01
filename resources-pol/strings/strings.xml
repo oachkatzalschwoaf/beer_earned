@@ -14,6 +14,7 @@
     <string id="SettingsNameHint">Zapisywana z każdą aktywnością zamiast nazwy napoju.</string>
     <string id="SettingsBackground">Tło</string>
     <string id="SettingsRounding">Liczenie</string>
+    <string id="SettingsTally">Zdobyte napoje</string>
     <string id="SettingsAlertPopup">Okienko za napój</string>
     <string id="SettingsAlertVibrate">Wibracja za napój</string>
     <string id="SettingsAlertTone">Dźwięk za napój</string>

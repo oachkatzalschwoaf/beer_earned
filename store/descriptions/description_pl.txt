@@ -2,6 +2,7 @@ Zamień trening na piwo! Beers Earned przelicza spalone kalorie na piwa i pokazu
 
 • Osiem napojów, każdy z własnym wyglądem: kufel, pils, pszeniczne, piwo butelkowe, stout, cola, Spezi lub napój ziołowy
 • Pasuje do każdego układu ekranu danych, od 1 do 8 pól, na okrągłych i prostokątnych ekranach
+• Licznik obok szklanki: mała szklanka za każdy zdobyty napój, gdzie na ekranie jest miejsce
 • Tło automatyczne, czarne lub białe
 • Opcjonalnie wibracja i dźwięk przy każdym piwie
 • Kalorie ustawione dla każdego napoju, do zmiany na klawiaturze numerycznej

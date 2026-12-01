@@ -14,6 +14,7 @@
     <string id="SettingsNameHint">Wird statt des Getränkenamens mit jeder Aktivität gespeichert.</string>
     <string id="SettingsBackground">Hintergrund</string>
     <string id="SettingsRounding">Zählweise</string>
+    <string id="SettingsTally">Strichliste</string>
     <string id="SettingsAlertPopup">Pop-up pro Getränk</string>
     <string id="SettingsAlertVibrate">Vibration pro Getränk</string>
     <string id="SettingsAlertTone">Ton pro Getränk</string>

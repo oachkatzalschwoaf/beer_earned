@@ -63,6 +63,9 @@ KEY="W:/Code/coding/ConnectIQDevKEy/developer_key"
 - the highest `partNumbers[].connectIQVersion` is at least 3.2.0
 - `bitsPerPixel` is greater than 1
 
+A device whose `simulator.json` has a `watchdogCount` below 240000 also goes into the
+`lowWatchdog` list in `monkey.jungle` (see Constraints).
+
 Diff the eligible ids against `<iq:products>`, keep the list sorted, and update the counts here
 and in `README.md`.
 
@@ -76,7 +79,9 @@ and in `README.md`.
   settings change re-baselines. Those crossings call `_celebrate()`: a `DataFieldAlert` pop-up,
   vibration and tone.
   - `compute()`'s return value is **ignored** for a full `DataField`. Only the FIT fields get recorded.
-  - `onUpdate()` builds a `BeerScene` and hands it to `BeerPainter`.
+  - `onUpdate()` builds a `BeerScene` and hands it to `BeerPainter`: `drawField()`, then
+    `drawTally()`. On round screens it also sets the painter's `slackX`/`slackY`, how far the
+    slot may lie from its guessed place (see below).
   - `onShow()` reloads settings, because the on-device menu may run in a separate app instance.
 - `BeerRenderer.mc`: holds two classes and a module.
   - `BeerScene` is the per-frame state.
@@ -89,6 +94,21 @@ and in `README.md`.
   - The mug is a rounded rectangle plus a handle ellipse. The other glasses and bottles are
     half-width profiles filled with `fillPolygon`. Cola gets a red band and Spezi a label of
     coloured waves, drawn over the contents.
+  - The tally (since 1.6.0) shows the whole drinks (`BeerScene.done`) as small full vessels
+    beside the content, at most `MAX_TALLY` and then a "+". `_fitTally()` tries the strip
+    above, right of, below and left of the content, each after sliding the content away as far
+    as the slot and the bezel allow, and keeps the largest items. Top and right win ties, left
+    and bottom need 10 % larger items, and the side used so far needs 25 % less, so the vessel
+    doesn't hop sideways as drinks add up. Below 16 px (or 10 px wide) the items become dots,
+    and with no room at all the tally stays hidden. Rows above the content stack up from it; on
+    round screens rows beside it line up with it.
+  - The view keeps its `BeerPainter` between frames (`begin()` starts the next one). It lays out
+    again only when the slot, the slack, the drink's vessel, the count's text or the number of
+    tally places changes; otherwise it draws from the stored layout.
+  - Where a slot touches neither bezel edge of an axis, the view only guesses its place there
+    (centred). In grids like the fēnix 8-field layout it really sits one slot higher or lower,
+    so the tally keeps `slack` (the slot's size + 2) clear of the bezel. The main layout
+    doesn't use the slack.
 - `BeerSettings.mc`: property keys, enum values, the per-drink tables, `migrate()` and a
   validated `Config` snapshot.
 - `BeerSettingsMenu.mc`: the on-device `Menu2` and the drink list it pushes, in `drinkOrder()`.
@@ -108,10 +128,21 @@ and in `README.md`.
 
 - **Tiny call stack.** A data field overflows at roughly 8 frames deep, or with about 10
   parameters. That's why `BeerPainter` keeps geometry in members and its `_fit*` methods only
-  measure. `drawField` then draws at shallow depth. Keep new drawing code flat, and test
-  any change in the simulator, because the compiler won't catch this.
-- **Memory.** Peak RAM with 1.5.0: about 27 of 124.5 KB on the fēnix 8 Solar 51mm and 31.5 of
-  60.5 KB on the FR645M, the smallest target (simulator, *File > View Memory*). Module-level
+  measure. `drawField` then draws at shallow depth. `drawTally()` is a separate call from
+  `onUpdate()` so its small vessels sit no deeper than the big one. Keep new drawing code
+  flat, and test any change in the simulator, because the compiler won't catch this.
+- **Watchdog.** One callback may run only so much code: 240 000 on most watches, 120 000 on
+  the FR255/255S, 2 500 000 on Edge units (`watchdogCount` in the device's
+  `simulator.json`). Measured with 1.6.0 on the FR255: 14 full cola bottles (the costliest
+  vessel) trip it. So `MAX_TALLY` is 10, but 5 on the devices `monkey.jungle` lists with
+  `excludeAnnotations = highWatchdog`, which picks the `(:lowWatchdog)` constant. Any new
+  device with a `watchdogCount` below 240000 goes on that list. `_polygon()` takes the
+  knots' widths directly and only interpolates the two ends; a full vessel skips the
+  interior fill its contents cover anyway; the layout is kept between frames. A tripped
+  field freezes the simulator's display until it's restarted.
+- **Memory.** Peak RAM on the FR645M, the smallest target: about 37 of 60.5 KB with 1.6.0 and a
+  full tally (31.5 KB with 1.5.0); 27 of 124.5 KB on the fēnix 8 Solar 51mm with 1.5.0
+  (simulator, *File > View Memory*, release builds). Module-level
   constant arrays stay on the heap for the whole run, so arrays needed only briefly are built in
   functions (`drinkOrder()`, the old presets in `migrate()`). `System.getDeviceSettings()` builds
   a whole object per call, so the view reads the screen size once.
@@ -170,6 +201,7 @@ drink takes the next free value. Once released, never renumber them.
 | `customName` | string | up to 23 characters (empty); phone only, recorded only with `useCustomName` |
 | `background` | number | 0 Auto (0), 1 Black, 2 White |
 | `roundingMode` | number | 0 Down, 1 Nearest, 2 Up, 3 One decimal (3) |
+| `showTally` | boolean | true; whole drinks as small vessels beside the big one |
 | `alertPopup` / `alertVibrate` / `alertTone` | boolean | true / false / false |
 | `beerStyle`, `glassShape` | number | pre-1.2.0, not settable; `upgradedDrink()` reads them once |
 
@@ -198,7 +230,7 @@ only hint at the originals.
   (`description_<lang>.txt`, `whatsnew_<lang>.txt`). Update them together with `STORE.md`. The
   store listing uses only en and de for now, so the other seven files may lag behind.
 - `SIDELOAD.md`: USB install.
-- `store/`: the store icon and screenshots. Screenshots are simulator captures of the display
-  (454×454, round, from a scratch app that calls `BeerPainter`).
+- `store/`: the store icon, hero image and screenshots. Screenshots are simulator captures of
+  the display (454×454, round, from a scratch app that calls `BeerPainter`).
 - `requirements.md`: an old wish list. Still not built from it: daily totals, streaks and a can
   shape. Its file names don't match the code.

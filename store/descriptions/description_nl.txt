@@ -2,6 +2,7 @@ Maak van je training bier! Beers Earned rekent de verbrande calorieën om in bie
 
 • Acht drankjes met elk een eigen uiterlijk: bierpul, pils, weizen, flesje bier, stout, cola, Spezi of kruidenfris
 • Past in elke datapagina, van 1 tot 8 velden, op ronde en rechthoekige schermen
+• Een turflijst naast het glas: een klein glas voor elk verdiend drankje, waar het scherm ruimte heeft
 • Achtergrond automatisch, zwart of wit
 • Optioneel trillen en een toon bij elk bier
 • Calorieën per drankje vooraf ingesteld en aan te passen met een cijferblok

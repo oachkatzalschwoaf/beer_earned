@@ -29,6 +29,8 @@ class BeerSettingsMenu extends WatchUi.Menu2 {
         showDrink(cfg);
         _addChoice(Rez.Strings.SettingsBackground, BeerSettings.KEY_BACKGROUND, cfg.background);
         _addChoice(Rez.Strings.SettingsRounding, BeerSettings.KEY_ROUNDING, cfg.rounding);
+        addItem(new WatchUi.ToggleMenuItem(Rez.Strings.SettingsTally, null,
+            BeerSettings.KEY_TALLY, cfg.tally, null));
         addItem(new WatchUi.ToggleMenuItem(Rez.Strings.SettingsAlertPopup, null,
             BeerSettings.KEY_POPUP, cfg.alertPopup, null));
         addItem(new WatchUi.ToggleMenuItem(Rez.Strings.SettingsAlertVibrate, null,

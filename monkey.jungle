@@ -2,3 +2,10 @@ project.manifest = manifest.xml
 
 # tests/ only contributes (:test) code, which the compiler strips unless --unit-test is set.
 base.sourcePath = source;tests
+
+# The FR255 and FR255S allow half the usual code per update (watchdogCount 120000 in
+# their simulator.json, 240000 on other watches), so their tally shows fewer small
+# vessels: see BeerRenderer.MAX_TALLY. Add any new device with such a low limit here.
+base.excludeAnnotations = lowWatchdog
+fr255.excludeAnnotations = highWatchdog
+fr255s.excludeAnnotations = highWatchdog

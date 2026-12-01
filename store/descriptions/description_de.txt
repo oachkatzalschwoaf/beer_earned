@@ -2,6 +2,7 @@ Mach aus deinem Training Bier! Beers Earned rechnet die verbrannten Kalorien in 
 
 • Neun Getränke mit eigenem Aussehen: Bier im Krug oder aus der Flasche, Pils, Weizen, Weizen alkoholfrei, Stout, Cola, Spezi oder Kräuterlimo
 • Passt in jedes Datenseiten-Layout, von 1 bis 8 Feldern, auf runden und eckigen Displays
+• Strichliste neben dem Glas: ein kleines Glas für jedes verdiente Getränk, wo Platz ist
 • Hintergrund automatisch, schwarz oder weiß
 • Auf Wunsch Vibration und Ton bei jedem Bier
 • Jedes Getränk zählt mit seiner Vorgabe, oder du stellst eigene kcal für alle Getränke ein, auf der Uhr über ein Tastenfeld

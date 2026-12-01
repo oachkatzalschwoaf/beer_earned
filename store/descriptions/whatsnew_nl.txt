@@ -1,1 +1,1 @@
-De lijst met drankjes toont nu de kcal van elk drankje, bijv. "Bier (pul) – 210 kcal", in de Connect IQ-app en op het horloge. Je eigen waarde heet nu "kcal per eenheid", zonder de lange lijst met standaardwaarden.
+Nieuw: de turflijst. Elk verdiend drankje verschijnt als een klein glas naast het grote, waar het gegevensscherm ruimte heeft; waar het krap is als een stip, en na 10 volgt een "+". Standaard aan; uit te zetten met "Turflijst" in de instellingen.

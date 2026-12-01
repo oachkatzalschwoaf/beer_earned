@@ -1,5 +1,6 @@
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.Math;
 
 //! Everything one frame of the field shows. Built by the view, drawn by BeerPainter.
 class BeerScene {
@@ -10,6 +11,7 @@ class BeerScene {
     var bg as Number = Graphics.COLOR_BLACK;
     var fg as Number = Graphics.COLOR_WHITE;
     var tick as Number = 0;                         // animation phase for the rising bubbles
+    var done as Number = 0;                         // whole drinks to show beside the vessel; 0 = none
 
     function initialize() {
     }
@@ -44,6 +46,12 @@ module BeerRenderer {
         Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE, Graphics.FONT_MEDIUM,
         Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY
     ] as Array<FontDefinition>;
+
+    // The tally shows at most this many whole drinks, then a "+". It also keeps the
+    // small vessels within the watchdog's limit on the code run per update, which is
+    // half as high on the devices monkey.jungle marks as lowWatchdog.
+    (:highWatchdog) const MAX_TALLY = 10;
+    (:lowWatchdog) const MAX_TALLY = 5;
 
     //! Width / height of a vessel's bounding box.
     function aspect(shape as Number) as Float {
@@ -121,10 +129,59 @@ class BeerPainter {
     private var _iR as Float = 0.0f;
     private var _iT as Float = 0.0f;
     private var _iB as Float = 0.0f;
+    private var _still as Boolean = false; // no bubbles: the small vessels of the tally
+
+    // Tally of whole drinks: the strip it fills (side 0 top, 1 right, 2 bottom, 3 left
+    // of the vessel and count), the rows it takes, the item height and whether the
+    // items are dots instead of small vessels. _rx0/_rx1: usable width of one row.
+    private var _side as Number = 0;
+    private var _sx0 as Float = 0.0f;
+    private var _sy0 as Float = 0.0f;
+    private var _sx1 as Float = 0.0f;
+    private var _sy1 as Float = 0.0f;
+    private var _rows as Number = 0;
+    private var _size as Float = 0.0f;
+    private var _dots as Boolean = false;
+    private var _rx0 as Float = 0.0f;
+    private var _rx1 as Float = 0.0f;
+
+    //! How far the slot may lie from where drawField() is told, per axis, on round
+    //! screens. The view only guesses a slot's place along an axis where it touches
+    //! no bezel; the tally keeps clear of the bezel wherever the slot really is.
+    var slackX as Number = 0;
+    var slackY as Number = 0;
+
+    // The last layout and what it was found for. A painter the view keeps between
+    // frames lays out again only when one of these changes: finding room, above all
+    // for the tally, takes far more code than drawing.
+    private var _kX as Number = -1;
+    private var _kY as Number = 0;
+    private var _kW as Number = 0;
+    private var _kH as Number = 0;
+    private var _kCx as Number = 0;
+    private var _kCy as Number = 0;
+    private var _kSlackX as Number = 0;
+    private var _kSlackY as Number = 0;
+    private var _kShape as Number = 0;
+    private var _kText as String = "";
+    private var _kN as Number = 0;
+    private var _mode as Number = 0;
+    private var _lgx as Float = 0.0f;
+    private var _ltop as Float = 0.0f;
+    private var _lgh as Float = 0.0f;
+    private var _ltx as Float = 0.0f;
+    private var _lty as Float = 0.0f;
 
     function initialize(dc as Dc, scene as BeerScene) {
         _dc = dc;
         _s = scene;
+    }
+
+    //! Start the next frame of a painter kept between frames.
+    function begin(dc as Dc, scene as BeerScene) as Void {
+        _dc = dc;
+        _s = scene;
+        _still = false;
     }
 
     //! Draw the field into the slot (x, y, w, h) of the dc. (cx, cy, r) is the round
@@ -134,24 +191,114 @@ class BeerPainter {
         _cx = cx;
         _cy = cy;
         _r = r > 0 ? r - 3 - r / 25 : 0; // keep a little air between drawing and bezel
-        var mode = 0; // 0: count only, 1: count inside a big vessel, 2: vessel left of the count
-        if (w >= 56 && h >= 56 && 2 * w < 3 * h) {
-            mode = _fitStacked(x, y, w, h) ? 1 : 0;
-        } else if (w >= 90 && h >= 30) {
-            mode = _fitSideBySide(x, y, w, h) ? 2 : 0;
+        var n = _items();
+        if (x != _kX || y != _kY || w != _kW || h != _kH || cx != _kCx || cy != _kCy
+                || slackX != _kSlackX || slackY != _kSlackY || n != _kN
+                || _s.shape != _kShape || !_s.text.equals(_kText)) {
+            // 0: count only, 1: count inside a big vessel, 2: vessel left of the count
+            _mode = 0;
+            if (w >= 56 && h >= 56 && 2 * w < 3 * h) {
+                _mode = _fitStacked(x, y, w, h) ? 1 : 0;
+            } else if (w >= 90 && h >= 30) {
+                _mode = _fitSideBySide(x, y, w, h) ? 2 : 0;
+            }
+            if (_mode == 0) {
+                _fitCount(x, y, w, h);
+            }
+            _fitTally(x, y, w, h, _mode);
+            _lgx = _gx;
+            _ltop = _top;
+            _lgh = _gh;
+            _ltx = _tx;
+            _lty = _ty;
+            _kX = x;
+            _kY = y;
+            _kW = w;
+            _kH = h;
+            _kCx = cx;
+            _kCy = cy;
+            _kSlackX = slackX;
+            _kSlackY = slackY;
+            _kN = n;
+            _kShape = _s.shape;
+            _kText = _s.text;
         }
-        if (mode == 0) {
-            _fitCount(x, y, w, h);
-        } else {
-            var ty = _ty;
-            drawVessel(_gx, _top, _gh, mode == 1);
-            _ty = ty; // the shell moved it to the in-vessel text position
+        var mode = _mode;
+        _tx = _ltx;
+        _ty = _lty;
+        if (mode != 0) {
+            drawVessel(_lgx, _ltop, _lgh, mode == 1);
+            _ty = _lty; // the shell moved it to the in-vessel text position
         }
         if (mode != 1) {
             _dc.setColor(_s.fg, Graphics.COLOR_TRANSPARENT);
             _dc.drawText(_tx, _ty, _font, _s.text, Graphics.TEXT_JUSTIFY_VCENTER
                 | (mode == 2 ? Graphics.TEXT_JUSTIFY_LEFT : Graphics.TEXT_JUSTIFY_CENTER));
         }
+    }
+
+    //! Draw the scene's whole drinks as small full vessels, or as dots where those
+    //! don't fit, in the space drawField() kept free; nothing if there was none. Past
+    //! BeerRenderer.MAX_TALLY drinks a "+" follows instead of more of them. Call
+    //! it after drawField(). Not part of it, so the small vessels are drawn at the same
+    //! shallow call depth as the big one.
+    function drawTally() as Void {
+        if (_rows <= 0) {
+            return;
+        }
+        var n = _items();
+        var k = 0; // items drawn
+        var s = _size;
+        var iw = _dots ? s : s * BeerRenderer.aspect(_s.shape);
+        var g = s * (_dots ? 0.5f : 0.2f);
+        var top = _blockTop(_rows, s, g);
+        var color = BeerRenderer.BEER_COLORS[_s.drink];
+        if (!BeerRenderer.isLight(color)) {
+            color = BeerRenderer.HIGHLIGHT_COLORS[_s.drink]; // dark drinks show on black too
+        }
+        _s.frac = 1.0f;
+        _still = true;
+        for (var i = 0; i < _rows && n > 0; i++) {
+            // Above the vessel the rows stack up from it; elsewhere they run downward.
+            var ry = top + (_side == 0 ? _rows - 1 - i : i) * (s + g);
+            var c = _rowCount(ry, s, iw, g);
+            // Even rows on rectangular screens; round ones fill the wider rows first.
+            var want = _r > 0 ? n : (n + _rows - i - 1) / (_rows - i);
+            if (c > want) { c = want; }
+            var ix = (_rx0 + _rx1 - c * iw - (c - 1) * g) / 2;
+            if (_r > 0 && _side == 1) {
+                ix = _rx0; // beside the content the rows line up with it, not with the bezel
+            } else if (_r > 0 && _side == 3) {
+                ix = _rx1 - c * iw - (c - 1) * g;
+            }
+            for (var j = 0; j < c; j++) {
+                if (k == BeerRenderer.MAX_TALLY) {
+                    // More than shown: a plus sign in the last place.
+                    var arm = (iw < s ? iw : s) * 0.8f;
+                    var bar = arm / 4 < 2 ? 2.0f : arm / 4;
+                    _dc.setColor(_s.fg, Graphics.COLOR_TRANSPARENT);
+                    _dc.fillRectangle(ix + (iw - arm) / 2, ry + (s - bar) / 2, arm, bar);
+                    _dc.fillRectangle(ix + (iw - bar) / 2, ry + (s - arm) / 2, bar, arm);
+                } else if (_dots) {
+                    var rad = s / 2;
+                    _dc.setColor(_s.fg, Graphics.COLOR_TRANSPARENT);
+                    _dc.fillCircle(ix + rad, ry + rad, rad);
+                    _dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+                    _dc.fillCircle(ix + rad, ry + rad, rad - 1);
+                } else {
+                    drawVessel(ix, ry, s, false);
+                }
+                ix += iw + g;
+                k++;
+            }
+            n -= c;
+        }
+    }
+
+    // Places the tally takes: the whole drinks up to MAX_TALLY, plus one for the "+".
+    private function _items() as Number {
+        var n = _s.done;
+        return n > BeerRenderer.MAX_TALLY ? BeerRenderer.MAX_TALLY + 1 : n;
     }
 
     //! Draw the vessel whose bounding box has its top-left at (gx, gy) and height gh,
@@ -264,6 +411,163 @@ class BeerPainter {
         }
     }
 
+    // Room for the tally of whole drinks beside the content (vessel and count) just
+    // laid out. Tries the strip above, right of, below and left of the content, each
+    // after sliding the content away from it as far as the slot and the bezel allow,
+    // and keeps the one with the largest items; small vessels beat dots. Top and right
+    // come first and win ties, the side used so far wins unless another one gives
+    // clearly larger items, so the vessel doesn't hop from side to side as drinks add
+    // up. Slides the content there; _rows = 0 if nothing fits.
+    private function _fitTally(x as Number, y as Number, w as Number, h as Number, mode as Number) as Void {
+        var prev = _rows > 0 ? _side : -1;
+        _rows = 0;
+        var n = _items();
+        if (n <= 0) {
+            return;
+        }
+        var a = BeerRenderer.aspect(_s.shape);
+        var bx0 = _gx;
+        var by0 = _top;
+        var bx1 = _gx + _gh * a;
+        var by1 = _top + _gh;
+        if (mode == 2) {
+            bx1 = _tx + _dc.getTextDimensions(_s.text, _font)[0];
+        } else if (mode == 0) {
+            var d = _dc.getTextDimensions(_s.text, _font);
+            bx0 = _tx - d[0] / 2;
+            bx1 = _tx + d[0] / 2;
+            by0 = _ty - d[1] / 2;
+            by1 = _ty + d[1] / 2;
+        }
+        var cap = (by1 - by0) * 0.4f;                  // no small vessel taller than this
+        var dotMax = cap / 5 < 6 ? 6.0f : (cap / 5 > 14 ? 14.0f : cap / 5);
+        var iMin = 10.0f / a;                           // small vessels at least 10 px wide
+        if (iMin < 16.0f) { iMin = 16.0f; }
+        var best = 0.0f;
+        var bestSide = 0;
+        var f = 0.0f;
+        // Sides 0 to 3, then the best one once more to set the members for drawing.
+        for (var i = 0; i <= 4; i++) {
+            if (i == 4 && best == 0) {
+                return; // no room anywhere
+            }
+            var side = i < 4 ? i : bestSide;
+            var vert = side % 2 == 0;
+            f = side == 0 ? y + h - 3 - by1 : (side == 1 ? x + 3 - bx0
+                : (side == 2 ? y + 3 - by0 : x + w - 3 - bx1));
+            // Slid content must clear the bezel wherever the slot really is.
+            while (f != 0 && !(vert ? _inside(bx0 - slackX, by0 + f - slackY, bx1 + slackX, by1 + f + slackY)
+                    : _inside(bx0 + f - slackX, by0 - slackY, bx1 + f + slackX, by1 + slackY))) {
+                f = f.abs() < 2 ? 0.0f : f / 2; // the bezel is in the way: slide less
+            }
+            _side = side;
+            _sx0 = x + 3.0f;
+            _sy0 = y + 3.0f;
+            _sx1 = x + w - 3.0f;
+            _sy1 = y + h - 3.0f;
+            if (side == 0) {
+                _sy1 = by0 + f - 4;
+            } else if (side == 1) {
+                _sx0 = bx1 + f + 4;
+            } else if (side == 2) {
+                _sy0 = by1 + f + 4;
+            } else {
+                _sx1 = bx0 + f - 4;
+            }
+            var s = _search(n, a, cap, iMin, 0.2f);
+            _dots = s == 0;
+            if (_dots) {
+                s = _search(n, 1.0f, dotMax, 4.0f, 0.5f);
+            }
+            var score = s * (side == prev ? 1.25f : 1.0f) * (side >= 2 ? 0.9f : 1.0f)
+                + (_dots ? 0 : 1000);
+            if (i == 4) {
+                _size = s;
+            } else if (s > 0 && score > best) {
+                best = score;
+                bestSide = side;
+            }
+        }
+        if (_side % 2 == 0) {
+            _top += f;
+            _ty += f;
+        } else {
+            _gx += f;
+            _tx += f;
+        }
+    }
+
+    // The largest item height from sMax down to sMin at which n items, each a times
+    // as wide, fit the tally strip in rows, gaps gf times the height; 0 if none. Sets
+    // _rows to the fewest rows they take.
+    private function _search(n as Number, a as Float, sMax as Float, sMin as Float, gf as Float) as Float {
+        var sw = _sx1 - _sx0;
+        var sh = _sy1 - _sy0;
+        if (sw < sMin * a || sh < sMin) {
+            return 0.0f;
+        }
+        // Start at the size where n items would cover the whole strip.
+        var s = Math.sqrt(sw * sh / (n * a)).toFloat();
+        if (s > sMax) { s = sMax; }
+        if (s > sh) { s = sh; }
+        if (s * a > sw) { s = sw / a; }
+        for (; s >= sMin; s *= 0.9f) {
+            var g = s * gf;
+            var k = ((sh + g) / (s + g) + 0.001f).toNumber(); // rows that fit
+            if (k * ((sw + g) / (s * a + g) + 0.001f).toNumber() < n) {
+                continue; // not even without the bezel
+            }
+            for (var j = 1; j <= k; j++) {
+                var top = _blockTop(j, s, g);
+                var c = 0;
+                for (var r = 0; r < j; r++) {
+                    c += _rowCount(top + r * (s + g), s, s * a, g);
+                }
+                if (c >= n) {
+                    _rows = j;
+                    return s;
+                }
+            }
+        }
+        return 0.0f;
+    }
+
+    // Top of a block of j tally rows of height s and gap g in the strip: centred, but
+    // on round screens against the content above and below it, where rows are widest.
+    private function _blockTop(j as Number, s as Float, g as Float) as Float {
+        var b = j * s + (j - 1) * g;
+        if (_r > 0 && _side == 0) {
+            return _sy1 - b;
+        } else if (_r > 0 && _side == 2) {
+            return _sy0;
+        }
+        return _sy0 + (_sy1 - _sy0 - b) / 2;
+    }
+
+    // How many items iw wide with gap g fit the tally row from ry down to ry + s,
+    // inside the bezel wherever the slot really is; sets _rx0/_rx1 to the row's
+    // usable width.
+    private function _rowCount(ry as Float, s as Float, iw as Float, g as Float) as Number {
+        _rx0 = _sx0;
+        _rx1 = _sx1;
+        if (_r > 0) {
+            var dy = (ry - _cy).abs();
+            var d2 = (ry + s - _cy).abs();
+            if (d2 > dy) { dy = d2; }
+            dy += slackY;
+            if (dy >= _r) {
+                return 0;
+            }
+            var hw = Math.sqrt(_r * _r - dy * dy).toFloat() - slackX;
+            if (_rx0 < _cx - hw) { _rx0 = _cx - hw; }
+            if (_rx1 > _cx + hw) { _rx1 = _cx + hw; }
+        }
+        if (_rx1 - _rx0 < iw) {
+            return 0;
+        }
+        return ((_rx1 - _rx0 + g) / (iw + g) + 0.001f).toNumber();
+    }
+
     // True when the box lies inside the bezel circle (always on rectangular screens).
     private function _inside(x0 as Numeric, y0 as Numeric, x1 as Numeric, y1 as Numeric) as Boolean {
         if (_r <= 0) {
@@ -337,8 +641,10 @@ class BeerPainter {
 
         _dc.setColor(_s.fg, Graphics.COLOR_TRANSPARENT);
         _dc.fillPolygon(_polygon(0.0f, _top, _top + _gh));
-        _dc.setColor(_s.bg, Graphics.COLOR_TRANSPARENT);
-        _dc.fillPolygon(_polygon(_wall, _iT, _iB));
+        if (_s.frac < 1.0f) { // a full vessel's contents cover the whole interior
+            _dc.setColor(_s.bg, Graphics.COLOR_TRANSPARENT);
+            _dc.fillPolygon(_polygon(_wall, _iT, _iB));
+        }
         if (_s.shape == BeerSettings.SHAPE_COLA_BOTTLE) {
             _dc.setColor(0xFF0000, Graphics.COLOR_TRANSPARENT); // red cap
             _dc.fillPolygon(_polygon(0.0f, _top, _top + capT * _gh));
@@ -375,7 +681,9 @@ class BeerPainter {
                 _dc.fillRectangle(_iL + _iW * 0.78f - fw, y0, fw, len);
             }
         }
-        _bubbles(level + foamH);
+        if (!_still) {
+            _bubbles(level + foamH);
+        }
 
         // White head on dark backgrounds; cream for stouts and on light backgrounds,
         // tan for the cola drinks.
@@ -528,20 +836,24 @@ class BeerPainter {
     }
 
     // Polygon of the glass between heights y0 and y1, inset by `inset` px per side.
+    // Only the two ends need interpolating; the knots between bring their own width.
     private function _polygon(inset as Float, y0 as Float, y1 as Float) as Array<Point2D> {
         var p = _prof as Array<Float>;
         var ys = [y0] as Array<Float>;
+        var fs = [_profile((y0 - _top) / _gh)] as Array<Float>;
         for (var i = 0; i < p.size(); i += 2) {
             var ky = _top + p[i] * _gh;
             if (ky > y0 && ky < y1) {
                 ys.add(ky);
+                fs.add(p[i + 1]);
             }
         }
         ys.add(y1);
+        fs.add(_profile((y1 - _top) / _gh));
         var n = ys.size();
         var pts = new [2 * n] as Array<Point2D>;
         for (var i = 0; i < n; i++) {
-            var hw = _profile((ys[i] - _top) / _gh) * _maxHalf - inset;
+            var hw = fs[i] * _maxHalf - inset;
             if (hw < 0.5f) { hw = 0.5f; }
             pts[i] = [_mid - hw, ys[i]] as Point2D;
             pts[2 * n - 1 - i] = [_mid + hw, ys[i]] as Point2D;

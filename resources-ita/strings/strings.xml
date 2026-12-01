@@ -14,6 +14,7 @@
     <string id="SettingsNameHint">Salvato con ogni attività al posto del nome della bevanda.</string>
     <string id="SettingsBackground">Sfondo</string>
     <string id="SettingsRounding">Conteggio</string>
+    <string id="SettingsTally">Bevande guadagnate</string>
     <string id="SettingsAlertPopup">Pop-up per bevanda</string>
     <string id="SettingsAlertVibrate">Vibrazione per bevanda</string>
     <string id="SettingsAlertTone">Tono per bevanda</string>

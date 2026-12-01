@@ -14,6 +14,7 @@
     <string id="SettingsNameHint">Se guarda con cada actividad en lugar del nombre de la bebida.</string>
     <string id="SettingsBackground">Fondo</string>
     <string id="SettingsRounding">Recuento</string>
+    <string id="SettingsTally">Bebidas ganadas</string>
     <string id="SettingsAlertPopup">Aviso por bebida</string>
     <string id="SettingsAlertVibrate">Vibración por bebida</string>
     <string id="SettingsAlertTone">Tono por bebida</string>

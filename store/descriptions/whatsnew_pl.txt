@@ -1,1 +1,1 @@
-Lista napojów pokazuje teraz kcal każdego napoju, np. „Piwo (kufel) – 210 kcal”, w aplikacji Connect IQ i na zegarku. Własna wartość nazywa się teraz „kcal na jednostkę”, bez długiej listy wartości domyślnych.
+Nowość: licznik. Każdy zdobyty napój pojawia się jako mała szklanka obok dużej, gdzie na ekranie danych jest miejsce; gdy jest ciasno, jako kropka, a po 10 pojawia się „+”. Domyślnie włączone; wyłączysz to opcją „Zdobyte napoje” w ustawieniach.

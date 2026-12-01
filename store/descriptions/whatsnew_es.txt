@@ -1,1 +1,1 @@
-La lista de bebidas muestra ahora las kcal de cada bebida, p. ej. «Cerveza (jarra) – 210 kcal», en la app Connect IQ y en el reloj. Tu propio valor se llama ahora «kcal por unidad», sin la larga lista de valores predefinidos.
+Novedad: el recuento. Cada bebida ganada aparece como un vasito junto al grande, donde la pantalla de datos tenga sitio; si hay poco espacio, como un punto, y después de 10 sigue un «+». Activado por defecto; se desactiva con «Bebidas ganadas» en los ajustes.

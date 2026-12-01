@@ -2,6 +2,7 @@ Transforme ton entraînement en bières ! Beers Earned convertit les calories br
 
 • Huit boissons, chacune avec son style : chope, pils, blanche, bière en bouteille, stout, cola, Spezi ou soda aux herbes
 • S'adapte à toutes les pages de données, de 1 à 8 champs, sur écrans ronds et rectangulaires
+• Un pointage à côté du verre : un petit verre pour chaque boisson gagnée, là où l'écran a de la place
 • Fond automatique, noir ou blanc
 • Vibration et son en option pour chaque bière
 • Calories préréglées pour chaque boisson, modifiables sur un pavé numérique

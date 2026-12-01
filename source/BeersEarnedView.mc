@@ -44,6 +44,8 @@ class BeersEarnedView extends WatchUi.DataField {
     private var _roundW as Number = 0;
     private var _roundH as Number = 0;
 
+    private var _painter as BeerPainter?;
+
     function initialize() {
         DataField.initialize();
         var ds = System.getDeviceSettings();
@@ -127,6 +129,14 @@ class BeersEarnedView extends WatchUi.DataField {
         var cx = 0;
         var cy = 0;
         var r = 0;
+        // Kept between frames, so it lays out again only when something changed.
+        var painter = _painter;
+        if (painter == null) {
+            painter = new BeerPainter(dc, s);
+            _painter = painter;
+        } else {
+            painter.begin(dc, s);
+        }
         if (_roundW > 0) {
             // Locate this slot on the round screen from the bezel edges it touches,
             // so the renderer can keep the drawing clear of the bezel.
@@ -134,8 +144,11 @@ class BeersEarnedView extends WatchUi.DataField {
             r = _roundW / 2;
             cx = r - _slotOffset(flags & OBSCURE_LEFT, flags & OBSCURE_RIGHT, _roundW, w);
             cy = _roundH / 2 - _slotOffset(flags & OBSCURE_TOP, flags & OBSCURE_BOTTOM, _roundH, h);
+            painter.slackX = _slotSlack(flags & OBSCURE_LEFT, flags & OBSCURE_RIGHT, _roundW, w);
+            painter.slackY = _slotSlack(flags & OBSCURE_TOP, flags & OBSCURE_BOTTOM, _roundH, h);
         }
-        new BeerPainter(dc, s).drawField(0, 0, w, h, cx, cy, r);
+        painter.drawField(0, 0, w, h, cx, cy, r);
+        painter.drawTally();
     }
 
     // The data screen is visible again, e.g. after leaving the on-device settings menu,
@@ -178,6 +191,17 @@ class BeersEarnedView extends WatchUi.DataField {
         return (screen - size) / 2;
     }
 
+    // How far the slot may really lie from that guess: where it touches neither bezel
+    // edge of an axis, it may be one slot away from the centre, as in a grid of three
+    // rows between a top and a bottom field.
+    private function _slotSlack(startEdge as Number, endEdge as Number, screen as Number, size as Number) as Number {
+        if (startEdge != 0 || endEdge != 0 || size >= screen) {
+            return 0;
+        }
+        var slack = (screen - size) / 2;
+        return size + 2 < slack ? size + 2 : slack;
+    }
+
     private function _scene() as BeerScene {
         var s = new BeerScene();
         s.text = BeerMath.countText(_rawBeers, _cfg.rounding);
@@ -196,6 +220,9 @@ class BeersEarnedView extends WatchUi.DataField {
         s.bg = bg;
         s.fg = BeerRenderer.contrastColor(bg);
         s.tick = _tick;
+        if (_cfg.tally) {
+            s.done = Math.floor(_rawBeers).toNumber();
+        }
         return s;
     }
 

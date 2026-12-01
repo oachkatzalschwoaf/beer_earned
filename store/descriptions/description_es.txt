@@ -2,6 +2,7 @@
 
 • Ocho bebidas, cada una con su aspecto: jarra, pilsner, trigo, botellín, stout, cola, Spezi o refresco de hierbas
 • Se adapta a cualquier pantalla de datos, de 1 a 8 campos, en pantallas redondas y rectangulares
+• Un recuento junto al vaso: un vasito por cada bebida ganada, donde la pantalla tenga sitio
 • Fondo automático, negro o blanco
 • Vibración y tono opcionales con cada cerveza
 • Calorías preajustadas para cada bebida y modificables con un teclado numérico
