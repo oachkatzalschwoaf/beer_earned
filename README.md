@@ -147,3 +147,7 @@ the VS Code *Monkey C* extension and a developer key.
 | `tests/` | Unit tests |
 | `resources/` | Strings, settings, FIT labels, launcher icon (`resources-<lang>/` for the translations) |
 | `store/` | Store icon and screenshots |
+
+## License
+
+[MIT](LICENSE). "Spezi" is a registered trademark of its owner; the license doesn't cover it.
