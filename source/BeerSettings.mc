@@ -43,9 +43,10 @@ module BeerSettings {
         DRINK_COLA = 5,
         DRINK_SPEZI = 6,     // cola with orange soda, in a labelled bottle
         DRINK_HERBAL = 7,    // herbal soda
-        DRINK_WHEAT_FREE = 8 // alcohol-free wheat beer
+        DRINK_WHEAT_FREE = 8, // alcohol-free wheat beer
+        DRINK_DARK = 9        // dark lager in the handled mug
     }
-    const DRINK_COUNT = 9;
+    const DRINK_COUNT = 10;
 
     // Vessels. No brand logos or copied label artwork.
     enum {
@@ -61,9 +62,9 @@ module BeerSettings {
     // beers (not Pilsner and stout) and of Spezi, else 0.33 l; README.md, STORE.md and
     // the Drink*Kcal strings (the phone's drink list) name them.
     const DRINK_SHAPES = [SHAPE_MUG, SHAPE_PINT, SHAPE_WEIZEN, SHAPE_BOTTLE, SHAPE_PINT,
-        SHAPE_COLA_BOTTLE, SHAPE_BOTTLE, SHAPE_BOTTLE, SHAPE_WEIZEN] as Array<Number>;
+        SHAPE_COLA_BOTTLE, SHAPE_BOTTLE, SHAPE_BOTTLE, SHAPE_WEIZEN, SHAPE_MUG] as Array<Number>;
     const DRINK_CALORIES = [210.0f, 140.0f, 215.0f, 210.0f, 115.0f,
-        139.0f, 200.0f, 109.0f, 160.0f] as Array<Float>;
+        139.0f, 200.0f, 109.0f, 160.0f, 220.0f] as Array<Float>;
 
     enum {
         BG_AUTO = 0, // follow the activity's own background colour
@@ -186,7 +187,7 @@ module BeerSettings {
     //! The order both drink lists show, the beers first; settings.xml lists its entries
     //! the same way. A function, so the array only exists while the list is open.
     function drinkOrder() as Array<Number> {
-        return [DRINK_MUG, DRINK_BOTTLE, DRINK_PILS, DRINK_WHEAT, DRINK_WHEAT_FREE,
+        return [DRINK_MUG, DRINK_BOTTLE, DRINK_DARK, DRINK_PILS, DRINK_WHEAT, DRINK_WHEAT_FREE,
             DRINK_STOUT, DRINK_COLA, DRINK_SPEZI, DRINK_HERBAL] as Array<Number>;
     }
 

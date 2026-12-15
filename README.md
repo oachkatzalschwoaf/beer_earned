@@ -14,9 +14,9 @@ It's an independent re-implementation: no original code or artwork is used.
 ## Features
 
 - **Live count**: kcal burned ÷ kcal per unit. Every activity starts at zero.
-- **Nine drinks**: beer in a mug or a bottle, Pilsner, wheat beer, alcohol-free wheat beer,
-  stout, cola, Spezi (cola mix) and herbal soda. Each has its own vessel and a calorie
-  preset. Your own kcal can replace the presets for every drink.
+- **Ten drinks**: beer in a mug or a bottle, dark lager, Pilsner, wheat beer, alcohol-free
+  wheat beer, stout, cola, Spezi (cola mix) and herbal soda. Each has its own look and a
+  calorie preset. Your own kcal can replace the presets for every drink.
 - **Animated vessel**: it fills toward the next drink, with foam or fizz and rising bubbles.
 - **Drink tally**: each drink you've finished shows as a small full vessel in the space
   beside the big one, or as a dot where that space is tight. After 10 a "+" follows
@@ -56,6 +56,7 @@ watch name each preset next to the drink. The app shows no sizes; the presets as
 |---|---|---|---|
 | Beer (mug) | handled mug | 0.5 l | 210 |
 | Beer (bottle) | beer bottle | 0.5 l | 210 |
+| Dark lager | handled mug | 0.5 l | 220 |
 | Pilsner | pint glass | 0.33 l | 140 |
 | Wheat beer | wheat-beer glass | 0.5 l | 215 |
 | Alcohol-free wheat beer | wheat-beer glass | 0.5 l | 160 |

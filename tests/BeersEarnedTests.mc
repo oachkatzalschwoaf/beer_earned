@@ -77,7 +77,7 @@ function testPhoneLabelsNamePresets(logger as Logger) as Boolean {
     var phone = [Rez.Strings.DrinkMugKcal, Rez.Strings.DrinkPilsKcal, Rez.Strings.DrinkWheatKcal,
         Rez.Strings.DrinkBottleKcal, Rez.Strings.DrinkStoutKcal, Rez.Strings.DrinkColaKcal,
         Rez.Strings.DrinkSpeziKcal, Rez.Strings.DrinkHerbalKcal,
-        Rez.Strings.DrinkWheatFreeKcal] as Array<ResourceId>;
+        Rez.Strings.DrinkWheatFreeKcal, Rez.Strings.DrinkDarkKcal] as Array<ResourceId>;
     var labels = choiceLabels(BeerSettings.KEY_DRINK) as Array<ResourceId>;
     var ok = TestKit.expect(logger, phone.size(), BeerSettings.DRINK_COUNT, "count");
     for (var i = 0; i < phone.size(); i++) {

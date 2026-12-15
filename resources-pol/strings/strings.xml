@@ -21,6 +21,7 @@
 
     <string id="DrinkMug">Piwo (kufel)</string>
     <string id="DrinkBottle">Piwo (butelka)</string>
+    <string id="DrinkDark">Ciemne</string>
     <string id="DrinkPils">Pils</string>
     <string id="DrinkWheat">Pszeniczne</string>
     <string id="DrinkWheatFree">Pszeniczne 0,0%</string>
@@ -32,6 +33,7 @@
     <!-- Phone list only: the label and its preset from BeerSettings.DRINK_CALORIES. -->
     <string id="DrinkMugKcal">Piwo (kufel) – 210 kcal</string>
     <string id="DrinkBottleKcal">Piwo (butelka) – 210 kcal</string>
+    <string id="DrinkDarkKcal">Ciemne – 220 kcal</string>
     <string id="DrinkPilsKcal">Pils – 140 kcal</string>
     <string id="DrinkWheatKcal">Pszeniczne – 215 kcal</string>
     <string id="DrinkWheatFreeKcal">Pszeniczne 0,0% – 160 kcal</string>

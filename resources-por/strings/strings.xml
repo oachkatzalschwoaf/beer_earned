@@ -21,6 +21,7 @@
 
     <string id="DrinkMug">Cerveja (caneca)</string>
     <string id="DrinkBottle">Cerveja (garrafa)</string>
+    <string id="DrinkDark">Cerveja escura</string>
     <string id="DrinkPils">Pilsen</string>
     <string id="DrinkWheat">Trigo</string>
     <string id="DrinkWheatFree">Trigo sem álcool</string>
@@ -32,6 +33,7 @@
     <!-- Phone list only: the label and its preset from BeerSettings.DRINK_CALORIES. -->
     <string id="DrinkMugKcal">Cerveja (caneca) – 210 kcal</string>
     <string id="DrinkBottleKcal">Cerveja (garrafa) – 210 kcal</string>
+    <string id="DrinkDarkKcal">Cerveja escura – 220 kcal</string>
     <string id="DrinkPilsKcal">Pilsen – 140 kcal</string>
     <string id="DrinkWheatKcal">Trigo – 215 kcal</string>
     <string id="DrinkWheatFreeKcal">Trigo sem álcool – 160 kcal</string>

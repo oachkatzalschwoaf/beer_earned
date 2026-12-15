@@ -1,1 +1,1 @@
-Nouveau : le pointage. Chaque boisson gagnée s'affiche en petit verre à côté du grand, là où la page de données a de la place ; quand c'est serré, en point, et après 10 vient un « + ». Activé par défaut ; à désactiver avec « Boissons gagnées » dans les réglages.
+Nouvelle boisson : la brune en chope, avec 220 kcal par défaut pour 0,5 l.

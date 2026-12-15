@@ -92,8 +92,8 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > shows a glass filling up toward your next one, with foam and rising bubbles. Every whole
 > beer earned gets a "Cheers!" pop-up.
 >
-> • Nine drinks, each with its own look: beer in a mug or bottle, Pilsner, wheat beer,
->   alcohol-free wheat beer, stout, cola, Spezi or herbal soda
+> • Ten drinks, each with its own look: beer in a mug or bottle, dark lager, Pilsner,
+>   wheat beer, alcohol-free wheat beer, stout, cola, Spezi or herbal soda
 > • Fits any data screen layout, from 1 to 8 fields, on round and rectangular screens
 > • A tally beside the glass: a small glass for every drink earned, wherever the screen
 >   has room
@@ -109,6 +109,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 >
 > Presets per drink:
 > • Beer 0.5 l: 210 kcal
+> • Dark lager 0.5 l: 220 kcal
 > • Pilsner 0.33 l: 140 kcal
 > • Wheat beer 0.5 l: 215 kcal
 > • Alcohol-free wheat beer 0.5 l: 160 kcal
@@ -119,7 +120,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 >
 > Just for fun: calorie values are estimates. Please drink responsibly.
 
-**What's new (1.6.0):** New: a drink tally. Every drink earned shows as a small glass beside the big one, wherever the data screen has room; tight spots get dots, and after 10 (5 on the Forerunner 255) a "+" follows. On by default; switch it off with "Drink tally" in the settings.
+**What's new (1.7.0):** New drink: dark lager in a mug, with a preset of 220 kcal for 0.5 l.
 
 ### Deutsch
 
@@ -131,8 +132,8 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > und zeigt ein Glas, das sich bis zum nächsten Bier füllt, mit Schaumkrone und
 > aufsteigenden Bläschen. Für jedes volle Bier gibt es ein „Prost!"-Pop-up.
 >
-> • Neun Getränke mit eigenem Aussehen: Bier im Krug oder aus der Flasche, Pils, Weizen,
->   Weizen alkoholfrei, Stout, Cola, Spezi oder Kräuterlimo
+> • Zehn Getränke mit eigenem Aussehen: Bier im Krug oder aus der Flasche, Dunkles, Pils,
+>   Weizen, Weizen alkoholfrei, Stout, Cola, Spezi oder Kräuterlimo
 > • Passt in jedes Datenseiten-Layout, von 1 bis 8 Feldern, auf runden und eckigen Displays
 > • Strichliste neben dem Glas: ein kleines Glas für jedes verdiente Getränk, wo Platz
 >   ist
@@ -148,6 +149,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 >
 > Vorgaben je Getränk:
 > • Bier 0,5 l: 210 kcal
+> • Dunkles 0,5 l: 220 kcal
 > • Pils 0,33 l: 140 kcal
 > • Weizen 0,5 l: 215 kcal
 > • Weizen alkoholfrei 0,5 l: 160 kcal
@@ -158,7 +160,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 >
 > Nur zum Spaß: Kalorienwerte sind Schätzungen. Bitte verantwortungsvoll genießen.
 
-**Neuigkeiten (1.6.0):** Neu: die Strichliste. Jedes verdiente Getränk erscheint als kleines Glas neben dem großen, wo die Datenseite Platz hat; wo es eng ist, als Punkt, und nach 10 (auf der Forerunner 255 nach 5) folgt ein „+“. Standardmäßig an; abschalten mit „Strichliste“ in den Einstellungen.
+**Neuigkeiten (1.7.0):** Neues Getränk: Dunkles im Krug, mit 220 kcal für 0,5 l als Vorgabe.
 
 ### Français
 
@@ -170,8 +172,8 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > bières et affiche un verre qui se remplit jusqu'à la prochaine, avec mousse et bulles qui
 > montent. Chaque bière entière gagnée déclenche un pop-up « Santé ! ».
 >
-> • Neuf boissons, chacune avec son style : bière en chope ou en bouteille, pils, blanche,
->   blanche sans alcool, stout, cola, Spezi ou soda aux herbes
+> • Dix boissons, chacune avec son style : bière en chope ou en bouteille, brune, pils,
+>   blanche, blanche sans alcool, stout, cola, Spezi ou soda aux herbes
 > • S'adapte à toutes les pages de données, de 1 à 8 champs, sur écrans ronds et
 >   rectangulaires
 > • Un pointage à côté du verre : un petit verre pour chaque boisson gagnée, là où
@@ -186,13 +188,13 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Donne si tu veux ton propre nom à la boisson dans Garmin Connect
 > • Réglages dans l'application Connect IQ ou directement sur la montre
 >
-> Valeurs par défaut : bière 0,5 l 210 kcal, pils 0,33 l 140 kcal, blanche 0,5 l 215 kcal,
-> blanche sans alcool 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
-> Spezi 0,5 l 200 kcal, soda aux herbes 0,33 l 109 kcal.
+> Valeurs par défaut : bière 0,5 l 210 kcal, brune 0,5 l 220 kcal, pils 0,33 l 140 kcal,
+> blanche 0,5 l 215 kcal, blanche sans alcool 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola
+> 0,33 l 139 kcal, Spezi 0,5 l 200 kcal, soda aux herbes 0,33 l 109 kcal.
 >
 > Juste pour le plaisir : les calories sont des estimations. À consommer avec modération.
 
-**Nouveautés (1.6.0) :** Nouveau : le pointage. Chaque boisson gagnée s'affiche en petit verre à côté du grand, là où la page de données a de la place ; quand c'est serré, en point, et après 10 vient un « + ». Activé par défaut ; à désactiver avec « Boissons gagnées » dans les réglages.
+**Nouveautés (1.7.0) :** Nouvelle boisson : la brune en chope, avec 220 kcal par défaut pour 0,5 l.
 
 ### Español
 
@@ -204,8 +206,8 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > en cervezas y muestra un vaso que se llena hasta la siguiente, con espuma y burbujas que
 > suben. Cada cerveza entera ganada trae un aviso de «¡Salud!».
 >
-> • Nueve bebidas, cada una con su aspecto: cerveza en jarra o en botella, pilsner, trigo,
->   trigo sin alcohol, stout, cola, Spezi o refresco de hierbas
+> • Diez bebidas, cada una con su aspecto: cerveza en jarra o en botella, cerveza negra,
+>   pilsner, trigo, trigo sin alcohol, stout, cola, Spezi o refresco de hierbas
 > • Se adapta a cualquier pantalla de datos, de 1 a 8 campos, en pantallas redondas y
 >   rectangulares
 > • Un recuento junto al vaso: un vasito por cada bebida ganada, donde la pantalla tenga
@@ -220,13 +222,13 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Si quieres, da a la bebida tu propio nombre en Garmin Connect
 > • Ajustes en la app Connect IQ o directamente en el reloj
 >
-> Valores predefinidos: cerveza 0,5 l 210 kcal, pilsner 0,33 l 140 kcal, trigo 0,5 l
-> 215 kcal, trigo sin alcohol 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
-> Spezi 0,5 l 200 kcal, refresco de hierbas 0,33 l 109 kcal.
+> Valores predefinidos: cerveza 0,5 l 210 kcal, cerveza negra 0,5 l 220 kcal, pilsner 0,33
+> l 140 kcal, trigo 0,5 l 215 kcal, trigo sin alcohol 0,5 l 160 kcal, stout 0,33 l 115
+> kcal, cola 0,33 l 139 kcal, Spezi 0,5 l 200 kcal, refresco de hierbas 0,33 l 109 kcal.
 >
 > Solo por diversión: las calorías son estimaciones. Bebe con moderación.
 
-**Novedades (1.6.0):** Novedad: el recuento. Cada bebida ganada aparece como un vasito junto al grande, donde la pantalla de datos tenga sitio; si hay poco espacio, como un punto, y después de 10 sigue un «+». Activado por defecto; se desactiva con «Bebidas ganadas» en los ajustes.
+**Novedades (1.7.0):** Nueva bebida: cerveza negra en jarra, con 220 kcal predefinidas para 0,5 l.
 
 ### Italiano
 
@@ -238,8 +240,8 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > e mostra un bicchiere che si riempie fino alla prossima, con schiuma e bollicine che
 > salgono. Ogni birra intera guadagnata fa comparire un pop-up «Cin cin!».
 >
-> • Nove bevande, ognuna con il suo aspetto: birra in boccale o in bottiglia, pils, weizen,
->   weizen analcolica, stout, cola, Spezi o bibita alle erbe
+> • Dieci bevande, ognuna con il suo aspetto: birra in boccale o in bottiglia, birra scura,
+>   pils, weizen, weizen analcolica, stout, cola, Spezi o bibita alle erbe
 > • Si adatta a ogni pagina dati, da 1 a 8 campi, su schermi rotondi e rettangolari
 > • Un conteggio accanto al bicchiere: un bicchierino per ogni bevanda guadagnata, dove
 >   lo schermo ha spazio
@@ -253,13 +255,13 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Se vuoi, dai alla bevanda un nome tuo in Garmin Connect
 > • Impostazioni nell'app Connect IQ o direttamente sull'orologio
 >
-> Valori predefiniti: birra 0,5 l 210 kcal, pils 0,33 l 140 kcal, weizen 0,5 l 215 kcal,
-> weizen analcolica 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
-> Spezi 0,5 l 200 kcal, bibita alle erbe 0,33 l 109 kcal.
+> Valori predefiniti: birra 0,5 l 210 kcal, birra scura 0,5 l 220 kcal, pils 0,33 l 140
+> kcal, weizen 0,5 l 215 kcal, weizen analcolica 0,5 l 160 kcal, stout 0,33 l 115 kcal,
+> cola 0,33 l 139 kcal, Spezi 0,5 l 200 kcal, bibita alle erbe 0,33 l 109 kcal.
 >
 > Solo per divertimento: le calorie sono stime. Bevi responsabilmente.
 
-**Novità (1.6.0):** Novità: il conteggio. Ogni bevanda guadagnata appare come un bicchierino accanto a quello grande, dove la pagina dati ha spazio; se lo spazio è poco, come un punto, e dopo 10 segue un «+». Attivo di default; si disattiva con «Bevande guadagnate» nelle impostazioni.
+**Novità (1.7.0):** Nuova bevanda: birra scura nel boccale, con 220 kcal predefinite per 0,5 l.
 
 ### Nederlands
 
@@ -271,8 +273,8 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > een glas dat volloopt tot het volgende, met schuimkraag en opstijgende belletjes. Elk vol
 > bier dat je verdient levert een "Proost!"-pop-up op.
 >
-> • Negen drankjes met elk een eigen uiterlijk: bier uit een pul of een flesje, pils,
->   weizen, weizen alcoholvrij, stout, cola, Spezi of kruidenfris
+> • Tien drankjes met elk een eigen uiterlijk: bier uit een pul of een flesje, donker bier,
+>   pils, weizen, weizen alcoholvrij, stout, cola, Spezi of kruidenfris
 > • Past in elke datapagina, van 1 tot 8 velden, op ronde en rechthoekige schermen
 > • Een turflijst naast het glas: een klein glas voor elk verdiend drankje, waar het
 >   scherm ruimte heeft
@@ -286,13 +288,13 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Geef het drankje desgewenst een eigen naam in Garmin Connect
 > • Instellingen in de Connect IQ-app of direct op het horloge
 >
-> Standaardwaarden: bier 0,5 l 210 kcal, pils 0,33 l 140 kcal, weizen 0,5 l 215 kcal,
-> weizen alcoholvrij 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
-> Spezi 0,5 l 200 kcal, kruidenfris 0,33 l 109 kcal.
+> Standaardwaarden: bier 0,5 l 210 kcal, donker bier 0,5 l 220 kcal, pils 0,33 l 140 kcal,
+> weizen 0,5 l 215 kcal, weizen alcoholvrij 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola
+> 0,33 l 139 kcal, Spezi 0,5 l 200 kcal, kruidenfris 0,33 l 109 kcal.
 >
 > Alleen voor de lol: calorieën zijn schattingen. Geniet, maar drink met mate.
 
-**Nieuw (1.6.0):** Nieuw: de turflijst. Elk verdiend drankje verschijnt als een klein glas naast het grote, waar het gegevensscherm ruimte heeft; waar het krap is als een stip, en na 10 volgt een "+". Standaard aan; uit te zetten met "Turflijst" in de instellingen.
+**Nieuw (1.7.0):** Nieuw drankje: donker bier uit een pul, met standaard 220 kcal voor 0,5 l.
 
 ### Čeština
 
@@ -304,8 +306,8 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > sklenici, která se plní k dalšímu pivu, s pěnou a stoupajícími bublinkami. Za každé celé
 > vydělané pivo vyskočí okno „Na zdraví!“.
 >
-> • Devět nápojů, každý s vlastním vzhledem: pivo v korbelu nebo z láhve, pils, pšeničné,
->   pšeničné nealko, stout, cola, Spezi nebo bylinná limonáda
+> • Deset nápojů, každý s vlastním vzhledem: pivo v korbelu nebo z láhve, tmavé, pils,
+>   pšeničné, pšeničné nealko, stout, cola, Spezi nebo bylinná limonáda
 > • Hodí se do každého rozvržení datové obrazovky, od 1 do 8 polí, na kulatých
 >   i obdélníkových displejích
 > • Čárky vedle sklenice: malá sklenička za každý získaný nápoj, kde je na displeji
@@ -320,13 +322,13 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Volitelně vlastní název nápoje v Garmin Connect
 > • Nastavení v aplikaci Connect IQ nebo přímo v hodinkách
 >
-> Výchozí hodnoty: pivo 0,5 l 210 kcal, pils 0,33 l 140 kcal, pšeničné 0,5 l 215 kcal,
-> pšeničné nealko 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
-> Spezi 0,5 l 200 kcal, bylinná limonáda 0,33 l 109 kcal.
+> Výchozí hodnoty: pivo 0,5 l 210 kcal, tmavé 0,5 l 220 kcal, pils 0,33 l 140 kcal,
+> pšeničné 0,5 l 215 kcal, pšeničné nealko 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola
+> 0,33 l 139 kcal, Spezi 0,5 l 200 kcal, bylinná limonáda 0,33 l 109 kcal.
 >
 > Jen pro zábavu: hodnoty kalorií jsou odhady. Pijte zodpovědně.
 
-**Novinky (1.6.0):** Novinka: čárky. Každý získaný nápoj se ukáže jako malá sklenička vedle velké, kde má datová obrazovka místo; kde je těsno, jako tečka, a po 10 následuje „+“. Ve výchozím stavu zapnuto; vypnete to položkou „Získané nápoje“ v nastavení.
+**Novinky (1.7.0):** Nový nápoj: tmavé pivo v korbelu, s výchozí hodnotou 220 kcal pro 0,5 l.
 
 ### Polski
 
@@ -338,7 +340,7 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > szklankę, która napełnia się do następnego piwa, z pianą i unoszącymi się bąbelkami. Za
 > każde pełne zarobione piwo pojawia się okienko „Na zdrowie!”.
 >
-> • Dziewięć napojów, każdy z własnym wyglądem: piwo w kuflu lub z butelki, pils,
+> • Dziesięć napojów, każdy z własnym wyglądem: piwo w kuflu lub z butelki, ciemne, pils,
 >   pszeniczne, pszeniczne bezalkoholowe, stout, cola, Spezi lub napój ziołowy
 > • Pasuje do każdego układu ekranu danych, od 1 do 8 pól, na okrągłych i prostokątnych
 >   ekranach
@@ -354,13 +356,13 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Opcjonalnie własna nazwa napoju w Garmin Connect
 > • Ustawienia w aplikacji Connect IQ lub bezpośrednio na zegarku
 >
-> Wartości domyślne: piwo 0,5 l 210 kcal, pils 0,33 l 140 kcal, pszeniczne 0,5 l 215 kcal,
-> pszeniczne bezalkoholowe 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
-> Spezi 0,5 l 200 kcal, napój ziołowy 0,33 l 109 kcal.
+> Wartości domyślne: piwo 0,5 l 210 kcal, ciemne 0,5 l 220 kcal, pils 0,33 l 140 kcal,
+> pszeniczne 0,5 l 215 kcal, pszeniczne bezalkoholowe 0,5 l 160 kcal, stout 0,33 l 115
+> kcal, cola 0,33 l 139 kcal, Spezi 0,5 l 200 kcal, napój ziołowy 0,33 l 109 kcal.
 >
 > Tylko dla zabawy: wartości kalorii są szacunkowe. Pij odpowiedzialnie.
 
-**Nowości (1.6.0):** Nowość: licznik. Każdy zdobyty napój pojawia się jako mała szklanka obok dużej, gdzie na ekranie danych jest miejsce; gdy jest ciasno, jako kropka, a po 10 pojawia się „+”. Domyślnie włączone; wyłączysz to opcją „Zdobyte napoje” w ustawieniach.
+**Nowości (1.7.0):** Nowy napój: ciemne piwo w kuflu, domyślnie 220 kcal za 0,5 l.
 
 ### Português
 
@@ -372,8 +374,8 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > cervejas e mostra um copo que se enche até a próxima, com espuma e bolhas subindo. Cada
 > cerveja inteira conquistada traz um pop-up de "Saúde!".
 >
-> • Nove bebidas, cada uma com seu visual: cerveja na caneca ou na garrafa, pilsen, trigo,
->   trigo sem álcool, stout, cola, Spezi ou refrigerante de ervas
+> • Dez bebidas, cada uma com seu visual: cerveja na caneca ou na garrafa, cerveja escura,
+>   pilsen, trigo, trigo sem álcool, stout, cola, Spezi ou refrigerante de ervas
 > • Cabe em qualquer layout de tela de dados, de 1 a 8 campos, em telas redondas e
 >   retangulares
 > • Uma contagem ao lado do copo: um copinho por cada bebida ganha, onde a tela tiver
@@ -388,13 +390,13 @@ Titel, Beschreibung und Neuigkeiten aus dem passenden Abschnitt unten einfügen.
 > • Se quiser, dê à bebida um nome próprio no Garmin Connect
 > • Configurações no app Connect IQ ou direto no relógio
 >
-> Valores padrão: cerveja 0,5 l 210 kcal, pilsen 0,33 l 140 kcal, trigo 0,5 l 215 kcal,
-> trigo sem álcool 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola 0,33 l 139 kcal,
-> Spezi 0,5 l 200 kcal, refrigerante de ervas 0,33 l 109 kcal.
+> Valores padrão: cerveja 0,5 l 210 kcal, cerveja escura 0,5 l 220 kcal, pilsen 0,33 l 140
+> kcal, trigo 0,5 l 215 kcal, trigo sem álcool 0,5 l 160 kcal, stout 0,33 l 115 kcal, cola
+> 0,33 l 139 kcal, Spezi 0,5 l 200 kcal, refrigerante de ervas 0,33 l 109 kcal.
 >
 > Só por diversão: as calorias são estimativas. Beba com moderação.
 
-**Novidades (1.6.0):** Novidade: a contagem. Cada bebida ganha aparece como um copinho ao lado do grande, onde a tela de dados tiver espaço; onde estiver apertado, como um ponto, e depois de 10 vem um "+". Ativado por padrão; desative com "Bebidas ganhas" nas configurações.
+**Novidades (1.7.0):** Nova bebida: cerveja escura na caneca, com 220 kcal por padrão para 0,5 l.
 
 ## Store-Material
 

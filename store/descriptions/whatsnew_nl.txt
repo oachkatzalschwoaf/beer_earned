@@ -1,1 +1,1 @@
-Nieuw: de turflijst. Elk verdiend drankje verschijnt als een klein glas naast het grote, waar het gegevensscherm ruimte heeft; waar het krap is als een stip, en na 10 volgt een "+". Standaard aan; uit te zetten met "Turflijst" in de instellingen.
+Nieuw drankje: donker bier uit een pul, met standaard 220 kcal voor 0,5 l.

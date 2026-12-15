@@ -1,1 +1,1 @@
-Novidade: a contagem. Cada bebida ganha aparece como um copinho ao lado do grande, onde a tela de dados tiver espaço; onde estiver apertado, como um ponto, e depois de 10 vem um "+". Ativado por padrão; desative com "Bebidas ganhas" nas configurações.
+Nova bebida: cerveja escura na caneca, com 220 kcal por padrão para 0,5 l.

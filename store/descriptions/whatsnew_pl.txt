@@ -1,1 +1,1 @@
-Nowość: licznik. Każdy zdobyty napój pojawia się jako mała szklanka obok dużej, gdzie na ekranie danych jest miejsce; gdy jest ciasno, jako kropka, a po 10 pojawia się „+”. Domyślnie włączone; wyłączysz to opcją „Zdobyte napoje” w ustawieniach.
+Nowy napój: ciemne piwo w kuflu, domyślnie 220 kcal za 0,5 l.

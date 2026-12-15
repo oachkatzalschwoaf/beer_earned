@@ -22,6 +22,7 @@
     <!-- The part before " (" is recorded as the drink's name: at most 23 bytes of UTF-8. -->
     <string id="DrinkMug">Beer (mug)</string>
     <string id="DrinkBottle">Beer (bottle)</string>
+    <string id="DrinkDark">Dark lager</string>
     <string id="DrinkPils">Pilsner</string>
     <string id="DrinkWheat">Wheat beer</string>
     <string id="DrinkWheatFree">Alcohol-free wheat</string>
@@ -33,6 +34,7 @@
     <!-- Phone list only: the label and its preset from BeerSettings.DRINK_CALORIES. -->
     <string id="DrinkMugKcal">Beer (mug) – 210 kcal</string>
     <string id="DrinkBottleKcal">Beer (bottle) – 210 kcal</string>
+    <string id="DrinkDarkKcal">Dark lager – 220 kcal</string>
     <string id="DrinkPilsKcal">Pilsner – 140 kcal</string>
     <string id="DrinkWheatKcal">Wheat beer – 215 kcal</string>
     <string id="DrinkWheatFreeKcal">Alcohol-free wheat – 160 kcal</string>

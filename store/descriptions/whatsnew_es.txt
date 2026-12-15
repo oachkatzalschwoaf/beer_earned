@@ -1,1 +1,1 @@
-Novedad: el recuento. Cada bebida ganada aparece como un vasito junto al grande, donde la pantalla de datos tenga sitio; si hay poco espacio, como un punto, y después de 10 sigue un «+». Activado por defecto; se desactiva con «Bebidas ganadas» en los ajustes.
+Nueva bebida: cerveza negra en jarra, con 220 kcal predefinidas para 0,5 l.

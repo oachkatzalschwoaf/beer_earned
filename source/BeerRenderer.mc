@@ -23,9 +23,9 @@ module BeerRenderer {
     // Palette-exact colours (components 00/55/AA/FF) so 64-colour MIP screens show
     // them undithered. Indexed by BeerSettings.DRINK_*.
     const BEER_COLORS = [0xFFAA00, 0xFFFF55, 0xFFAA55, 0xFFAA00, 0x550000,
-        0x550000, 0xAA5500, 0xFFFF00, 0xFFAA55] as Array<Number>;
+        0x550000, 0xAA5500, 0xFFFF00, 0xFFAA55, 0x550000] as Array<Number>;
     const HIGHLIGHT_COLORS = [0xFFFF55, 0xFFFFAA, 0xFFFFAA, 0xFFFF55, 0xAA5500,
-        0xAA0000, 0xFF5500, 0xFFFFAA, 0xFFFFAA] as Array<Number>;
+        0xAA0000, 0xFF5500, 0xFFFFAA, 0xFFFFAA, 0xAA5500] as Array<Number>;
 
     // Half-width profiles of the glass shapes as (t, f) pairs with strictly increasing
     // t: 0 at the rim to 1 at the base, f = fraction of the maximum half-width.

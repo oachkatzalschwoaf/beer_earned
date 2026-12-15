@@ -5,6 +5,7 @@
         <settingConfig type="list">
             <listEntry value="0">@Strings.DrinkMugKcal</listEntry>
             <listEntry value="3">@Strings.DrinkBottleKcal</listEntry>
+            <listEntry value="9">@Strings.DrinkDarkKcal</listEntry>
             <listEntry value="1">@Strings.DrinkPilsKcal</listEntry>
             <listEntry value="2">@Strings.DrinkWheatKcal</listEntry>
             <listEntry value="8">@Strings.DrinkWheatFreeKcal</listEntry>

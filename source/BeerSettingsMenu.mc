@@ -134,7 +134,8 @@ function choiceLabels(key as String) as Array<ResourceId>? {
     if (key.equals(BeerSettings.KEY_DRINK)) {
         return [Rez.Strings.DrinkMug, Rez.Strings.DrinkPils, Rez.Strings.DrinkWheat,
             Rez.Strings.DrinkBottle, Rez.Strings.DrinkStout, Rez.Strings.DrinkCola,
-            Rez.Strings.DrinkSpezi, Rez.Strings.DrinkHerbal, Rez.Strings.DrinkWheatFree] as Array<ResourceId>;
+            Rez.Strings.DrinkSpezi, Rez.Strings.DrinkHerbal, Rez.Strings.DrinkWheatFree,
+            Rez.Strings.DrinkDark] as Array<ResourceId>;
     } else if (key.equals(BeerSettings.KEY_BACKGROUND)) {
         return [Rez.Strings.BgAuto, Rez.Strings.BgBlack, Rez.Strings.BgWhite] as Array<ResourceId>;
     } else if (key.equals(BeerSettings.KEY_ROUNDING)) {

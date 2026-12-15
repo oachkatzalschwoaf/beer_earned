@@ -21,6 +21,7 @@
 
     <string id="DrinkMug">Bière (chope)</string>
     <string id="DrinkBottle">Bière (bouteille)</string>
+    <string id="DrinkDark">Brune</string>
     <string id="DrinkPils">Pils</string>
     <string id="DrinkWheat">Blanche</string>
     <string id="DrinkWheatFree">Blanche sans alcool</string>
@@ -32,6 +33,7 @@
     <!-- Phone list only: the label and its preset from BeerSettings.DRINK_CALORIES. -->
     <string id="DrinkMugKcal">Bière (chope) – 210 kcal</string>
     <string id="DrinkBottleKcal">Bière (bouteille) – 210 kcal</string>
+    <string id="DrinkDarkKcal">Brune – 220 kcal</string>
     <string id="DrinkPilsKcal">Pils – 140 kcal</string>
     <string id="DrinkWheatKcal">Blanche – 215 kcal</string>
     <string id="DrinkWheatFreeKcal">Blanche sans alcool – 160 kcal</string>

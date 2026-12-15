@@ -1,1 +1,1 @@
-New: a drink tally. Every drink earned shows as a small glass beside the big one, wherever the data screen has room; tight spots get dots, and after 10 (5 on the Forerunner 255) a "+" follows. On by default; switch it off with "Drink tally" in the settings.
+New drink: dark lager in a mug, with a preset of 220 kcal for 0.5 l.

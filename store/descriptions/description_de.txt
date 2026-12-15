@@ -1,6 +1,6 @@
 Mach aus deinem Training Bier! Beers Earned rechnet die verbrannten Kalorien in Biere um und zeigt ein Glas, das sich bis zum nächsten Bier füllt, mit Schaumkrone und aufsteigenden Bläschen. Für jedes volle Bier gibt es ein „Prost!"-Pop-up.
 
-• Neun Getränke mit eigenem Aussehen: Bier im Krug oder aus der Flasche, Pils, Weizen, Weizen alkoholfrei, Stout, Cola, Spezi oder Kräuterlimo
+• Zehn Getränke mit eigenem Aussehen: Bier im Krug oder aus der Flasche, Dunkles, Pils, Weizen, Weizen alkoholfrei, Stout, Cola, Spezi oder Kräuterlimo
 • Passt in jedes Datenseiten-Layout, von 1 bis 8 Feldern, auf runden und eckigen Displays
 • Strichliste neben dem Glas: ein kleines Glas für jedes verdiente Getränk, wo Platz ist
 • Hintergrund automatisch, schwarz oder weiß
@@ -13,6 +13,7 @@ Mach aus deinem Training Bier! Beers Earned rechnet die verbrannten Kalorien in 
 
 Vorgaben je Getränk:
 • Bier 0,5 l: 210 kcal
+• Dunkles 0,5 l: 220 kcal
 • Pils 0,33 l: 140 kcal
 • Weizen 0,5 l: 215 kcal
 • Weizen alkoholfrei 0,5 l: 160 kcal

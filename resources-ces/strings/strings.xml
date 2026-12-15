@@ -21,6 +21,7 @@
 
     <string id="DrinkMug">Pivo (korbel)</string>
     <string id="DrinkBottle">Pivo (láhev)</string>
+    <string id="DrinkDark">Tmavé</string>
     <string id="DrinkPils">Pils</string>
     <string id="DrinkWheat">Pšeničné</string>
     <string id="DrinkWheatFree">Pšeničné nealko</string>
@@ -32,6 +33,7 @@
     <!-- Phone list only: the label and its preset from BeerSettings.DRINK_CALORIES. -->
     <string id="DrinkMugKcal">Pivo (korbel) – 210 kcal</string>
     <string id="DrinkBottleKcal">Pivo (láhev) – 210 kcal</string>
+    <string id="DrinkDarkKcal">Tmavé – 220 kcal</string>
     <string id="DrinkPilsKcal">Pils – 140 kcal</string>
     <string id="DrinkWheatKcal">Pšeničné – 215 kcal</string>
     <string id="DrinkWheatFreeKcal">Pšeničné nealko – 160 kcal</string>

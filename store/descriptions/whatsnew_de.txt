@@ -1,1 +1,1 @@
-Neu: die Strichliste. Jedes verdiente Getränk erscheint als kleines Glas neben dem großen, wo die Datenseite Platz hat; wo es eng ist, als Punkt, und nach 10 (auf der Forerunner 255 nach 5) folgt ein „+“. Standardmäßig an; abschalten mit „Strichliste“ in den Einstellungen.
+Neues Getränk: Dunkles im Krug, mit 220 kcal für 0,5 l als Vorgabe.

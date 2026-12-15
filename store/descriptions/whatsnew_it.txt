@@ -1,1 +1,1 @@
-Novità: il conteggio. Ogni bevanda guadagnata appare come un bicchierino accanto a quello grande, dove la pagina dati ha spazio; se lo spazio è poco, come un punto, e dopo 10 segue un «+». Attivo di default; si disattiva con «Bevande guadagnate» nelle impostazioni.
+Nuova bevanda: birra scura nel boccale, con 220 kcal predefinite per 0,5 l.

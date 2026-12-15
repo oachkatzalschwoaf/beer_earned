@@ -43,9 +43,13 @@ KEY="W:/Code/coding/ConnectIQDevKEy/developer_key"
   The `.iq` is a 7z archive. To check what you're about to upload, run
   `7z e -so bin/BeersEarned.iq manifest.xml`. The app id appears without dashes; it must be
   `f1c3eaf0…`, not the beta id. The output also lists the part numbers and languages.
-- **Unit tests:** add `--unit-test` to a single-device build, start the simulator
-  (`connectiq.bat`), then run `MSYS_NO_PATHCONV=1 "$SDK/monkeydo.bat" build/test.prg fenix8solar51mm /t`.
-  Without `MSYS_NO_PATHCONV`, Git Bash rewrites `/t` into a path.
+- **Unit tests:** `tests/` is on the normal `sourcePath`; the compiler strips its `(:test)` code
+  unless `--unit-test` is set.
+  `"$SDK/monkeyc.bat" -f monkey.jungle -d fenix8solar51mm -o build/test.prg -y "$KEY" -w -l 3 --unit-test`
+  Start the simulator (`connectiq.bat`), then run
+  `MSYS_NO_PATHCONV=1 "$SDK/monkeydo.bat" build/test.prg fenix8solar51mm /t`.
+  Without `MSYS_NO_PATHCONV`, Git Bash rewrites `/t` into a path. To run only some tests, name
+  their functions after `/t`, e.g. `... /t testFitText testMilestoneAlerts`.
 - **Simulator:** `monkeydo.bat <prg> <deviceId>`. Useful menus:
   - *Simulation > Activity Data > Start* feeds calories.
   - *Data Fields > Layout* switches between 1 and 8 fields, with real obscurity flags.
@@ -63,8 +67,8 @@ KEY="W:/Code/coding/ConnectIQDevKEy/developer_key"
 - the highest `partNumbers[].connectIQVersion` is at least 3.2.0
 - `bitsPerPixel` is greater than 1
 
-A device whose `simulator.json` has a `watchdogCount` below 240000 also goes into the
-`lowWatchdog` list in `monkey.jungle` (see Constraints).
+A device whose `simulator.json` has a `watchdogCount` below 240000 also gets a line
+`<id>.excludeAnnotations = highWatchdog` in `monkey.jungle`, like `fr255` (see Constraints).
 
 Diff the eligible ids against `<iq:products>`, keep the list sorted, and update the counts here
 and in `README.md`.
@@ -79,6 +83,9 @@ and in `README.md`.
   settings change re-baselines. Those crossings call `_celebrate()`: a `DataFieldAlert` pop-up,
   vibration and tone.
   - `compute()`'s return value is **ignored** for a full `DataField`. Only the FIT fields get recorded.
+  - `onTimerLap()` and `onWorkoutStepComplete()` start the lap count (`lap_beers`) from the
+    current calories. `onTimerReset()` (activity saved or discarded) zeroes everything, so the
+    next activity starts at zero.
   - `onUpdate()` builds a `BeerScene` and hands it to `BeerPainter`: `drawField()`, then
     `drawTally()`. On round screens it also sets the painter's `slackX`/`slackY`, how far the
     slot may lie from its guessed place (see below).
@@ -97,9 +104,10 @@ and in `README.md`.
   - The tally (since 1.6.0) shows the whole drinks (`BeerScene.done`) as small full vessels
     beside the content, at most `MAX_TALLY` and then a "+". `_fitTally()` tries the strip
     above, right of, below and left of the content, each after sliding the content away as far
-    as the slot and the bezel allow, and keeps the largest items. Top and right win ties, left
-    and bottom need 10 % larger items, and the side used so far needs 25 % less, so the vessel
-    doesn't hop sideways as drinks add up. Below 16 px (or 10 px wide) the items become dots,
+    as the slot and the bezel allow, and keeps the largest items. Small vessels always beat
+    dots. Top and right win ties. The item size is scored ×0.9 for left and bottom and ×1.25 for
+    the side used so far, so the vessel doesn't hop sideways as drinks add up. Below 16 px (or
+    10 px wide) the items become dots,
     and with no room at all the tally stays hidden. Rows above the content stack up from it; on
     round screens rows beside it line up with it.
   - The view keeps its `BeerPainter` between frames (`begin()` starts the next one). It lays out
@@ -194,7 +202,7 @@ drink takes the next free value. Once released, never renumber them.
 
 | Key | Type | Values (default) |
 |---|---|---|
-| `drink` | number | 0 Mug (0), 1 Pils, 2 Wheat, 3 Bottle, 4 Stout, 5 Cola, 6 Spezi, 7 Herbal soda, 8 Alcohol-free wheat |
+| `drink` | number | 0 Mug (0), 1 Pils, 2 Wheat, 3 Bottle, 4 Stout, 5 Cola, 6 Spezi, 7 Herbal soda, 8 Alcohol-free wheat, 9 Dark lager (mug) |
 | `useCustomCalories` | boolean | false; "Custom kcal" in the UI |
 | `caloriesPerBeer` | float | 10–5000 (210); "kcal per unit", counts only with `useCustomCalories` |
 | `useCustomName` | boolean | false; phone only |

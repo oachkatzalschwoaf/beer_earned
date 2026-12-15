@@ -21,6 +21,7 @@
 
     <string id="DrinkMug">Bier (pul)</string>
     <string id="DrinkBottle">Bier (fles)</string>
+    <string id="DrinkDark">Donker bier</string>
     <string id="DrinkPils">Pils</string>
     <string id="DrinkWheat">Weizen</string>
     <string id="DrinkWheatFree">Weizen alcoholvrij</string>
@@ -32,6 +33,7 @@
     <!-- Phone list only: the label and its preset from BeerSettings.DRINK_CALORIES. -->
     <string id="DrinkMugKcal">Bier (pul) – 210 kcal</string>
     <string id="DrinkBottleKcal">Bier (fles) – 210 kcal</string>
+    <string id="DrinkDarkKcal">Donker bier – 220 kcal</string>
     <string id="DrinkPilsKcal">Pils – 140 kcal</string>
     <string id="DrinkWheatKcal">Weizen – 215 kcal</string>
     <string id="DrinkWheatFreeKcal">Weizen alcoholvrij – 160 kcal</string>

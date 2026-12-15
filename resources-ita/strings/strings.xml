@@ -21,6 +21,7 @@
 
     <string id="DrinkMug">Birra (boccale)</string>
     <string id="DrinkBottle">Birra (bottiglia)</string>
+    <string id="DrinkDark">Birra scura</string>
     <string id="DrinkPils">Pils</string>
     <string id="DrinkWheat">Weizen</string>
     <string id="DrinkWheatFree">Weizen analcolica</string>
@@ -32,6 +33,7 @@
     <!-- Phone list only: the label and its preset from BeerSettings.DRINK_CALORIES. -->
     <string id="DrinkMugKcal">Birra (boccale) – 210 kcal</string>
     <string id="DrinkBottleKcal">Birra (bottiglia) – 210 kcal</string>
+    <string id="DrinkDarkKcal">Birra scura – 220 kcal</string>
     <string id="DrinkPilsKcal">Pils – 140 kcal</string>
     <string id="DrinkWheatKcal">Weizen – 215 kcal</string>
     <string id="DrinkWheatFreeKcal">Weizen analcolica – 160 kcal</string>

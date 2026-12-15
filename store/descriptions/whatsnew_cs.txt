@@ -1,1 +1,1 @@
-Novinka: čárky. Každý získaný nápoj se ukáže jako malá sklenička vedle velké, kde má datová obrazovka místo; kde je těsno, jako tečka, a po 10 následuje „+“. Ve výchozím stavu zapnuto; vypnete to položkou „Získané nápoje“ v nastavení.
+Nový nápoj: tmavé pivo v korbelu, s výchozí hodnotou 220 kcal pro 0,5 l.
